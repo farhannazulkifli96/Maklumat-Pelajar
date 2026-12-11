@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senarai Pelajar Sesi 2027–2030 - Pengurusan Tadika</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif']
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation / Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-md shadow-emerald-200 shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 id="headerMainTitle" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Senarai Pelajar Sesi 2027</h1>
+                            <span id="headerBranchBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                Cawangan Villa Putra
+                            </span>
+                        </div>
+                        <p id="headerBranchSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">Rekod Pendaftaran (3–6 Tahun), Pakej Tadika &amp; Checklist Persediaan</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+                    <button type="button" onclick="openSheetsModal()" id="sheetsConnectBtn" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 active:bg-slate-100 transition shadow-sm">
+                        <span id="sheetsStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        <span id="sheetsBtnLabel">Sheets Aktif</span>
+                    </button>
+                    <button type="button" onclick="exportToCSV()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 active:bg-slate-100 transition shadow-sm">
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        <span>Eksport CSV</span>
+                    </button>
+                    <button type="button" onclick="openStudentModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 transition shadow-sm shadow-emerald-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>Tambah Pelajar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bar Pemilih Cawangan & Sesi (2027–2030) -->
+    <div class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-2" id="branchTabsContainer">
+                    <!-- Dijana secara dinamik melalui JS -->
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-auto">
+                    <span id="branchChecklistNote" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        Mod: Dengan Checklist
+                    </span>
+                    <button type="button" id="renameBranchBtn" onclick="openRenameBranchModal()" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition" title="Tukar nama cawangan ini">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                        </svg>
+                        <span>Tukar Nama</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pemilih Sesi / Tahun (2027 - 2030) -->
+            <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Sesi / Tahun:</span>
+                <div class="flex flex-wrap items-center gap-1.5" id="yearTabsContainer">
+                    <!-- Dijana secara dinamik melalui JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+
+        <!-- Ringkasan KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kpiSection">
+            <!-- Card 1: Jumlah Pelajar & Jantina -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span id="statTotalLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Jumlah Pelajar 2027</span>
+                    <span class="p-2 rounded-xl bg-slate-100 text-slate-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="mt-3">
+                    <div class="text-3xl font-extrabold text-slate-900" id="statTotal">0</div>
+                    <div class="flex items-center gap-2 mt-2 text-xs font-medium">
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">
+                            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                            Lelaki: <strong id="statBoys">0</strong>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">
+                            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                            Perempuan: <strong id="statGirls">0</strong>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Pakej Pengajian -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pakej Program</span>
+                    <span class="p-2 rounded-xl bg-amber-50 text-amber-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="mt-3 space-y-1.5">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-slate-600">Tadika Sahaja</span>
+                        <span class="font-bold text-slate-900 bg-slate-100 px-2.5 py-0.5 rounded-lg" id="statTadikaSahaja">0</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-slate-600">Tadika dan Transit</span>
+                        <span class="font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-lg" id="statTadikaTransit">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Status Pelajar -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Status Kemasukan</span>
+                    <span class="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="mt-3 space-y-1.5">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-slate-600">Pelajar Baru</span>
+                        <span class="font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-100" id="statPelajarBaru">0</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-slate-600">Pelajar Lama</span>
+                        <span class="font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-lg border border-teal-100" id="statPelajarLama">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Ringkasan Checklist (Villa Putra Sahaja) -->
+            <div id="checklistKpiCard" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Status Checklist</span>
+                    <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="mt-2.5 grid grid-cols-2 gap-1.5 text-xs">
+                    <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                        <span class="text-slate-500 block">Group WS</span>
+                        <span class="font-bold text-slate-800" id="statWs">0/0</span>
+                    </div>
+                    <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                        <span class="text-slate-500 block">Ambil Baju</span>
+                        <span class="font-bold text-slate-800" id="statBaju">0/0</span>
+                    </div>
+                    <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                        <span class="text-slate-500 block">Buku Bacaan</span>
+                        <span class="font-bold text-slate-800" id="statBuku">0/0</span>
+                    </div>
+                    <div class="bg-orange-50 px-2.5 py-1.5 rounded-lg border border-orange-100">
+                        <span class="text-orange-700 block">Tak Nak Uniform</span>
+                        <span class="font-bold text-orange-800" id="statNoUniform">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Senarai Nama Pelajar & Checklist -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <!-- Header & Tabs Umur -->
+            <div class="p-5 sm:p-6 border-b border-slate-200 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                    <div>
+                        <h2 id="studentListHeading" class="text-lg font-bold text-slate-900">Senarai Nama Pelajar &amp; Checklist</h2>
+                        <p id="studentListSubheading" class="text-xs sm:text-sm text-slate-500">Tandakan kotak senarai semak (list view) di bawah setiap pelajar untuk mengemas kini status</p>
+                    </div>
+
+                    <!-- Tab Umur (Semua, 3 thn, 4 thn, 5 thn, 6 thn) -->
+                    <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl" id="ageTabs">
+                        <button type="button" data-age="all" onclick="setAgeFilter('all')" class="age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                            Semua <span class="ml-1 opacity-80" id="count-age-all">(0)</span>
+                        </button>
+                        <button type="button" data-age="3" onclick="setAgeFilter('3')" class="age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                            3 Thn <span class="ml-1 opacity-80" id="count-age-3">(0)</span>
+                        </button>
+                        <button type="button" data-age="4" onclick="setAgeFilter('4')" class="age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                            4 Thn <span class="ml-1 opacity-80" id="count-age-4">(0)</span>
+                        </button>
+                        <button type="button" data-age="5" onclick="setAgeFilter('5')" class="age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                            5 Thn <span class="ml-1 opacity-80" id="count-age-5">(0)</span>
+                        </button>
+                        <button type="button" data-age="6" onclick="setAgeFilter('6')" class="age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                            6 Thn <span class="ml-1 opacity-80" id="count-age-6">(0)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bar Carian & Penapis Lanjutan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <!-- Carian Nama -->
+                    <div class="lg:col-span-2 relative">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Cari nama pelajar atau no. tel ibu / ayah..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                    </div>
+
+                    <!-- Filter Program -->
+                    <div>
+                        <select id="filterProgram" onchange="applyFilters()" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                            <option value="all">Semua Pakej</option>
+                            <option value="Tadika Sahaja">Tadika Sahaja</option>
+                            <option value="Tadika dan Transit">Tadika dan Transit</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter Status Pelajar -->
+                    <div>
+                        <select id="filterStatus" onchange="applyFilters()" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                            <option value="all">Pelajar Baru &amp; Lama</option>
+                            <option value="Pelajar Baru">Pelajar Baru Sahaja</option>
+                            <option value="Pelajar Lama">Pelajar Lama Sahaja</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter Checklist / Jantina -->
+                    <div>
+                        <select id="filterChecklist" onchange="applyFilters()" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                            <option value="all">Semua Status Checklist</option>
+                            <option value="no_ws">Belum Add Group WS</option>
+                            <option value="no_baju">Belum Ambil Baju</option>
+                            <option value="no_buku">Belum Ambil Buku Bacaan</option>
+                            <option value="no_free_uniform">Belum Uniform Free</option>
+                            <option value="tak_nak_uniform">Tak Nak Baju Uniform</option>
+                            <option value="lelaki">Jantina: Lelaki</option>
+                            <option value="perempuan">Jantina: Perempuan</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paparan Jadual Desktop (md ke atas) -->
+            <div class="hidden md:block overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50/80 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            <th class="py-3.5 px-4 w-12 text-center">Bil</th>
+                            <th class="py-3.5 px-4">Nama Pelajar</th>
+                            <th class="py-3.5 px-3">Umur &amp; Jantina</th>
+                            <th class="py-3.5 px-3">Pakej &amp; Status</th>
+                            <th id="tableChecklistHeader" class="py-3.5 px-4 min-w-[290px]">Checklist Persediaan (List View)</th>
+                            <th class="py-3.5 px-4 text-right">Tindakan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="desktopStudentTableBody" class="divide-y divide-slate-100 text-sm">
+                        <!-- Baris jadual dijana melalui JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paparan Kad Mudah Alih (Mobile < md) -->
+            <div id="mobileStudentCardList" class="md:hidden divide-y divide-slate-200">
+                <!-- Kad pelajar dijana melalui JS -->
+            </div>
+
+            <!-- Empty State jika tiada rekod sepadan -->
+            <div id="emptyState" class="hidden py-12 px-4 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                    </svg>
+                </div>
+                <h3 id="emptyStateTitle" class="text-base font-bold text-slate-800">Tiada rekod pelajar sepadan</h3>
+                <p id="emptyStateDesc" class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Cuba ubah pilihan penapis atau tambah rekod pelajar baharu bagi Cawangan Villa Putra.</p>
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                    <button type="button" onclick="openStudentModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>Tambah Pelajar</span>
+                    </button>
+                    <button type="button" id="resetFilterEmptyBtn" onclick="resetFilters()" class="hidden px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+                        Set Semula Penapis
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bahagian Graf & Pecahan Mengikut Umur -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Graf Lelaki / Perempuan Ikut Umur -->
+            <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Graf Lelaki &amp; Perempuan Ikut Umur</h2>
+                        <p class="text-xs text-slate-500">Perbandingan bilangan pelajar lelaki dan perempuan bagi umur 3, 4, 5 &amp; 6 tahun</p>
+                    </div>
+                    <!-- Legend -->
+                    <div class="flex items-center gap-4 text-xs font-semibold">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-sm bg-sky-500 inline-block"></span>
+                            <span class="text-slate-700">Lelaki</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span>
+                            <span class="text-slate-700">Perempuan</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Native SVG Chart Container -->
+                <div id="ageGenderChartContainer" class="relative w-full h-64 sm:h-72 select-none"></div>
+            </div>
+
+            <!-- Jadual Ringkas Pecahan Umur -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Pecahan Mengikut Umur</h2>
+                    <p class="text-xs text-slate-500 mb-4">Ringkasan kapasiti setiap kelas umur</p>
+                    <div class="space-y-3" id="ageBreakdownList">
+                        <!-- Dijana secara dinamik melalui JS -->
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+                    <span>Sesi Akademik: <strong id="breakdownSessionYear" class="text-slate-700">2027</strong></span>
+                    <span>Cawangan: <strong id="breakdownBranchName" class="text-emerald-700">Villa Putra</strong></span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-10 py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Sistem Rekod Pelajar Sesi 2027–2030 &bull; <strong class="text-slate-700">Villa Putra, U19, BRP &amp; KM</strong></p>
+            <p>Umur 3, 4, 5 &amp; 6 Tahun &bull; Tadika Sahaja / Tadika &amp; Transit</p>
+        </div>
+    </footer>
+
+    <!-- Modal Tambah / Edit Pelajar -->
+    <div id="studentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden my-auto">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+                <div>
+                    <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Tambah Pelajar Baru</h3>
+                    <p id="modalBranchSubtitle" class="text-xs text-slate-500">Cawangan Villa Putra &bull; Sesi 2027</p>
+                </div>
+                <button type="button" onclick="closeStudentModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="studentForm" onsubmit="saveStudent(event)" class="p-6 space-y-4">
+                <input type="hidden" id="studentId">
+
+                <!-- Nama Pelajar & Sesi -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-2">
+                        <label for="studentName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nama Penuh Pelajar <span class="text-rose-500">*</span></label>
+                        <input type="text" id="studentName" required placeholder="Contoh: Muhammad Rayyan bin Ahmad" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label for="studentSession" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Sesi / Tahun <span class="text-rose-500">*</span></label>
+                        <select id="studentSession" onchange="updateModalSessionLabel()" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                            <option value="2027">2027</option>
+                            <option value="2028">2028</option>
+                            <option value="2029">2029</option>
+                            <option value="2030">2030</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Umur & Jantina -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="studentAge" id="studentAgeLabel" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Umur (Sesi 2027) <span class="text-rose-500">*</span></label>
+                        <select id="studentAge" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                            <option value="3">3 Tahun</option>
+                            <option value="4" selected>4 Tahun</option>
+                            <option value="5">5 Tahun</option>
+                            <option value="6">6 Tahun</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="studentGender" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Jantina <span class="text-rose-500">*</span></label>
+                        <select id="studentGender" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                            <option value="Lelaki">Lelaki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pakej & Status Pelajar -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="studentProgram" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Pakej Program <span class="text-rose-500">*</span></label>
+                        <select id="studentProgram" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                            <option value="Tadika Sahaja">Tadika Sahaja</option>
+                            <option value="Tadika dan Transit">Tadika dan Transit</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="studentStatus" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Status Pelajar <span class="text-rose-500">*</span></label>
+                        <select id="studentStatus" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                            <option value="Pelajar Baru">Pelajar Baru</option>
+                            <option value="Pelajar Lama">Pelajar Lama</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- No Telefon Ibu & Ayah (Pilihan) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="phoneIbu" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">No. Tel Ibu (Pilihan)</label>
+                        <input type="tel" id="phoneIbu" placeholder="Contoh: 012-3456789" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label for="phoneAyah" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">No. Tel Ayah (Pilihan)</label>
+                        <input type="tel" id="phoneAyah" placeholder="Contoh: 019-8765432" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+
+                <!-- Checklist Items (Hanya untuk Cawangan Villa Putra) -->
+                <div id="modalChecklistSection" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Checklist Pentadbiran</span>
+
+                    <label class="flex items-center gap-3 cursor-pointer p-1.5 rounded-lg hover:bg-white transition">
+                        <input type="checkbox" id="chkWs" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
+                        <span class="text-sm font-medium text-slate-700">Dah add group WS (WhatsApp)</span>
+                    </label>
+
+                    <label class="flex items-center gap-3 cursor-pointer p-1.5 rounded-lg hover:bg-white transition">
+                        <input type="checkbox" id="chkBaju" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
+                        <span class="text-sm font-medium text-slate-700">Dah ambil baju</span>
+                    </label>
+
+                    <label class="flex items-center gap-3 cursor-pointer p-1.5 rounded-lg hover:bg-white transition">
+                        <input type="checkbox" id="chkBuku" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
+                        <span class="text-sm font-medium text-slate-700">Dah ambil buku bacaan</span>
+                    </label>
+
+                    <label class="flex items-center gap-3 cursor-pointer p-1.5 rounded-lg hover:bg-white transition">
+                        <input type="checkbox" id="chkFreeOldUniform" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
+                        <span class="text-sm font-medium text-slate-700">Uniform free</span>
+                    </label>
+
+                    <label class="flex items-center gap-3 cursor-pointer p-1.5 rounded-lg hover:bg-orange-50/70 transition border-t border-slate-200/70 pt-2.5 mt-1">
+                        <input type="checkbox" id="chkTakNakUniform" class="w-4 h-4 rounded text-orange-600 focus:ring-orange-500 border-slate-300">
+                        <span class="text-sm font-medium text-orange-800">Tak nak baju uniform</span>
+                    </label>
+                </div>
+
+                <!-- Submit & Cancel -->
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeStudentModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm">
+                        Simpan Rekod
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Pengesahan Padam -->
+    <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 mx-auto flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-slate-900">Padam Rekod Pelajar?</h3>
+                <p class="text-sm text-slate-500 mt-1">Anda pasti mahu memadam rekod <strong id="deleteTargetName" class="text-slate-800"></strong> daripada senarai <span id="deleteTargetBranch">Villa Putra</span>?</p>
+            </div>
+            <div class="flex items-center justify-center gap-3 pt-2">
+                <button type="button" onclick="closeDeleteModal()" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+                    Batal
+                </button>
+                <button type="button" onclick="confirmDeleteStudent()" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">
+                    Ya, Padam
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tukar Nama Cawangan -->
+    <div id="renameBranchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+                <h3 class="text-base font-bold text-slate-900">Tukar Nama Cawangan</h3>
+                <button type="button" onclick="closeRenameBranchModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <form onsubmit="saveBranchName(event)" class="p-6 space-y-4">
+                <div>
+                    <label for="branchNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nama Cawangan</label>
+                    <input type="text" id="branchNameInput" required maxlength="30" placeholder="Contoh: Saujana Utama" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div class="flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeRenameBranchModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition">Simpan Nama</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Sambungan Google Sheets -->
+    <div id="sheetsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-2xl overflow-hidden my-auto">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Sambungan Google Sheets</h3>
+                        <p class="text-xs text-slate-500">Auto-Sync Rekod Pelajar Sesi 2027–2030 (Semua Cawangan)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSheetsModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+                <!-- Status & Input URL Web App -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">URL Web App Google Apps Script</span>
+                        <span id="modalSheetsBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                            Bersambung (Auto-Sync)
+                        </span>
+                    </div>
+
+                    <input type="url" id="sheetsWebAppUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <button type="button" onclick="saveAndConnectSheets()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm">
+                            <span>Simpan &amp; Hantar Data (Push)</span>
+                        </button>
+                        <button type="button" onclick="pullFromGoogleSheets(false)" id="btnPullSheets" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition">
+                            <span>Tarik dari Sheets (Pull)</span>
+                        </button>
+                        <button type="button" onclick="disconnectSheets()" id="btnDisconnectSheets" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-rose-600 hover:bg-rose-50 transition ml-auto">
+                            <span>Putuskan</span>
+                        </button>
+                    </div>
+                    <p id="sheetsLastSyncText" class="text-xs text-slate-500">Setiap kali anda tanda checklist atau edit pelajar, data akan dihantar automatik ke Google Sheets apabila bersambung.</p>
+                </div>
+
+                <!-- Panduan Pemasangan 4 Langkah -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-sm font-bold text-slate-900">Cara Sambung ke Google Sheets (2 Minit)</h4>
+                        <button type="button" onclick="copyAppsScriptCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            <span>Salin Kod Apps Script</span>
+                        </button>
+                    </div>
+
+                    <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-600 space-y-1.5 bg-white p-3.5 rounded-xl border border-slate-200">
+                        <li>Buka fail <strong>Google Sheets</strong> baharu (atau sedia ada) di pelayar anda.</li>
+                        <li>Klik menu <strong>Extensions &rarr; Apps Script</strong>, padam kod asal, dan tampal (<em>paste</em>) kod di bawah.</li>
+                        <li>Klik butang <strong>Deploy &rarr; New deployment</strong>, pilih jenis <strong>Web app</strong>, tetapkan <em>Who has access</em> kepada <strong>Anyone</strong>, kemudian klik <strong>Deploy</strong>.</li>
+                        <li>Salin <strong>Web app URL</strong> yang diberikan dan tampal pada ruangan di atas.</li>
+                    </ol>
+
+                    <div class="relative">
+                        <textarea id="appsScriptCodeBox" readonly rows="8" class="w-full p-3 text-xs font-mono bg-slate-900 text-emerald-300 rounded-xl border border-slate-700 focus:outline-none select-all"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Application Script -->
+    <script>
+        // =========================================================================
+        // 1. SIMPANAN DATA SELAMAT & REKOD PELAJAR (SESI 2027–2030)
+        // =========================================================================
+        const safeStorage = (() => {
+            const memoryStore = {};
+            return {
+                getItem(key) {
+                    try {
+                        return window.localStorage.getItem(key);
+                    } catch (e) {
+                        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+                    }
+                },
+                setItem(key, value) {
+                    try {
+                        window.localStorage.setItem(key, value);
+                    } catch (e) {
+                        memoryStore[key] = String(value);
+                    }
+                },
+                removeItem(key) {
+                    try {
+                        window.localStorage.removeItem(key);
+                    } catch (e) {
+                        delete memoryStore[key];
+                    }
+                }
+            };
+        })();
+
+        const STORAGE_KEY = 'villa_putra_students_2027_v18';
+        const PREV_STORAGE_KEY = 'villa_putra_students_2027_v17';
+        const DELETED_KEY = 'villa_putra_deleted_2027_v18';
+        const BRANCH_NAMES_KEY = 'tadika_branch_names_2027_v1';
+        const ACTIVE_BRANCH_KEY = 'tadika_active_branch_2027_v1';
+        const ACTIVE_YEAR_KEY = 'tadika_active_year_2027_2030_v1';
+        const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzqGOyYyiQ8DzfvHGeGwF9eP063tGMTntlxZ6VXKgF2n8ZRjlNGZHRfc_mpdyyg6NRc/exec';
+        const SHEETS_URL_KEY = 'villa_putra_sheets_url_2027';
+        const SHEETS_LAST_SYNC_KEY = 'villa_putra_sheets_last_sync_2027';
+        const SHEETS_DISCONNECTED_KEY = 'villa_putra_sheets_disconnected_2027';
+
+        const AVAILABLE_YEARS = ['2027', '2028', '2029', '2030'];
+
+        const DEFAULT_BRANCHES = [
+            { id: 'villa_putra', defaultName: 'Villa Putra', hasChecklist: true, renamable: false },
+            { id: 'u19', defaultName: 'U19', hasChecklist: false, renamable: false },
+            { id: 'brp', defaultName: 'BRP', hasChecklist: false, renamable: false },
+            { id: 'km', defaultName: 'KM', hasChecklist: false, renamable: true }
+        ];
+
+        // Senarai penuh 29 orang pelajar Cawangan Villa Putra (Sesi 2027)
+        const DEFAULT_STUDENTS = [
+            // 3 TAHUN — TADIKA DAN TRANSIT (PELAJAR BARU)
+            { id: 'vp_3_1', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD ANAS ZAHRIN BIN MUHAMMAD AMIN', age: 3, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_3_2', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD LUQMAN HAKIM BIN MUHAMMAD AMRI FIRDAUS', age: 3, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: true, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+
+            // 4 TAHUN — TADIKA SAHAJA (PELAJAR BARU)
+            { id: 'vp_4_1', branch: 'villa_putra', session: '2027', name: 'AHMAD UWAIS ANAQI BIN SAPRIZAL', age: 4, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+
+            // 4 TAHUN — TADIKA DAN TRANSIT (PELAJAR BARU)
+            { id: 'vp_4_2', branch: 'villa_putra', session: '2027', name: 'BUNGA AYRA AMYSHA BINTI MUHAMMAD FAHMI', age: 4, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: true, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_4_3', branch: 'villa_putra', session: '2027', name: 'NUR AINA TASNEEM BINTI MUHAMMAD AMRI FIRDAUS', age: 4, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_4_4', branch: 'villa_putra', session: '2027', name: 'MUHAMAD AHNAF BIN MUHAMAD ABRAR', age: 4, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_4_5', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD ILYAS BIN MUHAMAD IDRIS', age: 4, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: true, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+
+            // 5 TAHUN — TADIKA SAHAJA
+            { id: 'vp_5_1', branch: 'villa_putra', session: '2027', name: 'AIYASH HAZIQ BIN HERLIMAN', age: 5, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_2', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD AQEEF EUSOFF BIN MUHAMMAD AFANDI', age: 5, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_3', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD KHALAF NABIL BIN MOHAMAD NAZALMIE', age: 5, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_16', branch: 'villa_putra', session: '2027', name: 'WAN MUHAMMAD AQEEL BIN WAN SYAHIR ILMAM', age: 5, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: true, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+
+            // 5 TAHUN — TADIKA DAN TRANSIT
+            { id: 'vp_5_4', branch: 'villa_putra', session: '2027', name: 'AINUL BASYIRAH BINTI MUHAMAD SYAWAL', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_5', branch: 'villa_putra', session: '2027', name: 'AYNA ZUHAILA BINTI AMIRUL RASHID', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_6', branch: 'villa_putra', session: '2027', name: 'KHALISH FATHAN BIN KHAIRUL FAIQ', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_7', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD ADLI BIN ADIB MUQRI', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_8', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD ARIF MIRZA BIN MOHD. ABD. WAHID', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_9', branch: 'villa_putra', session: '2027', name: "MUHAMMAD MUA'DZ MUZAMMIL BIN MOHAMAD EFFANDI", age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_10', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD THAQIF ZAYYAN BIN ABDUL FATTAH', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_11', branch: 'villa_putra', session: '2027', name: 'NUR QAIRA IMANI BINTI LOQMAN', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_12', branch: 'villa_putra', session: '2027', name: 'NUR ZARA HAFIYA BINTI MOHD ARIFFIN', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_13', branch: 'villa_putra', session: '2027', name: 'SAFIYYAH ADDIN BT MUHAMMAD AZRIFIKRI', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_14', branch: 'villa_putra', session: '2027', name: 'SYAZWI ALI BIN MOHD SHAH RIZAL', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_5_15', branch: 'villa_putra', session: '2027', name: 'WAN MUHAMMAD AQEEF BIN WAN MD ASRUL', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+
+            // 6 TAHUN — TADIKA SAHAJA (PELAJAR LAMA)
+            { id: 'vp_6_1', branch: 'villa_putra', session: '2027', name: 'AKID ZAKWAN BIN AHMAD BADIUZZAMAN', age: 6, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_6_2', branch: 'villa_putra', session: '2027', name: 'UMAR ADANIY BIN MUHAMMAD ZHAFRAN', age: 6, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_6_6', branch: 'villa_putra', session: '2027', name: 'NUR HUMAIRA ARISSA BINTI HARIZUDDIN', age: 6, gender: 'Perempuan', program: 'Tadika Sahaja', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+
+            // 6 TAHUN — TADIKA DAN TRANSIT (PELAJAR LAMA)
+            { id: 'vp_6_3', branch: 'villa_putra', session: '2027', name: 'HANA SOFEA BINTI MUHAMMAD ASHRAF', age: 6, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_6_4', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD HUD UKAIL BIN MOHD YUSRI', age: 6, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_6_5', branch: 'villa_putra', session: '2027', name: 'NUR NURIN QAIREEN BINTI NAZRUL', age: 6, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false }
+        ];
+
+        const APPS_SCRIPT_LINES = [
+            'function doGet(e) {',
+            '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+            '  const allStudents = [];',
+            '  ss.getSheets().forEach(sheet => {',
+            '    const rows = sheet.getDataRange().getValues();',
+            '    if (rows.length <= 1) return;',
+            '    const headers = rows[0].map(String);',
+            '    for (let i = 1; i < rows.length; i++) {',
+            '      const r = rows[i];',
+            '      if (!r[0]) continue;',
+            '      const obj = {};',
+            '      headers.forEach((h, idx) => { obj[h] = r[idx]; });',
+            '      allStudents.push({',
+            '        id: String(obj.ID || ""),',
+            '        branch: String(obj.BranchID || "villa_putra"),',
+            '        session: String(obj.Sesi || "2027"),',
+            '        name: String(obj.Nama_Pelajar || ""),',
+            '        age: Number(obj.Umur || 4),',
+            '        gender: String(obj.Jantina || "Lelaki"),',
+            '        program: String(obj.Pakej || "Tadika Sahaja"),',
+            '        status: String(obj.Status || "Pelajar Baru"),',
+            '        phoneIbu: String(obj.No_Tel_Ibu || ""),',
+            '        phoneAyah: String(obj.No_Tel_Ayah || ""),',
+            '        chkWs: obj.Add_Group_WS === "Sudah" || obj.Add_Group_WS === true,',
+            '        chkBaju: obj.Ambil_Baju === "Sudah" || obj.Ambil_Baju === true,',
+            '        chkBuku: obj.Ambil_Buku_Bacaan === "Sudah" || obj.Ambil_Buku_Bacaan === true,',
+            '        chkFreeOldUniform: obj.Uniform_Free === "Sudah" || obj.Uniform_Free === true,',
+            '        chkTakNakUniform: obj.Tak_Nak_Uniform === "Dikecualikan" || obj.Tak_Nak_Uniform === true',
+            '      });',
+            '    }',
+            '  });',
+            '  return ContentService.createTextOutput(JSON.stringify({ status: "ok", students: allStudents })).setMimeType(ContentService.MimeType.JSON);',
+            '}',
+            '',
+            'function doPost(e) {',
+            '  const payload = JSON.parse(e.postData.contents);',
+            '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+            '  const tabName = payload.tabName || "Villa_Putra_2027";',
+            '  let sheet = ss.getSheetByName(tabName);',
+            '  if (!sheet) sheet = ss.insertSheet(tabName);',
+            '  sheet.clearContents();',
+            '  const rows = payload.rows || [];',
+            '  if (rows.length > 0) {',
+            '    sheet.getRange(1, 1, rows.length, rows[0].length).setValues(rows);',
+            '    sheet.getRange(1, 1, 1, rows[0].length).setFontWeight("bold").setBackground("#d1fae5");',
+            '  }',
+            '  return ContentService.createTextOutput(JSON.stringify({ status: "ok", count: Math.max(0, rows.length - 1) })).setMimeType(ContentService.MimeType.JSON);',
+            '}'
+        ];
+
+        let students = [];
+        let deletedIds = [];
+        let activeBranchId = safeStorage.getItem(ACTIVE_BRANCH_KEY) || 'villa_putra';
+        let activeYear = AVAILABLE_YEARS.includes(safeStorage.getItem(ACTIVE_YEAR_KEY)) ? safeStorage.getItem(ACTIVE_YEAR_KEY) : '2027';
+        let activeAgeFilter = 'all';
+        let deleteTargetId = null;
+
+        // =========================================================================
+        // 2. FUNGSI PEMBANTU & PENYIMPANAN DATA
+        // =========================================================================
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function normalizeStudent(item) {
+            const validBranch = DEFAULT_BRANCHES.some(b => b.id === item.branch) ? item.branch : 'villa_putra';
+            const validSession = AVAILABLE_YEARS.includes(String(item.session)) ? String(item.session) : '2027';
+            return {
+                id: String(item.id || ('stu_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+                branch: validBranch,
+                session: validSession,
+                name: String(item.name || '').trim(),
+                age: [3, 4, 5, 6].includes(Number(item.age)) ? Number(item.age) : 4,
+                gender: item.gender === 'Perempuan' ? 'Perempuan' : 'Lelaki',
+                program: item.program === 'Tadika dan Transit' ? 'Tadika dan Transit' : 'Tadika Sahaja',
+                status: item.status === 'Pelajar Lama' ? 'Pelajar Lama' : 'Pelajar Baru',
+                phoneIbu: String(item.phoneIbu || '').trim(),
+                phoneAyah: String(item.phoneAyah || '').trim(),
+                chkWs: Boolean(item.chkWs),
+                chkBaju: Boolean(item.chkBaju),
+                chkBuku: Boolean(item.chkBuku),
+                chkFreeOldUniform: Boolean(item.chkFreeOldUniform),
+                chkTakNakUniform: Boolean(item.chkTakNakUniform)
+            };
+        }
+
+        function loadStudents() {
+            try {
+                const rawDeleted = safeStorage.getItem(DELETED_KEY);
+                deletedIds = rawDeleted ? JSON.parse(rawDeleted) : [];
+                if (!Array.isArray(deletedIds)) deletedIds = [];
+            } catch (e) {
+                deletedIds = [];
+            }
+
+            let savedList = null;
+            try {
+                const raw = safeStorage.getItem(STORAGE_KEY) || safeStorage.getItem(PREV_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        savedList = parsed;
+                    }
+                }
+            } catch (e) {
+                savedList = null;
+            }
+
+            if (!savedList) {
+                students = DEFAULT_STUDENTS.map(normalizeStudent);
+                saveStudentsToStorage();
+                return;
+            }
+
+            const savedMap = new Map(savedList.map(s => [s.id, normalizeStudent(s)]));
+            const merged = [];
+
+            DEFAULT_STUDENTS.forEach(def => {
+                if (deletedIds.includes(def.id)) return;
+                if (savedMap.has(def.id)) {
+                    const existing = savedMap.get(def.id);
+                    merged.push(normalizeStudent({
+                        ...def,
+                        ...existing,
+                        program: def.program,
+                        status: def.status,
+                        chkBaju: existing.chkBaju || def.chkBaju
+                    }));
+                    savedMap.delete(def.id);
+                } else {
+                    merged.push(normalizeStudent(def));
+                }
+            });
+
+            savedMap.forEach(customStu => {
+                if (!deletedIds.includes(customStu.id)) {
+                    merged.push(normalizeStudent(customStu));
+                }
+            });
+
+            students = merged;
+            saveStudentsToStorage();
+        }
+
+        function saveStudentsToStorage() {
+            safeStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+            safeStorage.setItem(DELETED_KEY, JSON.stringify(deletedIds));
+        }
+
+        function getBranchNameMap() {
+            try {
+                const raw = safeStorage.getItem(BRANCH_NAMES_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return (parsed && typeof parsed === 'object') ? parsed : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function getBranchInfo(branchId) {
+            const def = DEFAULT_BRANCHES.find(b => b.id === branchId) || DEFAULT_BRANCHES[0];
+            const customNames = getBranchNameMap();
+            return {
+                ...def,
+                name: (customNames[def.id] && String(customNames[def.id]).trim()) ? String(customNames[def.id]).trim() : def.defaultName
+            };
+        }
+
+        function getActiveBranchStudents() {
+            return students.filter(s => (s.branch || 'villa_putra') === activeBranchId && (s.session || '2027') === activeYear);
+        }
+
+        function getFilteredStudents() {
+            const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const programFilter = document.getElementById('filterProgram')?.value || 'all';
+            const statusFilter = document.getElementById('filterStatus')?.value || 'all';
+            const checklistFilter = document.getElementById('filterChecklist')?.value || 'all';
+            const branch = getBranchInfo(activeBranchId);
+
+            return getActiveBranchStudents().filter(s => {
+                if (activeAgeFilter !== 'all' && String(s.age) !== String(activeAgeFilter)) return false;
+
+                if (query) {
+                    const matchName = s.name.toLowerCase().includes(query);
+                    const matchIbu = (s.phoneIbu || '').toLowerCase().includes(query);
+                    const matchAyah = (s.phoneAyah || '').toLowerCase().includes(query);
+                    if (!matchName && !matchIbu && !matchAyah) return false;
+                }
+
+                if (programFilter !== 'all' && s.program !== programFilter) return false;
+                if (statusFilter !== 'all' && s.status !== statusFilter) return false;
+
+                if (checklistFilter === 'lelaki' && s.gender !== 'Lelaki') return false;
+                if (checklistFilter === 'perempuan' && s.gender !== 'Perempuan') return false;
+
+                if (branch.hasChecklist) {
+                    if (checklistFilter === 'no_ws' && s.chkWs) return false;
+                    if (checklistFilter === 'no_baju' && (s.chkBaju || s.chkTakNakUniform)) return false;
+                    if (checklistFilter === 'no_buku' && s.chkBuku) return false;
+                    if (checklistFilter === 'no_free_uniform' && s.chkFreeOldUniform) return false;
+                    if (checklistFilter === 'tak_nak_uniform' && !s.chkTakNakUniform) return false;
+                }
+
+                return true;
+            });
+        }
+
+        // =========================================================================
+        // 3. KAWALAN CAWANGAN & SESI TAHUN (2027–2030)
+        // =========================================================================
+        function renderBranchUI() {
+            const branchContainer = document.getElementById('branchTabsContainer');
+            if (branchContainer) {
+                branchContainer.innerHTML = DEFAULT_BRANCHES.map(def => {
+                    const info = getBranchInfo(def.id);
+                    const count = students.filter(s => (s.branch || 'villa_putra') === def.id && (s.session || '2027') === activeYear).length;
+                    const isActive = def.id === activeBranchId;
+                    const btnClasses = isActive
+                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+                    const badgeClasses = isActive
+                        ? 'bg-white/20 text-white'
+                        : 'bg-slate-200/80 text-slate-600';
+                    return `
+                        <button type="button" onclick="selectBranch('${def.id}')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${btnClasses}">
+                            <span>${escapeHtml(info.name)}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeClasses}">${count}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const yearContainer = document.getElementById('yearTabsContainer');
+            if (yearContainer) {
+                yearContainer.innerHTML = AVAILABLE_YEARS.map(yr => {
+                    const count = students.filter(s => (s.branch || 'villa_putra') === activeBranchId && (s.session || '2027') === yr).length;
+                    const isActive = yr === activeYear;
+                    const btnClasses = isActive
+                        ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+                    const badgeClasses = isActive
+                        ? 'bg-white/20 text-white'
+                        : 'bg-slate-200/80 text-slate-600';
+                    return `
+                        <button type="button" onclick="selectYear('${yr}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${btnClasses}">
+                            <span>Sesi ${yr}</span>
+                            <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold ${badgeClasses}">${count}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const currentBranch = getBranchInfo(activeBranchId);
+
+            const headerTitle = document.getElementById('headerMainTitle');
+            const headerBadge = document.getElementById('headerBranchBadge');
+            const headerSubtitle = document.getElementById('headerBranchSubtitle');
+            const checklistNote = document.getElementById('branchChecklistNote');
+            const renameBtn = document.getElementById('renameBranchBtn');
+            const checklistKpiCard = document.getElementById('checklistKpiCard');
+            const kpiSection = document.getElementById('kpiSection');
+            const tableChecklistHeader = document.getElementById('tableChecklistHeader');
+            const studentListHeading = document.getElementById('studentListHeading');
+            const studentListSubheading = document.getElementById('studentListSubheading');
+            const filterChecklistEl = document.getElementById('filterChecklist');
+            const breakdownBranchName = document.getElementById('breakdownBranchName');
+            const breakdownSessionYear = document.getElementById('breakdownSessionYear');
+            const statTotalLabel = document.getElementById('statTotalLabel');
+
+            if (headerTitle) headerTitle.textContent = `Senarai Pelajar Sesi ${activeYear}`;
+            if (headerBadge) headerBadge.textContent = `Cawangan ${currentBranch.name}`;
+            if (breakdownBranchName) breakdownBranchName.textContent = currentBranch.name;
+            if (breakdownSessionYear) breakdownSessionYear.textContent = activeYear;
+            if (statTotalLabel) statTotalLabel.textContent = `Jumlah Pelajar ${activeYear}`;
+
+            if (renameBtn) {
+                renameBtn.classList.toggle('hidden', !currentBranch.renamable);
+            }
+
+            if (currentBranch.hasChecklist) {
+                if (headerSubtitle) headerSubtitle.textContent = `Rekod Pendaftaran (3–6 Tahun), Pakej Tadika & Checklist Persediaan (${activeYear})`;
+                if (checklistNote) {
+                    checklistNote.textContent = 'Mod: Dengan Checklist';
+                    checklistNote.className = 'text-xs font-medium px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200';
+                }
+                if (checklistKpiCard) checklistKpiCard.classList.remove('hidden');
+                if (kpiSection) kpiSection.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4';
+                if (tableChecklistHeader) tableChecklistHeader.classList.remove('hidden');
+                if (studentListHeading) studentListHeading.textContent = `Senarai Nama Pelajar & Checklist (${currentBranch.name} - ${activeYear})`;
+                if (studentListSubheading) studentListSubheading.textContent = 'Tandakan kotak senarai semak (list view) di bawah setiap pelajar untuk mengemas kini status';
+                if (filterChecklistEl) {
+                    filterChecklistEl.innerHTML = `
+                        <option value="all">Semua Status Checklist</option>
+                        <option value="no_ws">Belum Add Group WS</option>
+                        <option value="no_baju">Belum Ambil Baju</option>
+                        <option value="no_buku">Belum Ambil Buku Bacaan</option>
+                        <option value="no_free_uniform">Belum Uniform Free</option>
+                        <option value="tak_nak_uniform">Tak Nak Baju Uniform</option>
+                        <option value="lelaki">Jantina: Lelaki</option>
+                        <option value="perempuan">Jantina: Perempuan</option>
+                    `;
+                }
+            } else {
+                if (headerSubtitle) headerSubtitle.textContent = `Rekod Pendaftaran (3–6 Tahun) & Pakej Tadika — Cawangan ${currentBranch.name} (${activeYear})`;
+                if (checklistNote) {
+                    checklistNote.textContent = 'Mod: Tanpa Checklist';
+                    checklistNote.className = 'text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200';
+                }
+                if (checklistKpiCard) checklistKpiCard.classList.add('hidden');
+                if (kpiSection) kpiSection.className = 'grid grid-cols-1 sm:grid-cols-3 gap-4';
+                if (tableChecklistHeader) tableChecklistHeader.classList.add('hidden');
+                if (studentListHeading) studentListHeading.textContent = `Senarai Nama Pelajar (${currentBranch.name} - ${activeYear})`;
+                if (studentListSubheading) studentListSubheading.textContent = 'Paparan pendaftaran mengikut umur, jantina, pakej program & nombor telefon waris';
+                if (filterChecklistEl) {
+                    filterChecklistEl.innerHTML = `
+                        <option value="all">Semua Jantina</option>
+                        <option value="lelaki">Jantina: Lelaki</option>
+                        <option value="perempuan">Jantina: Perempuan</option>
+                    `;
+                }
+            }
+        }
+
+        function selectBranch(branchId) {
+            if (!DEFAULT_BRANCHES.some(b => b.id === branchId)) return;
+            activeBranchId = branchId;
+            safeStorage.setItem(ACTIVE_BRANCH_KEY, activeBranchId);
+            activeAgeFilter = 'all';
+            const filterChecklistEl = document.getElementById('filterChecklist');
+            if (filterChecklistEl) filterChecklistEl.value = 'all';
+
+            renderBranchUI();
+            updateAgeTabsUI();
+            updateDashboardStats();
+            renderStudentList();
+        }
+
+        function selectYear(year) {
+            if (!AVAILABLE_YEARS.includes(String(year))) return;
+            activeYear = String(year);
+            safeStorage.setItem(ACTIVE_YEAR_KEY, activeYear);
+            activeAgeFilter = 'all';
+
+            renderBranchUI();
+            updateAgeTabsUI();
+            updateDashboardStats();
+            renderStudentList();
+        }
+
+        function openRenameBranchModal() {
+            const currentBranch = getBranchInfo(activeBranchId);
+            const input = document.getElementById('branchNameInput');
+            if (input) input.value = currentBranch.name;
+            const modal = document.getElementById('renameBranchModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeRenameBranchModal() {
+            const modal = document.getElementById('renameBranchModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function saveBranchName(event) {
+            event.preventDefault();
+            const input = document.getElementById('branchNameInput');
+            const newName = (input ? input.value : '').trim();
+            if (!newName) return;
+
+            const map = getBranchNameMap();
+            map[activeBranchId] = newName;
+            safeStorage.setItem(BRANCH_NAMES_KEY, JSON.stringify(map));
+
+            closeRenameBranchModal();
+            renderBranchUI();
+            updateDashboardStats();
+            renderStudentList();
+            showToast(`Nama cawangan dikemas kini kepada "${newName}"`);
+        }
+
+        // =========================================================================
+        // 4. PENAPIS UMUR & CARIAN
+        // =========================================================================
+        function setAgeFilter(age) {
+            activeAgeFilter = String(age);
+            updateAgeTabsUI();
+            renderStudentList();
+        }
+
+        function updateAgeTabsUI() {
+            const branchStudents = getActiveBranchStudents();
+            const counts = {
+                all: branchStudents.length,
+                '3': branchStudents.filter(s => Number(s.age) === 3).length,
+                '4': branchStudents.filter(s => Number(s.age) === 4).length,
+                '5': branchStudents.filter(s => Number(s.age) === 5).length,
+                '6': branchStudents.filter(s => Number(s.age) === 6).length
+            };
+
+            Object.keys(counts).forEach(key => {
+                const badge = document.getElementById(`count-age-${key}`);
+                if (badge) badge.textContent = `(${counts[key]})`;
+            });
+
+            document.querySelectorAll('.age-tab').forEach(btn => {
+                const isSelected = btn.getAttribute('data-age') === activeAgeFilter;
+                if (isSelected) {
+                    btn.className = 'age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-emerald-700 shadow-sm';
+                } else {
+                    btn.className = 'age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+                }
+            });
+        }
+
+        function applyFilters() {
+            renderStudentList();
+        }
+
+        function resetFilters() {
+            activeAgeFilter = 'all';
+            const searchEl = document.getElementById('searchInput');
+            const progEl = document.getElementById('filterProgram');
+            const statEl = document.getElementById('filterStatus');
+            const chkEl = document.getElementById('filterChecklist');
+            if (searchEl) searchEl.value = '';
+            if (progEl) progEl.value = 'all';
+            if (statEl) statEl.value = 'all';
+            if (chkEl) chkEl.value = 'all';
+
+            updateAgeTabsUI();
+            renderStudentList();
+        }
+
+        // =========================================================================
+        // 5. STATISTIK KPI & PECAHAN UMUR
+        // =========================================================================
+        function updateDashboardStats() {
+            const branchStudents = getActiveBranchStudents();
+            const total = branchStudents.length;
+            const boys = branchStudents.filter(s => s.gender === 'Lelaki').length;
+            const girls = branchStudents.filter(s => s.gender === 'Perempuan').length;
+            const tadikaSahaja = branchStudents.filter(s => s.program === 'Tadika Sahaja').length;
+            const tadikaTransit = branchStudents.filter(s => s.program === 'Tadika dan Transit').length;
+            const pelajarBaru = branchStudents.filter(s => s.status === 'Pelajar Baru').length;
+            const pelajarLama = branchStudents.filter(s => s.status === 'Pelajar Lama').length;
+
+            const setTxt = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+
+            setTxt('statTotal', total);
+            setTxt('statBoys', boys);
+            setTxt('statGirls', girls);
+            setTxt('statTadikaSahaja', tadikaSahaja);
+            setTxt('statTadikaTransit', tadikaTransit);
+            setTxt('statPelajarBaru', pelajarBaru);
+            setTxt('statPelajarLama', pelajarLama);
+
+            const wsDone = branchStudents.filter(s => s.chkWs).length;
+            const bajuDone = branchStudents.filter(s => s.chkBaju).length;
+            const bukuDone = branchStudents.filter(s => s.chkBuku).length;
+            const noUniform = branchStudents.filter(s => s.chkTakNakUniform).length;
+
+            setTxt('statWs', `${wsDone}/${total}`);
+            setTxt('statBaju', `${bajuDone}/${total}`);
+            setTxt('statBuku', `${bukuDone}/${total}`);
+            setTxt('statNoUniform', noUniform);
+
+            renderAgeBreakdown(branchStudents);
+            renderAgeGenderChart(branchStudents);
+        }
+
+        function renderAgeBreakdown(branchStudents) {
+            const container = document.getElementById('ageBreakdownList');
+            if (!container) return;
+
+            const totalAll = branchStudents.length;
+            const ages = [3, 4, 5, 6];
+
+            container.innerHTML = ages.map(age => {
+                const group = branchStudents.filter(s => Number(s.age) === age);
+                const count = group.length;
+                const bCount = group.filter(s => s.gender === 'Lelaki').length;
+                const gCount = group.filter(s => s.gender === 'Perempuan').length;
+                const pct = totalAll > 0 ? Math.round((count / totalAll) * 100) : 0;
+
+                return `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5">
+                        <div class="flex items-center justify-between text-xs sm:text-sm">
+                            <span class="font-bold text-slate-800">${age} Tahun</span>
+                            <span class="font-extrabold text-emerald-700">${count} pelajar <span class="font-normal text-slate-400">(${pct}%)</span></span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-500">
+                            <span>Lelaki: <strong class="text-sky-700">${bCount}</strong></span>
+                            <span>Perempuan: <strong class="text-rose-700">${gCount}</strong></span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 6. GRAF BAR SVG LELAKI & PEREMPUAN IKUT UMUR
+        // =========================================================================
+        function renderAgeGenderChart(branchStudents) {
+            const container = document.getElementById('ageGenderChartContainer');
+            if (!container) return;
+
+            const ages = [3, 4, 5, 6];
+            const data = ages.map(age => {
+                const list = branchStudents.filter(s => Number(s.age) === age);
+                return {
+                    label: `${age} Tahun`,
+                    boys: list.filter(s => s.gender === 'Lelaki').length,
+                    girls: list.filter(s => s.gender === 'Perempuan').length
+                };
+            });
+
+            const maxVal = Math.max(4, ...data.map(d => Math.max(d.boys, d.girls)));
+            const yMax = Math.ceil(maxVal / 2) * 2;
+            const width = 600;
+            const height = 250;
+            const padLeft = 38;
+            const padRight = 20;
+            const padTop = 24;
+            const padBottom = 36;
+            const chartW = width - padLeft - padRight;
+            const chartH = height - padTop - padBottom;
+
+            const gridSteps = 4;
+            let gridSvg = '';
+            for (let i = 0; i <= gridSteps; i++) {
+                const val = Math.round((yMax / gridSteps) * i);
+                const y = padTop + chartH - (chartH * (val / yMax));
+                gridSvg += `
+                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1" />
+                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Inter, sans-serif">${val}</text>
+                `;
+            }
+
+            const groupWidth = chartW / ages.length;
+            const barWidth = Math.min(34, groupWidth * 0.28);
+            const barGap = 8;
+
+            const barsSvg = data.map((d, idx) => {
+                const centerX = padLeft + groupWidth * idx + groupWidth / 2;
+                const boyH = (d.boys / yMax) * chartH;
+                const girlH = (d.girls / yMax) * chartH;
+                const boyX = centerX - barWidth - barGap / 2;
+                const girlX = centerX + barGap / 2;
+                const boyY = padTop + chartH - boyH;
+                const girlY = padTop + chartH - girlH;
+
+                return `
+                    <g>
+                        <rect x="${boyX}" y="${boyY}" width="${barWidth}" height="${Math.max(0, boyH)}" rx="6" fill="#0ea5e9" />
+                        <text x="${boyX + barWidth / 2}" y="${boyY - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1" font-family="Inter, sans-serif">${d.boys}</text>
+
+                        <rect x="${girlX}" y="${girlY}" width="${barWidth}" height="${Math.max(0, girlH)}" rx="6" fill="#f43f5e" />
+                        <text x="${girlX + barWidth / 2}" y="${girlY - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c" font-family="Inter, sans-serif">${d.girls}</text>
+
+                        <text x="${centerX}" y="${height - 12}" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" font-family="Inter, sans-serif">${d.label}</text>
+                    </g>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
+                    ${gridSvg}
+                    <line x1="${padLeft}" y1="${padTop + chartH}" x2="${width - padRight}" y2="${padTop + chartH}" stroke="#cbd5e1" stroke-width="1.5" />
+                    ${barsSvg}
+                </svg>
+            `;
+        }
+
+        // =========================================================================
+        // 7. PAPARAN SENARAI PELAJAR & CHECKLIST (LIST VIEW)
+        // =========================================================================
+        function renderChecklistListHTML(student) {
+            const items = [
+                {
+                    key: 'chkWs',
+                    label: 'Dah add group WS',
+                    checked: Boolean(student.chkWs),
+                    doneText: 'Sudah',
+                    undoneText: 'Belum',
+                    variant: 'emerald'
+                },
+                {
+                    key: 'chkBaju',
+                    label: 'Dah ambil baju',
+                    checked: Boolean(student.chkBaju),
+                    doneText: 'Sudah',
+                    undoneText: 'Belum',
+                    variant: 'emerald'
+                },
+                {
+                    key: 'chkBuku',
+                    label: 'Dah ambil buku bacaan',
+                    checked: Boolean(student.chkBuku),
+                    doneText: 'Sudah',
+                    undoneText: 'Belum',
+                    variant: 'emerald'
+                },
+                {
+                    key: 'chkFreeOldUniform',
+                    label: 'Uniform free',
+                    checked: Boolean(student.chkFreeOldUniform),
+                    doneText: 'Sudah',
+                    undoneText: 'Belum',
+                    variant: 'emerald'
+                },
+                {
+                    key: 'chkTakNakUniform',
+                    label: 'Tak nak baju uniform',
+                    checked: Boolean(student.chkTakNakUniform),
+                    doneText: 'Dikecualikan',
+                    undoneText: 'Tidak',
+                    variant: 'orange'
+                }
+            ];
+
+            return `
+                <div class="flex flex-col divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden">
+                    ${items.map(item => {
+                        const isOrange = item.variant === 'orange';
+                        const rowBg = item.checked
+                            ? (isOrange ? 'bg-orange-50/90' : 'bg-emerald-50/70')
+                            : 'bg-white hover:bg-slate-50';
+                        const badgeClass = item.checked
+                            ? (isOrange
+                                ? 'bg-orange-100 text-orange-800 border-orange-200'
+                                : 'bg-emerald-100 text-emerald-800 border-emerald-200')
+                            : 'bg-slate-100 text-slate-500 border-slate-200';
+                        const accentClass = isOrange
+                            ? 'text-orange-600 focus:ring-orange-500'
+                            : 'text-emerald-600 focus:ring-emerald-500';
+                        const statusLabel = item.checked ? item.doneText : item.undoneText;
+
+                        return `
+                            <label class="flex items-center justify-between gap-2.5 px-3 py-2 cursor-pointer transition ${rowBg}">
+                                <span class="flex items-center gap-2.5 min-w-0">
+                                    <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleChecklist('${escapeHtml(student.id)}', '${item.key}')" class="w-4 h-4 rounded border-slate-300 ${accentClass} shrink-0">
+                                    <span class="text-xs font-medium text-slate-700 truncate">${item.label}</span>
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border shrink-0 ${badgeClass}">
+                                    ${statusLabel}
+                                </span>
+                            </label>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderStudentList() {
+            const list = getFilteredStudents();
+            const branch = getBranchInfo(activeBranchId);
+            const tbody = document.getElementById('desktopStudentTableBody');
+            const mobileList = document.getElementById('mobileStudentCardList');
+            const emptyState = document.getElementById('emptyState');
+            const resetFilterEmptyBtn = document.getElementById('resetFilterEmptyBtn');
+            const emptyStateTitle = document.getElementById('emptyStateTitle');
+            const emptyStateDesc = document.getElementById('emptyStateDesc');
+
+            if (list.length === 0) {
+                if (tbody) tbody.innerHTML = '';
+                if (mobileList) mobileList.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+
+                const totalInBranch = getActiveBranchStudents().length;
+                if (totalInBranch === 0) {
+                    if (emptyStateTitle) emptyStateTitle.textContent = `Tiada rekod pelajar di ${branch.name} (Sesi ${activeYear})`;
+                    if (emptyStateDesc) emptyStateDesc.textContent = `Klik butang "Tambah Pelajar" untuk mula memasukkan rekod pendaftaran bagi Cawangan ${branch.name} Sesi ${activeYear}.`;
+                    if (resetFilterEmptyBtn) resetFilterEmptyBtn.classList.add('hidden');
+                } else {
+                    if (emptyStateTitle) emptyStateTitle.textContent = 'Tiada rekod pelajar sepadan dengan penapis';
+                    if (emptyStateDesc) emptyStateDesc.textContent = 'Cuba ubah kata kunci carian atau tekan butang set semula penapis di bawah.';
+                    if (resetFilterEmptyBtn) resetFilterEmptyBtn.classList.remove('hidden');
+                }
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add('hidden');
+
+            // 1. Desktop Table Rows
+            if (tbody) {
+                tbody.innerHTML = list.map((s, index) => {
+                    const genderBadge = s.gender === 'Lelaki'
+                        ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">Lelaki</span>'
+                        : '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Perempuan</span>';
+
+                    const programBadge = s.program === 'Tadika dan Transit'
+                        ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">Tadika &amp; Transit</span>'
+                        : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Tadika Sahaja</span>';
+
+                    const statusBadge = s.status === 'Pelajar Lama'
+                        ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">Pelajar Lama</span>'
+                        : '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Pelajar Baru</span>';
+
+                    const phoneLines = [];
+                    if (s.phoneIbu) {
+                        phoneLines.push(`<a href="tel:${escapeHtml(s.phoneIbu)}" class="inline-flex items-center gap-1 text-xs text-slate-600 hover:text-emerald-700 font-medium"><span class="text-slate-400">Ibu:</span> ${escapeHtml(s.phoneIbu)}</a>`);
+                    }
+                    if (s.phoneAyah) {
+                        phoneLines.push(`<a href="tel:${escapeHtml(s.phoneAyah)}" class="inline-flex items-center gap-1 text-xs text-slate-600 hover:text-emerald-700 font-medium"><span class="text-slate-400">Ayah:</span> ${escapeHtml(s.phoneAyah)}</a>`);
+                    }
+                    const phoneHTML = phoneLines.length > 0
+                        ? `<div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">${phoneLines.join('')}</div>`
+                        : `<button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="mt-1.5 inline-flex items-center text-[11px] font-medium text-emerald-600 hover:text-emerald-700">+ Tambah No. Tel Ibu / Ayah</button>`;
+
+                    const checklistCell = branch.hasChecklist
+                        ? `<td class="py-3.5 px-4 align-top">${renderChecklistListHTML(s)}</td>`
+                        : '';
+
+                    return `
+                        <tr class="hover:bg-slate-50/70 transition">
+                            <td class="py-3.5 px-4 text-center font-semibold text-slate-400 align-top">${index + 1}</td>
+                            <td class="py-3.5 px-4 align-top">
+                                <div class="font-bold text-slate-900 leading-snug">${escapeHtml(s.name)}</div>
+                                ${phoneHTML}
+                            </td>
+                            <td class="py-3.5 px-3 align-top">
+                                <div class="font-bold text-slate-800 mb-1">${s.age} Tahun</div>
+                                ${genderBadge}
+                            </td>
+                            <td class="py-3.5 px-3 align-top">
+                                <div class="flex flex-col items-start gap-1.5">
+                                    ${programBadge}
+                                    ${statusBadge}
+                                </div>
+                            </td>
+                            ${checklistCell}
+                            <td class="py-3.5 px-4 text-right align-top">
+                                <div class="inline-flex items-center justify-end gap-1.5">
+                                    <button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="p-2 rounded-xl text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition" title="Sunting Rekod">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" onclick="openDeleteModal('${escapeHtml(s.id)}')" class="p-2 rounded-xl text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition" title="Padam Rekod">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            // 2. Mobile Cards (< md)
+            if (mobileList) {
+                mobileList.innerHTML = list.map((s, index) => {
+                    const genderBadge = s.gender === 'Lelaki'
+                        ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Lelaki</span>'
+                        : '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">Perempuan</span>';
+
+                    const programBadge = s.program === 'Tadika dan Transit'
+                        ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">Tadika &amp; Transit</span>'
+                        : '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">Tadika Sahaja</span>';
+
+                    const statusBadge = s.status === 'Pelajar Lama'
+                        ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-teal-50 text-teal-700 border border-teal-200">Pelajar Lama</span>'
+                        : '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Pelajar Baru</span>';
+
+                    const phoneHTML = (s.phoneIbu || s.phoneAyah)
+                        ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
+                            ${s.phoneIbu ? `<a href="tel:${escapeHtml(s.phoneIbu)}" class="hover:text-emerald-700 font-medium"><span class="text-slate-400">Ibu:</span> ${escapeHtml(s.phoneIbu)}</a>` : ''}
+                            ${s.phoneAyah ? `<a href="tel:${escapeHtml(s.phoneAyah)}" class="hover:text-emerald-700 font-medium"><span class="text-slate-400">Ayah:</span> ${escapeHtml(s.phoneAyah)}</a>` : ''}
+                           </div>`
+                        : `<button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="text-xs font-medium text-emerald-600 hover:text-emerald-700">+ Tambah No. Tel Ibu / Ayah</button>`;
+
+                    return `
+                        <div class="p-4 space-y-3 bg-white">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="space-y-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-bold text-slate-400">#${index + 1}</span>
+                                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">${s.age} Tahun</span>
+                                        ${genderBadge}
+                                    </div>
+                                    <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(s.name)}</h3>
+                                </div>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="p-2 rounded-xl text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition" title="Sunting">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" onclick="openDeleteModal('${escapeHtml(s.id)}')" class="p-2 rounded-xl text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition" title="Padam">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${programBadge}
+                                ${statusBadge}
+                            </div>
+
+                            ${phoneHTML}
+
+                            ${branch.hasChecklist ? `<div class="pt-1">${renderChecklistListHTML(s)}</div>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function toggleChecklist(studentId, field) {
+            const idx = students.findIndex(s => s.id === studentId);
+            if (idx === -1) return;
+
+            students[idx][field] = !students[idx][field];
+            saveStudentsToStorage();
+            updateDashboardStats();
+            renderStudentList();
+            autoSyncSheets();
+        }
+
+        // =========================================================================
+        // 8. MODAL TAMBAH / SUNTING & PADAM PELAJAR
+        // =========================================================================
+        function updateModalSessionLabel() {
+            const yr = document.getElementById('studentSession')?.value || activeYear;
+            const branch = getBranchInfo(activeBranchId);
+            const ageLabel = document.getElementById('studentAgeLabel');
+            const sub = document.getElementById('modalBranchSubtitle');
+            if (ageLabel) ageLabel.innerHTML = `Umur (Sesi ${escapeHtml(yr)}) <span class="text-rose-500">*</span>`;
+            if (sub) sub.textContent = `Cawangan ${branch.name} \u2022 Sesi ${yr}`;
+        }
+
+        function openStudentModal(studentId = null) {
+            const modal = document.getElementById('studentModal');
+            const branch = getBranchInfo(activeBranchId);
+            const checklistSection = document.getElementById('modalChecklistSection');
+            if (checklistSection) {
+                checklistSection.classList.toggle('hidden', !branch.hasChecklist);
+            }
+
+            if (studentId) {
+                const s = students.find(item => item.id === studentId);
+                if (!s) return;
+                document.getElementById('modalTitle').textContent = 'Kemaskini Rekod Pelajar';
+                document.getElementById('studentId').value = s.id;
+                document.getElementById('studentName').value = s.name;
+                document.getElementById('studentSession').value = s.session || activeYear;
+                document.getElementById('studentAge').value = String(s.age);
+                document.getElementById('studentGender').value = s.gender;
+                document.getElementById('studentProgram').value = s.program;
+                document.getElementById('studentStatus').value = s.status;
+                document.getElementById('phoneIbu').value = s.phoneIbu || '';
+                document.getElementById('phoneAyah').value = s.phoneAyah || '';
+                document.getElementById('chkWs').checked = Boolean(s.chkWs);
+                document.getElementById('chkBaju').checked = Boolean(s.chkBaju);
+                document.getElementById('chkBuku').checked = Boolean(s.chkBuku);
+                document.getElementById('chkFreeOldUniform').checked = Boolean(s.chkFreeOldUniform);
+                document.getElementById('chkTakNakUniform').checked = Boolean(s.chkTakNakUniform);
+            } else {
+                document.getElementById('modalTitle').textContent = 'Tambah Pelajar Baru';
+                document.getElementById('studentId').value = '';
+                document.getElementById('studentName').value = '';
+                document.getElementById('studentSession').value = activeYear;
+                document.getElementById('studentAge').value = activeAgeFilter !== 'all' ? activeAgeFilter : '4';
+                document.getElementById('studentGender').value = 'Lelaki';
+                document.getElementById('studentProgram').value = 'Tadika Sahaja';
+                document.getElementById('studentStatus').value = 'Pelajar Baru';
+                document.getElementById('phoneIbu').value = '';
+                document.getElementById('phoneAyah').value = '';
+                document.getElementById('chkWs').checked = false;
+                document.getElementById('chkBaju').checked = false;
+                document.getElementById('chkBuku').checked = false;
+                document.getElementById('chkFreeOldUniform').checked = false;
+                document.getElementById('chkTakNakUniform').checked = false;
+            }
+
+            updateModalSessionLabel();
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeStudentModal() {
+            const modal = document.getElementById('studentModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function saveStudent(event) {
+            event.preventDefault();
+            const existingId = document.getElementById('studentId').value;
+            const name = document.getElementById('studentName').value.trim().toUpperCase();
+            if (!name) return;
+
+            const sessionVal = document.getElementById('studentSession').value || activeYear;
+            const record = normalizeStudent({
+                id: existingId || ('stu_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+                branch: existingId ? (students.find(s => s.id === existingId)?.branch || activeBranchId) : activeBranchId,
+                session: sessionVal,
+                name,
+                age: Number(document.getElementById('studentAge').value),
+                gender: document.getElementById('studentGender').value,
+                program: document.getElementById('studentProgram').value,
+                status: document.getElementById('studentStatus').value,
+                phoneIbu: document.getElementById('phoneIbu').value.trim(),
+                phoneAyah: document.getElementById('phoneAyah').value.trim(),
+                chkWs: document.getElementById('chkWs').checked,
+                chkBaju: document.getElementById('chkBaju').checked,
+                chkBuku: document.getElementById('chkBuku').checked,
+                chkFreeOldUniform: document.getElementById('chkFreeOldUniform').checked,
+                chkTakNakUniform: document.getElementById('chkTakNakUniform').checked
+            });
+
+            if (existingId) {
+                const idx = students.findIndex(s => s.id === existingId);
+                if (idx !== -1) students[idx] = record;
+                showToast(`Rekod ${record.name} berjaya dikemas kini`);
+            } else {
+                students.push(record);
+                showToast(`Pelajar ${record.name} berjaya ditambah`);
+            }
+
+            activeYear = record.session;
+            safeStorage.setItem(ACTIVE_YEAR_KEY, activeYear);
+
+            saveStudentsToStorage();
+            closeStudentModal();
+            renderBranchUI();
+            updateAgeTabsUI();
+            updateDashboardStats();
+            renderStudentList();
+            autoSyncSheets();
+        }
+
+        function openDeleteModal(studentId) {
+            const s = students.find(item => item.id === studentId);
+            if (!s) return;
+            deleteTargetId = studentId;
+            const branch = getBranchInfo(s.branch || activeBranchId);
+            document.getElementById('deleteTargetName').textContent = s.name;
+            document.getElementById('deleteTargetBranch').textContent = `${branch.name} (Sesi ${s.session || activeYear})`;
+            const modal = document.getElementById('deleteModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeDeleteModal() {
+            deleteTargetId = null;
+            const modal = document.getElementById('deleteModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function confirmDeleteStudent() {
+            if (!deleteTargetId) return;
+            const target = students.find(s => s.id === deleteTargetId);
+            students = students.filter(s => s.id !== deleteTargetId);
+            if (!deletedIds.includes(deleteTargetId)) {
+                deletedIds.push(deleteTargetId);
+            }
+            saveStudentsToStorage();
+            closeDeleteModal();
+            renderBranchUI();
+            updateAgeTabsUI();
+            updateDashboardStats();
+            renderStudentList();
+            autoSyncSheets();
+            if (target) {
+                showToast(`Rekod ${target.name} telah dipadam`);
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const bgClass = type === 'error'
+                ? 'bg-rose-600 text-white'
+                : 'bg-slate-900 text-white';
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 ${bgClass}`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // =========================================================================
+        // 9. PENYELARASAN GOOGLE SHEETS (AUTO-SYNC 2-HALA)
+        // =========================================================================
+        function getSheetsUrl() {
+            if (safeStorage.getItem(SHEETS_DISCONNECTED_KEY) === 'true') {
+                return '';
+            }
+            return (safeStorage.getItem(SHEETS_URL_KEY) || DEFAULT_SHEETS_URL).trim();
+        }
+
+        function updateSheetsStatusUI(isSyncing = false) {
+            const url = getSheetsUrl();
+            const dot = document.getElementById('sheetsStatusDot');
+            const btnLabel = document.getElementById('sheetsBtnLabel');
+            const modalBadge = document.getElementById('modalSheetsBadge');
+            const btnDisconnect = document.getElementById('btnDisconnectSheets');
+            const lastSyncEl = document.getElementById('sheetsLastSyncText');
+            const urlInput = document.getElementById('sheetsWebAppUrl');
+
+            if (urlInput && !urlInput.value && url) {
+                urlInput.value = url;
+            }
+
+            if (isSyncing) {
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+                if (btnLabel) btnLabel.textContent = 'Menyelaras...';
+                if (modalBadge) {
+                    modalBadge.textContent = 'Sedang Menyelaras...';
+                    modalBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
+                }
+                return;
+            }
+
+            if (url) {
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+                if (btnLabel) btnLabel.textContent = 'Sheets Aktif';
+                if (modalBadge) {
+                    modalBadge.textContent = 'Bersambung (Auto-Sync)';
+                    modalBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+                }
+                if (btnDisconnect) btnDisconnect.classList.remove('hidden');
+                const lastSync = safeStorage.getItem(SHEETS_LAST_SYNC_KEY);
+                if (lastSyncEl) {
+                    lastSyncEl.textContent = lastSync
+                        ? `Terakhir diselaraskan dengan Google Sheets: ${lastSync}`
+                        : 'Bersambung. Setiap perubahan akan diselaraskan secara automatik ke Google Sheets.';
+                }
+            } else {
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-300';
+                if (btnLabel) btnLabel.textContent = 'Google Sheets';
+                if (modalBadge) {
+                    modalBadge.textContent = 'Belum Disambung';
+                    modalBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700';
+                }
+                if (btnDisconnect) btnDisconnect.classList.add('hidden');
+                if (lastSyncEl) {
+                    lastSyncEl.textContent = 'Setiap kali anda tanda checklist atau edit pelajar, data akan dihantar automatik ke Google Sheets apabila bersambung.';
+                }
+            }
+        }
+
+        function openSheetsModal() {
+            const modal = document.getElementById('sheetsModal');
+            const codeBox = document.getElementById('appsScriptCodeBox');
+            const urlInput = document.getElementById('sheetsWebAppUrl');
+            if (codeBox) codeBox.value = APPS_SCRIPT_LINES.join('\n');
+            if (urlInput) urlInput.value = getSheetsUrl();
+            updateSheetsStatusUI(false);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeSheetsModal() {
+            const modal = document.getElementById('sheetsModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function buildSheetsPayload() {
+            const branch = getBranchInfo(activeBranchId);
+            const list = getActiveBranchStudents();
+            const safeBranchTab = branch.name.replace(/[^a-zA-Z0-9]+/g, '_');
+            const tabName = `${safeBranchTab}_${activeYear}`;
+
+            const headers = [
+                'ID', 'BranchID', 'Cawangan', 'Sesi', 'Nama_Pelajar', 'Umur', 'Jantina',
+                'Pakej', 'Status', 'No_Tel_Ibu', 'No_Tel_Ayah',
+                'Add_Group_WS', 'Ambil_Baju', 'Ambil_Buku_Bacaan', 'Uniform_Free', 'Tak_Nak_Uniform'
+            ];
+
+            const rows = [
+                headers,
+                ...list.map(s => [
+                    s.id,
+                    s.branch || activeBranchId,
+                    branch.name,
+                    s.session || activeYear,
+                    s.name,
+                    s.age,
+                    s.gender,
+                    s.program,
+                    s.status,
+                    s.phoneIbu || '',
+                    s.phoneAyah || '',
+                    branch.hasChecklist ? (s.chkWs ? 'Sudah' : 'Belum') : '-',
+                    branch.hasChecklist ? (s.chkBaju ? 'Sudah' : 'Belum') : '-',
+                    branch.hasChecklist ? (s.chkBuku ? 'Sudah' : 'Belum') : '-',
+                    branch.hasChecklist ? (s.chkFreeOldUniform ? 'Sudah' : 'Belum') : '-',
+                    branch.hasChecklist ? (s.chkTakNakUniform ? 'Dikecualikan' : 'Tidak') : '-'
+                ])
+            ];
+
+            return { tabName, rows };
+        }
+
+        async function pushToGoogleSheets(silent = true) {
+            const url = getSheetsUrl();
+            if (!url) return;
+
+            updateSheetsStatusUI(true);
+            try {
+                const payload = buildSheetsPayload();
+                await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const nowStr = new Date().toLocaleString('ms-MY');
+                safeStorage.setItem(SHEETS_LAST_SYNC_KEY, nowStr);
+                updateSheetsStatusUI(false);
+                if (!silent) {
+                    showToast(`Data (${payload.tabName}) berjaya dihantar ke Google Sheets`);
+                }
+            } catch (err) {
+                updateSheetsStatusUI(false);
+                if (!silent) {
+                    showToast('Gagal menghantar data ke Google Sheets', 'error');
+                }
+            }
+        }
+
+        let syncDebounceTimer = null;
+        function autoSyncSheets() {
+            if (!getSheetsUrl()) return;
+            clearTimeout(syncDebounceTimer);
+            syncDebounceTimer = setTimeout(() => {
+                pushToGoogleSheets(true);
+            }, 600);
+        }
+
+        async function saveAndConnectSheets() {
+            const input = document.getElementById('sheetsWebAppUrl');
+            const url = (input ? input.value : '').trim();
+            if (!url || !url.startsWith('https://script.google.com/')) {
+                showToast('Sila masukkan URL Web App Google Apps Script yang sah', 'error');
+                return;
+            }
+            safeStorage.removeItem(SHEETS_DISCONNECTED_KEY);
+            safeStorage.setItem(SHEETS_URL_KEY, url);
+            await pushToGoogleSheets(false);
+        }
+
+        async function pullFromGoogleSheets(silent = false) {
+            const url = getSheetsUrl();
+            if (!url) {
+                if (!silent) showToast('Sila masukkan URL Web App terlebih dahulu', 'error');
+                return;
+            }
+
+            updateSheetsStatusUI(true);
+            try {
+                const response = await fetch(url, { method: 'GET' });
+                const data = await response.json();
+                if (data && data.status === 'ok' && Array.isArray(data.students)) {
+                    if (data.students.length > 0) {
+                        students = data.students.map(normalizeStudent);
+                        saveStudentsToStorage();
+                        renderBranchUI();
+                        updateAgeTabsUI();
+                        updateDashboardStats();
+                        renderStudentList();
+                    } else if (students.length > 0) {
+                        await pushToGoogleSheets(true);
+                    }
+                    const nowStr = new Date().toLocaleString('ms-MY');
+                    safeStorage.setItem(SHEETS_LAST_SYNC_KEY, nowStr);
+                    updateSheetsStatusUI(false);
+                    if (!silent) {
+                        showToast(`Berjaya tarik ${data.students.length} rekod dari Google Sheets`);
+                    }
+                } else {
+                    throw new Error('Format respons tidak sah');
+                }
+            } catch (err) {
+                updateSheetsStatusUI(false);
+                if (!silent) {
+                    showToast('Gagal menarik data dari Google Sheets. Pastikan akses Web App ialah "Anyone".', 'error');
+                }
+            }
+        }
+
+        function disconnectSheets() {
+            safeStorage.setItem(SHEETS_DISCONNECTED_KEY, 'true');
+            safeStorage.removeItem(SHEETS_URL_KEY);
+            safeStorage.removeItem(SHEETS_LAST_SYNC_KEY);
+            const urlInput = document.getElementById('sheetsWebAppUrl');
+            if (urlInput) urlInput.value = '';
+            updateSheetsStatusUI(false);
+            showToast('Sambungan Google Sheets telah diputuskan');
+        }
+
+        function copyAppsScriptCode() {
+            const box = document.getElementById('appsScriptCodeBox');
+            if (!box) return;
+            box.value = APPS_SCRIPT_LINES.join('\n');
+            box.focus();
+            box.select();
+            try {
+                document.execCommand('copy');
+                showToast('Kod Google Apps Script berjaya disalin');
+            } catch (e) {
+                showToast('Sila tekan Ctrl+C / Salin secara manual dari kotak kod', 'error');
+            }
+        }
+
+        // =========================================================================
+        // 10. EKSPORT KE FAIL CSV (EXCEL)
+        // =========================================================================
+        function exportToCSV() {
+            const branch = getBranchInfo(activeBranchId);
+            const list = getFilteredStudents();
+            if (list.length === 0) {
+                showToast('Tiada rekod untuk dieksport', 'error');
+                return;
+            }
+
+            const headers = branch.hasChecklist
+                ? ['Bil', 'Cawangan', 'Sesi', 'Nama Pelajar', 'Umur', 'Jantina', 'Pakej', 'Status', 'No Tel Ibu', 'No Tel Ayah', 'Dah Add Group WS', 'Dah Ambil Baju', 'Dah Ambil Buku Bacaan', 'Uniform Free', 'Tak Nak Baju Uniform']
+                : ['Bil', 'Cawangan', 'Sesi', 'Nama Pelajar', 'Umur', 'Jantina', 'Pakej', 'Status', 'No Tel Ibu', 'No Tel Ayah'];
+
+            const rows = list.map((s, i) => {
+                const base = [
+                    i + 1,
+                    branch.name,
+                    s.session || activeYear,
+                    `"${String(s.name || '').replace(/"/g, '""')}"`,
+                    `${s.age} Tahun`,
+                    s.gender,
+                    s.program,
+                    s.status,
+                    `"${String(s.phoneIbu || '').replace(/"/g, '""')}"`,
+                    `"${String(s.phoneAyah || '').replace(/"/g, '""')}"`
+                ];
+                if (branch.hasChecklist) {
+                    base.push(
+                        s.chkWs ? 'Sudah' : 'Belum',
+                        s.chkBaju ? 'Sudah' : 'Belum',
+                        s.chkBuku ? 'Sudah' : 'Belum',
+                        s.chkFreeOldUniform ? 'Sudah' : 'Belum',
+                        s.chkTakNakUniform ? 'Dikecualikan' : 'Tidak'
+                    );
+                }
+                return base.join(',');
+            });
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const safeBranch = branch.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+            link.href = url;
+            link.download = `senarai_pelajar_${safeBranch}_${activeYear}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast(`Fail CSV (${branch.name} - Sesi ${activeYear}) berjaya dimuat turun`);
+        }
+
+        // =========================================================================
+        // 11. INISIALISASI APLIKASI
+        // =========================================================================
+        function initApp() {
+            loadStudents();
+            renderBranchUI();
+            updateAgeTabsUI();
+            updateDashboardStats();
+            renderStudentList();
+            updateSheetsStatusUI(false);
+            if (getSheetsUrl()) {
+                pullFromGoogleSheets(true);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
