@@ -28,7 +28,51 @@
            Palet Kod Warna Rasmi — Alfaqeh Kidz Workspace (Soft Red Burgundy)
            ========================================================================== */
         :root {
-/* ... existing code ... -->
+            --bg-main: #fbf5f6;
+            --bg-dot-primary: #e5bcc3;
+            --bg-dot-secondary: #f1d5da;
+            --bg-soft-tint: #fdf2f4;
+            --bg-soft-hover: #fae4e8;
+
+            --border-soft: #ebd3d7;
+            --border-light: #f0dce0;
+
+            --brand-primary: #882d3c;
+            --brand-gradient-start: #9e3b4b;
+            --brand-gradient-mid: #882d3c;
+            --brand-gradient-end: #7a2533;
+            --brand-dark: #681f2b;
+
+            --note-merlot-bg: #f9eaed;
+            --note-merlot-border: #e4bec6;
+            --note-merlot-title: #5c1824;
+
+            --note-rose-bg: #fbeef0;
+            --note-rose-border: #ecc6cd;
+            --note-rose-title: #661e2b;
+
+            --note-velvet-bg: #f6e6ea;
+            --note-velvet-border: #dfb7c1;
+            --note-velvet-title: #521422;
+
+            --note-berry-bg: #f7e8ef;
+            --note-berry-border: #e2bdd0;
+            --note-berry-title: #571835;
+
+            --note-blush-bg: #fbf0ee;
+            --note-blush-border: #ebd0cb;
+            --note-blush-title: #61231f;
+        }
+
+        .bg-burgundy-canvas {
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(var(--bg-dot-primary) 1.3px, transparent 1.3px),
+                radial-gradient(var(--bg-dot-secondary) 1.3px, transparent 1.3px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
         .btn-burgundy-gradient {
             background: linear-gradient(135deg, var(--brand-gradient-start) 0%, var(--brand-gradient-mid) 50%, var(--brand-gradient-end) 100%);
             color: #ffffff;
@@ -61,7 +105,41 @@
         }
 
         .sticky-merlot {
-/* ... existing code ... -->
+            background-color: var(--note-merlot-bg);
+            border: 2px solid var(--note-merlot-border);
+            color: var(--note-merlot-title);
+        }
+
+        .sticky-rose {
+            background-color: var(--note-rose-bg);
+            border: 2px solid var(--note-rose-border);
+            color: var(--note-rose-title);
+        }
+
+        .sticky-velvet {
+            background-color: var(--note-velvet-bg);
+            border: 2px solid var(--note-velvet-border);
+            color: var(--note-velvet-title);
+        }
+
+        .sticky-berry {
+            background-color: var(--note-berry-bg);
+            border: 2px solid var(--note-berry-border);
+            color: var(--note-berry-title);
+        }
+
+        .sticky-blush {
+            background-color: var(--note-blush-bg);
+            border: 2px solid var(--note-blush-border);
+            color: var(--note-blush-title);
+        }
+
+        .sheets-accent-btn {
+            background-color: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #047857;
+        }
+
         .sheets-accent-btn:hover {
             background-color: #d1fae5;
         }
@@ -1060,11 +1138,31 @@
                 .replace(/'/g, '&#39;');
         }
 
+        function normalizeBranchId(rawBranch) {
+            const val = String(rawBranch || '').trim().toLowerCase();
+            if (!val || val === 'villa_putra' || val === 'villa putra' || val === 'villaputra') {
+                return 'villa_putra';
+            }
+            if (val === 'u19') return 'u19';
+            if (val === 'brp') return 'brp';
+            if (val === 'km') return 'km';
+
+            // Semak jika sepadan dengan nama cawangan tersuai
+            const branches = getBranches();
+            const matched = branches.find(b => b.id.toLowerCase() === val || b.name.trim().toLowerCase() === val);
+            return matched ? matched.id : 'villa_putra';
+        }
+
+        function normalizeSessionYear(rawSession) {
+            const yr = String(rawSession || '').trim();
+            return YEARS_LIST.includes(yr) ? yr : '2027';
+        }
+
         function normalizeStudent(raw) {
             return {
                 id: String(raw.id || ('stu_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
-                branch: String(raw.branch || 'villa_putra'),
-                session: String(raw.session || '2027'),
+                branch: normalizeBranchId(raw.branch),
+                session: normalizeSessionYear(raw.session),
                 name: String(raw.name || '').trim().toUpperCase(),
                 age: [3, 4, 5, 6].includes(Number(raw.age)) ? Number(raw.age) : 4,
                 gender: raw.gender === 'Perempuan' ? 'Perempuan' : 'Lelaki',
@@ -1145,25 +1243,40 @@
             renderBranchUI();
         }
 
-        function selectBranch(branchId, checklistFilterPreset = null) {
+        function selectBranch(branchId, checklistFilterPreset = null, shouldScroll = false) {
+            const resolvedBranch = getBranchInfo(normalizeBranchId(branchId));
             activeViewMode = 'branch';
-            activeBranchId = branchId;
+            activeBranchId = resolvedBranch.id;
+            activeAgeFilter = 'all';
+
             safeStorage.setItem(ACTIVE_VIEW_KEY, 'branch');
-            safeStorage.setItem(ACTIVE_BRANCH_KEY, branchId);
+            safeStorage.setItem(ACTIVE_BRANCH_KEY, activeBranchId);
+
+            const chkSelect = document.getElementById('filterChecklist');
+            const progSelect = document.getElementById('filterProgram');
+            const statSelect = document.getElementById('filterStatus');
+            const searchEl = document.getElementById('searchInput');
 
             if (checklistFilterPreset) {
-                activeAgeFilter = 'all';
-                const chkSelect = document.getElementById('filterChecklist');
-                const progSelect = document.getElementById('filterProgram');
-                const statSelect = document.getElementById('filterStatus');
-                const searchEl = document.getElementById('searchInput');
                 if (chkSelect) chkSelect.value = checklistFilterPreset;
                 if (progSelect) progSelect.value = 'all';
                 if (statSelect) statSelect.value = 'all';
                 if (searchEl) searchEl.value = '';
+            } else if (!resolvedBranch.hasChecklist && chkSelect) {
+                const chkOnlyValues = ['no_ws', 'no_baju', 'no_buku', 'no_free_uniform', 'tak_nak_uniform'];
+                if (chkOnlyValues.includes(chkSelect.value)) {
+                    chkSelect.value = 'all';
+                }
             }
 
             renderBranchUI();
+
+            if (shouldScroll) {
+                const branchView = document.getElementById('branchDetailView');
+                if (branchView) {
+                    branchView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
         }
 
         function selectYear(yearStr) {
@@ -1392,7 +1505,7 @@
                     sum3 += c3; sum4 += c4; sum5 += c5; sum6 += c6;
 
                     return `
-                        <tr onclick="selectBranch('${b.id}')" class="hover:bg-[#fdf2f4] cursor-pointer transition">
+                        <tr onclick="selectBranch('${b.id}', null, true)" class="hover:bg-[#fdf2f4] cursor-pointer transition">
                             <td class="py-3.5 px-4 font-bold text-[#1e293b]">
                                 <div class="flex items-center gap-2">
                                     <span>${escapeHtml(b.name)}</span>
@@ -1877,14 +1990,14 @@
 
                     const phoneLines = [];
                     if (s.phoneIbu) {
-                        phoneLines.push(`<a href="tel:${escapeHtml(s.phoneIbu)}" class="inline-flex items-center gap-1 text-xs text-[#475569] hover:text-[#882d3c] font-semibold"><span class="text-[#64748b]">Ibu:</span> ${escapeHtml(s.phoneIbu)}</a>`);
+                        phoneLines.push(`<a href="tel:${escapeHtml(s.phoneIbu)}" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs bg-[#fdf2f4] border border-[#ebd3d7] text-[#5c1824] hover:bg-[#fae4e8] font-semibold"><span class="text-[#882d3c]">No. Ibu:</span> ${escapeHtml(s.phoneIbu)}</a>`);
                     }
                     if (s.phoneAyah) {
-                        phoneLines.push(`<a href="tel:${escapeHtml(s.phoneAyah)}" class="inline-flex items-center gap-1 text-xs text-[#475569] hover:text-[#882d3c] font-semibold"><span class="text-[#64748b]">Ayah:</span> ${escapeHtml(s.phoneAyah)}</a>`);
+                        phoneLines.push(`<a href="tel:${escapeHtml(s.phoneAyah)}" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs bg-[#fdf2f4] border border-[#ebd3d7] text-[#5c1824] hover:bg-[#fae4e8] font-semibold"><span class="text-[#882d3c]">No. Ayah:</span> ${escapeHtml(s.phoneAyah)}</a>`);
                     }
                     const phoneHTML = phoneLines.length > 0
-                        ? `<div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">${phoneLines.join('')}</div>`
-                        : `<button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="mt-1.5 inline-flex items-center text-[11px] font-semibold text-[#882d3c] hover:text-[#681f2b]">+ Tambah No. Tel Ibu / Ayah</button>`;
+                        ? `<div class="mt-2 flex flex-wrap items-center gap-2">${phoneLines.join('')}</div>`
+                        : `<button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="mt-1.5 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#fdf2f4] text-[#882d3c] border border-[#ebd3d7] hover:bg-[#fae4e8] transition">+ Tambah No. Tel Ibu / Ayah</button>`;
 
                     const checklistCell = branch.hasChecklist
                         ? `<td class="py-3.5 px-4 align-top">${renderChecklistListHTML(s)}</td>`
