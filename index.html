@@ -3,35 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Senarai Pelajar Sesi 2027–2030 - Pengurusan Tadika</title>
+    <title>Senarai Pelajar Sesi 2027–2030 - Alfaqeh Kidz Workspace</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
+    <!-- Google Fonts: Quicksand -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         if (typeof tailwind !== 'undefined') {
             tailwind.config = {
                 theme: {
                     extend: {
                         fontFamily: {
-                            sans: ['Inter', 'sans-serif']
+                            sans: ['Quicksand', 'sans-serif']
                         }
                     }
                 }
             };
         }
     </script>
+    <style>
+        /* ==========================================================================
+           Palet Kod Warna Rasmi — Alfaqeh Kidz Workspace (Soft Red Burgundy)
+           ========================================================================== */
+        :root {
+/* ... existing code ... -->
+        .btn-burgundy-gradient {
+            background: linear-gradient(135deg, var(--brand-gradient-start) 0%, var(--brand-gradient-mid) 50%, var(--brand-gradient-end) 100%);
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-burgundy-gradient:hover {
+            background: var(--brand-dark);
+        }
+
+        .shadow-burgundy {
+            box-shadow: 0 8px 24px -4px rgba(114, 34, 48, 0.08), 0 2px 6px -1px rgba(114, 34, 48, 0.04);
+        }
+
+        .shadow-burgundy-sm {
+            box-shadow: 0 4px 14px -2px rgba(114, 34, 48, 0.08);
+        }
+
+        .input-soft-tint {
+            background-color: var(--bg-soft-tint);
+            border-color: var(--border-soft);
+        }
+
+        .input-soft-tint:hover {
+            background-color: var(--bg-soft-hover);
+        }
+
+        .input-soft-tint:focus {
+            background-color: #ffffff;
+        }
+
+        .sticky-merlot {
+/* ... existing code ... -->
+        .sheets-accent-btn:hover {
+            background-color: #d1fae5;
+        }
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-burgundy-canvas text-[#1e293b] font-sans antialiased min-h-screen flex flex-col">
 
     <!-- Top Navigation / Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <header class="bg-white/95 backdrop-blur-sm border-b border-[#ebd3d7] sticky top-0 z-30 shadow-burgundy-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-md shadow-emerald-200 shrink-0">
+                    <div class="w-11 h-11 rounded-3xl btn-burgundy-gradient flex items-center justify-center text-white shadow-burgundy-sm shrink-0">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
@@ -39,31 +82,31 @@
                     </div>
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <h1 id="headerMainTitle" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Senarai Pelajar Sesi 2027</h1>
-                            <span id="headerBranchBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            <h1 id="headerMainTitle" class="text-lg sm:text-xl font-bold text-[#1e293b] tracking-tight">Senarai Pelajar Sesi 2027</h1>
+                            <span id="headerBranchBadge" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-[#f2d6dc] text-[#7a2332] border border-[#e4bec6]">
                                 Cawangan Villa Putra
                             </span>
                         </div>
-                        <p id="headerBranchSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">Rekod Pendaftaran (3–6 Tahun), Pakej Tadika &amp; Checklist Persediaan</p>
+                        <p id="headerBranchSubtitle" class="text-xs sm:text-sm text-[#64748b] mt-0.5">Alfaqeh Kidz Workspace &bull; Rekod Pendaftaran (3–6 Tahun)</p>
                     </div>
                 </div>
 
                 <!-- Action Buttons -->
                 <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
-                    <button type="button" onclick="openSheetsModal()" id="sheetsConnectBtn" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 active:bg-slate-100 transition shadow-sm">
+                    <button type="button" onclick="openSheetsModal()" id="sheetsConnectBtn" class="sheets-accent-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition shadow-burgundy-sm">
                         <span id="sheetsStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 text-[#047857]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
                         <span id="sheetsBtnLabel">Sheets Aktif</span>
                     </button>
-                    <button type="button" onclick="exportToCSV()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 active:bg-slate-100 transition shadow-sm">
-                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <button type="button" onclick="exportToCSV()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold text-[#5c1824] bg-[#fdf2f4] border border-[#ebd3d7] hover:bg-[#fae4e8] active:bg-[#f2d6dc] transition shadow-burgundy-sm">
+                        <svg class="w-4 h-4 text-[#882d3c]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                         </svg>
                         <span>Eksport CSV</span>
                     </button>
-                    <button type="button" onclick="openStudentModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 transition shadow-sm shadow-emerald-200">
+                    <button type="button" onclick="openStudentModal()" class="btn-burgundy-gradient inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition shadow-burgundy-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                         </svg>
@@ -75,26 +118,26 @@
     </header>
 
     <!-- Bar Pemilih Cawangan & Sesi (2027–2030) -->
-    <div class="bg-white border-b border-slate-200">
+    <div class="bg-white/90 border-b border-[#ebd3d7]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="dashboardTabBtn" onclick="selectDashboardView()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-900 text-white border-slate-900 shadow-sm">
+                    <button type="button" id="dashboardTabBtn" onclick="selectDashboardView()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition btn-burgundy-gradient border-[#882d3c] shadow-burgundy-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 12a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z" />
                         </svg>
                         <span>Dashboard</span>
                     </button>
-                    <span class="hidden sm:inline-block h-5 w-px bg-slate-200 mx-0.5"></span>
+                    <span class="hidden sm:inline-block h-5 w-px bg-[#ebd3d7] mx-0.5"></span>
                     <div class="flex flex-wrap items-center gap-2" id="branchTabsContainer">
                         <!-- Dijana secara dinamik melalui JS -->
                     </div>
                 </div>
                 <div class="flex items-center gap-2 self-start sm:self-auto">
-                    <span id="branchChecklistNote" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span id="branchChecklistNote" class="text-xs font-semibold px-3 py-1 rounded-full bg-[#fdf2f4] text-[#882d3c] border border-[#ebd3d7]">
                         Mod: Dengan Checklist
                     </span>
-                    <button type="button" id="renameBranchBtn" onclick="openRenameBranchModal()" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition" title="Tukar nama cawangan ini">
+                    <button type="button" id="renameBranchBtn" onclick="openRenameBranchModal()" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-[#7a2332] bg-[#f9eaed] hover:bg-[#fae4e8] border border-[#e4bec6] transition" title="Tukar nama cawangan ini">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                         </svg>
@@ -104,8 +147,8 @@
             </div>
 
             <!-- Pemilih Sesi / Tahun (2027 - 2030) -->
-            <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Sesi / Tahun:</span>
+            <div class="pt-2 border-t border-[#f0dce0] flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#882d3c]/75 mr-1">Sesi / Tahun:</span>
                 <div class="flex flex-wrap items-center gap-1.5" id="yearTabsContainer">
                     <!-- Dijana secara dinamik melalui JS -->
                 </div>
@@ -121,17 +164,17 @@
         <!-- =============================================================== -->
         <div id="overallDashboardView" class="space-y-6">
             <!-- Banner Ringkasan Dashboard -->
-            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-900 rounded-2xl p-5 sm:p-6 text-white shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div style="background: linear-gradient(135deg, #9e3b4b 0%, #882d3c 50%, #7a2533 100%);" class="rounded-3xl p-5 sm:p-6 text-white shadow-burgundy flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border border-[#7a2533]">
                 <div>
-                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-emerald-300 border border-white/10 mb-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span>Ringkasan Eksekutif &bull; Semua Cawangan</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-[#fbeef0] border border-white/20 mb-2">
+                        <span class="w-2 h-2 rounded-full bg-[#f5dce1]"></span>
+                        <span>Alfaqeh Kidz Workspace &bull; Semua Cawangan</span>
                     </div>
-                    <h2 id="dashBannerTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight">Dashboard Enrolmen Sesi 2027</h2>
-                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Gabungan rekod pendaftaran bagi Cawangan Villa Putra, U19, BRP &amp; KM</p>
+                    <h2 id="dashBannerTitle" class="text-xl sm:text-2xl font-bold tracking-tight">Dashboard Enrolmen Sesi 2027</h2>
+                    <p class="text-xs sm:text-sm text-[#f9eaed]/90 mt-1">Gabungan rekod pendaftaran bagi Cawangan Villa Putra, U19, BRP &amp; KM</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="selectBranch('villa_putra')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-sm">
+                    <button type="button" onclick="selectBranch('villa_putra')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#fbeef0] hover:bg-white text-[#681f2b] transition shadow-burgundy-sm">
                         <span>Senarai &amp; Checklist Villa Putra</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -140,38 +183,38 @@
                 </div>
             </div>
 
-            <!-- 4 Kad KPI Keseluruhan -->
+            <!-- 4 Kad KPI Keseluruhan (Sticky Note Palette) -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <!-- KPI 1: Jumlah Keseluruhan Pelajar -->
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <!-- KPI 1: Merlot -->
+                <div class="sticky-merlot rounded-3xl p-5 shadow-burgundy flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                        <span id="dashTotalLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Jumlah Semua Cawangan</span>
-                        <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+                        <span id="dashTotalLabel" class="text-xs font-bold uppercase tracking-wider text-[#7a2332]">Jumlah Semua Cawangan</span>
+                        <span class="p-2 rounded-2xl bg-[#f2d6dc] text-[#7a2332]">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
                         </span>
                     </div>
                     <div class="mt-3">
-                        <div class="text-3xl font-extrabold text-slate-900" id="dashTotal">0</div>
-                        <div class="flex flex-wrap items-center gap-2 mt-2 text-xs font-medium">
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">
-                                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                        <div class="text-3xl font-bold text-[#5c1824]" id="dashTotal">0</div>
+                        <div class="flex flex-wrap items-center gap-2 mt-2 text-xs font-semibold">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/80 text-[#5c1824] border border-[#e4bec6]">
+                                <span class="w-2 h-2 rounded-full bg-[#882d3c]"></span>
                                 Lelaki: <strong id="dashBoys">0</strong>
                             </span>
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">
-                                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/80 text-[#732347] border border-[#e2bdd0]">
+                                <span class="w-2 h-2 rounded-full bg-[#c96a7c]"></span>
                                 Perempuan: <strong id="dashGirls">0</strong>
                             </span>
                         </div>
                     </div>
                 </div>
 
-                <!-- KPI 2: Pakej Program Keseluruhan -->
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <!-- KPI 2: Rose -->
+                <div class="sticky-rose rounded-3xl p-5 shadow-burgundy flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pakej (Semua Cawangan)</span>
-                        <span class="p-2 rounded-xl bg-amber-50 text-amber-600">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#882d3c]">Pakej (Semua Cawangan)</span>
+                        <span class="p-2 rounded-2xl bg-[#f5dce1] text-[#882d3c]">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
@@ -179,21 +222,21 @@
                     </div>
                     <div class="mt-3 space-y-2">
                         <div class="flex items-center justify-between text-sm">
-                            <span class="text-slate-600">Tadika Sahaja</span>
-                            <span class="font-bold text-slate-900 bg-slate-100 px-2.5 py-0.5 rounded-lg" id="dashTadikaSahaja">0</span>
+                            <span class="text-[#661e2b] font-medium">Tadika Sahaja</span>
+                            <span class="font-bold text-[#661e2b] bg-white/80 border border-[#ecc6cd] px-3 py-0.5 rounded-full" id="dashTadikaSahaja">0</span>
                         </div>
                         <div class="flex items-center justify-between text-sm">
-                            <span class="text-slate-600">Tadika &amp; Transit</span>
-                            <span class="font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-lg" id="dashTadikaTransit">0</span>
+                            <span class="text-[#661e2b] font-medium">Tadika &amp; Transit</span>
+                            <span class="font-bold text-[#882d3c] bg-[#f5dce1] px-3 py-0.5 rounded-full" id="dashTadikaTransit">0</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- KPI 3: Pelajar Baru vs Lama Keseluruhan -->
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <!-- KPI 3: Velvet -->
+                <div class="sticky-velvet rounded-3xl p-5 shadow-burgundy flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Kemasukan Keseluruhan</span>
-                        <span class="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#6b1d2e]">Kemasukan Keseluruhan</span>
+                        <span class="p-2 rounded-2xl bg-[#ecd0d7] text-[#6b1d2e]">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
@@ -201,21 +244,21 @@
                     </div>
                     <div class="mt-3 space-y-2">
                         <div class="flex items-center justify-between text-sm">
-                            <span class="text-slate-600">Pelajar Baru</span>
-                            <span class="font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-100" id="dashPelajarBaru">0</span>
+                            <span class="text-[#521422] font-medium">Pelajar Baru</span>
+                            <span class="font-bold text-[#6b1d2e] bg-white/80 px-3 py-0.5 rounded-full border border-[#dfb7c1]" id="dashPelajarBaru">0</span>
                         </div>
                         <div class="flex items-center justify-between text-sm">
-                            <span class="text-slate-600">Pelajar Lama</span>
-                            <span class="font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-lg border border-teal-100" id="dashPelajarLama">0</span>
+                            <span class="text-[#521422] font-medium">Pelajar Lama</span>
+                            <span class="font-bold text-[#521422] bg-[#ecd0d7] px-3 py-0.5 rounded-full" id="dashPelajarLama">0</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- KPI 4: Persediaan Checklist Villa Putra -->
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <!-- KPI 4: Berry -->
+                <div class="sticky-berry rounded-3xl p-5 shadow-burgundy flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Persediaan Villa Putra</span>
-                        <span class="p-2 rounded-xl bg-teal-50 text-teal-600">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#732347]">Persediaan Villa Putra</span>
+                        <span class="p-2 rounded-2xl bg-[#eed2e0] text-[#732347]">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                             </svg>
@@ -223,11 +266,11 @@
                     </div>
                     <div class="mt-3">
                         <div class="flex items-baseline justify-between">
-                            <span class="text-2xl font-extrabold text-slate-900" id="dashVpChecklistPct">0%</span>
-                            <span class="text-xs text-slate-500" id="dashVpChecklistSummary">0 item selesai</span>
+                            <span class="text-2xl font-bold text-[#571835]" id="dashVpChecklistPct">0%</span>
+                            <span class="text-xs font-medium text-[#732347]" id="dashVpChecklistSummary">0 item selesai</span>
                         </div>
-                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-2">
-                            <div id="dashVpChecklistBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        <div class="w-full h-2.5 bg-white/80 rounded-full overflow-hidden mt-2 border border-[#e2bdd0]">
+                            <div id="dashVpChecklistBar" class="h-full bg-[#882d3c] rounded-full transition-all duration-300" style="width: 0%"></div>
                         </div>
                     </div>
                 </div>
@@ -236,30 +279,30 @@
             <!-- Baris Carta 1: Perbandingan Cawangan & Pecahan Umur Keseluruhan -->
             <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <!-- Carta 1: Lelaki & Perempuan Mengikut Cawangan -->
-                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
+                <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-[#ebd3d7] shadow-burgundy flex flex-col">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
                         <div>
-                            <h3 class="text-base sm:text-lg font-bold text-slate-900">Perbandingan Mengikut Cawangan</h3>
-                            <p class="text-xs text-slate-500">Jumlah pelajar lelaki &amp; perempuan di setiap cawangan</p>
+                            <h3 class="text-base sm:text-lg font-bold text-[#1e293b]">Perbandingan Mengikut Cawangan</h3>
+                            <p class="text-xs text-[#64748b]">Jumlah pelajar lelaki &amp; perempuan di setiap cawangan</p>
                         </div>
                         <div class="flex items-center gap-3 text-xs font-semibold">
-                            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-sky-500"></span>Lelaki</span>
-                            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-500"></span>Perempuan</span>
+                            <span class="inline-flex items-center gap-1.5 text-[#5c1824]"><span class="w-3 h-3 rounded-full bg-[#882d3c]"></span>Lelaki</span>
+                            <span class="inline-flex items-center gap-1.5 text-[#732347]"><span class="w-3 h-3 rounded-full bg-[#d98290]"></span>Perempuan</span>
                         </div>
                     </div>
                     <div id="dashBranchChartContainer" class="relative w-full h-64 select-none"></div>
                 </div>
 
                 <!-- Carta 2: Pecahan Umur Keseluruhan (3–6 Tahun) -->
-                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
+                <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-[#ebd3d7] shadow-burgundy flex flex-col">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
                         <div>
-                            <h3 class="text-base sm:text-lg font-bold text-slate-900">Pecahan Umur (Semua Cawangan)</h3>
-                            <p class="text-xs text-slate-500">Taburan umur 3, 4, 5 &amp; 6 tahun bagi semua cawangan</p>
+                            <h3 class="text-base sm:text-lg font-bold text-[#1e293b]">Pecahan Umur (Semua Cawangan)</h3>
+                            <p class="text-xs text-[#64748b]">Taburan umur 3, 4, 5 &amp; 6 tahun bagi semua cawangan</p>
                         </div>
                         <div class="flex items-center gap-3 text-xs font-semibold">
-                            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500"></span>Tadika Sahaja</span>
-                            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-500"></span>Tadika &amp; Transit</span>
+                            <span class="inline-flex items-center gap-1.5 text-[#5c1824]"><span class="w-3 h-3 rounded-full bg-[#9e3b4b]"></span>Tadika Sahaja</span>
+                            <span class="inline-flex items-center gap-1.5 text-[#61231f]"><span class="w-3 h-3 rounded-full bg-[#d4968c]"></span>Tadika &amp; Transit</span>
                         </div>
                     </div>
                     <div id="dashAgeChartContainer" class="relative w-full h-64 select-none"></div>
@@ -267,17 +310,17 @@
             </section>
 
             <!-- Jadual Matriks Ringkasan Semua Cawangan -->
-            <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <section class="bg-white/95 rounded-3xl border border-[#ebd3d7] shadow-burgundy overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-[#f0dce0] bg-[#fdf2f4]/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div>
-                        <h3 id="dashMatrixHeading" class="text-lg font-bold text-slate-900">Ringkasan Enrolmen Mengikut Cawangan (Sesi 2027)</h3>
-                        <p class="text-xs sm:text-sm text-slate-500">Klik mana-mana cawangan untuk melihat atau mengemas kini senarai nama pelajar</p>
+                        <h3 id="dashMatrixHeading" class="text-lg font-bold text-[#1e293b]">Ringkasan Enrolmen Mengikut Cawangan (Sesi 2027)</h3>
+                        <p class="text-xs sm:text-sm text-[#64748b]">Klik mana-mana cawangan untuk melihat atau mengemas kini senarai nama pelajar</p>
                     </div>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-sm">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            <tr class="bg-[#fdf2f4] border-b border-[#ebd3d7] text-xs font-bold uppercase tracking-wider text-[#7a2332]">
                                 <th class="py-3.5 px-4">Cawangan</th>
                                 <th class="py-3.5 px-3 text-center">3 Thn</th>
                                 <th class="py-3.5 px-3 text-center">4 Thn</th>
@@ -290,10 +333,10 @@
                                 <th class="py-3.5 px-4 text-right">Paparan</th>
                             </tr>
                         </thead>
-                        <tbody id="dashBranchMatrixBody" class="divide-y divide-slate-100">
+                        <tbody id="dashBranchMatrixBody" class="divide-y divide-[#f0dce0]">
                             <!-- Dijana melalui JS -->
                         </tbody>
-                        <tfoot id="dashBranchMatrixFoot" class="bg-slate-50/90 border-t-2 border-slate-200 font-bold text-slate-900">
+                        <tfoot id="dashBranchMatrixFoot" class="bg-[#f9eaed] border-t-2 border-[#e4bec6] font-bold text-[#5c1824]">
                             <!-- Dijana melalui JS -->
                         </tfoot>
                     </table>
@@ -303,24 +346,24 @@
             <!-- Baris Bawah: Trend Sesi 2027–2030 & Tindakan Segera Checklist -->
             <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- Trend Enrolmen 2027 - 2030 -->
-                <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
+                <div class="lg:col-span-2 bg-white/95 rounded-3xl p-5 sm:p-6 border border-[#ebd3d7] shadow-burgundy flex flex-col">
                     <div class="mb-4">
-                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Perbandingan Sesi 2027 – 2030</h3>
-                        <p class="text-xs text-slate-500">Jumlah keseluruhan pelajar berdaftar merentas tahun akademik</p>
+                        <h3 class="text-base sm:text-lg font-bold text-[#1e293b]">Perbandingan Sesi 2027 – 2030</h3>
+                        <p class="text-xs text-[#64748b]">Jumlah keseluruhan pelajar berdaftar merentas tahun akademik</p>
                     </div>
                     <div id="dashYearTrendContainer" class="relative w-full h-56 select-none"></div>
                 </div>
 
                 <!-- Tindakan Segera Villa Putra -->
-                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div class="sticky-blush rounded-3xl p-5 sm:p-6 shadow-burgundy flex flex-col justify-between">
                     <div>
-                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Status Checklist Villa Putra</h3>
-                        <p class="text-xs text-slate-500 mb-4">Klik item di bawah untuk terus menapis senarai pelajar</p>
+                        <h3 class="text-base sm:text-lg font-bold text-[#61231f]">Status Checklist Villa Putra</h3>
+                        <p class="text-xs text-[#82342e] mb-4">Klik item di bawah untuk terus menapis senarai pelajar</p>
                         <div id="dashActionAlerts" class="space-y-2.5">
                             <!-- Dijana melalui JS -->
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                    <div class="mt-4 pt-3 border-t border-[#ebd0cb] text-xs text-[#82342e]">
                         Data diselaraskan secara automatik dengan Google Sheets apabila aktif.
                     </div>
                 </div>
@@ -332,38 +375,38 @@
         <!-- =============================================================== -->
         <div id="branchDetailView" class="hidden space-y-6">
 
-        <!-- Ringkasan KPI Cards -->
+        <!-- Ringkasan KPI Cards (Sticky Note Palette) -->
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kpiSection">
-            <!-- Card 1: Jumlah Pelajar & Jantina -->
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <!-- Card 1: Merlot -->
+            <div class="sticky-merlot rounded-3xl p-5 shadow-burgundy flex flex-col justify-between">
                 <div class="flex items-center justify-between">
-                    <span id="statTotalLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Jumlah Pelajar 2027</span>
-                    <span class="p-2 rounded-xl bg-slate-100 text-slate-600">
+                    <span id="statTotalLabel" class="text-xs font-bold uppercase tracking-wider text-[#7a2332]">Jumlah Pelajar 2027</span>
+                    <span class="p-2 rounded-2xl bg-[#f2d6dc] text-[#7a2332]">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
                     </span>
                 </div>
                 <div class="mt-3">
-                    <div class="text-3xl font-extrabold text-slate-900" id="statTotal">0</div>
-                    <div class="flex items-center gap-2 mt-2 text-xs font-medium">
-                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">
-                            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                    <div class="text-3xl font-bold text-[#5c1824]" id="statTotal">0</div>
+                    <div class="flex items-center gap-2 mt-2 text-xs font-semibold">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/80 text-[#5c1824] border border-[#e4bec6]">
+                            <span class="w-2 h-2 rounded-full bg-[#882d3c]"></span>
                             Lelaki: <strong id="statBoys">0</strong>
                         </span>
-                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">
-                            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/80 text-[#732347] border border-[#e2bdd0]">
+                            <span class="w-2 h-2 rounded-full bg-[#c96a7c]"></span>
                             Perempuan: <strong id="statGirls">0</strong>
                         </span>
                     </div>
                 </div>
             </div>
 
-            <!-- Card 2: Pakej Pengajian -->
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <!-- Card 2: Rose -->
+            <div class="sticky-rose rounded-3xl p-5 shadow-burgundy flex flex-col justify-between">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pakej Program</span>
-                    <span class="p-2 rounded-xl bg-amber-50 text-amber-600">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#882d3c]">Pakej Program</span>
+                    <span class="p-2 rounded-2xl bg-[#f5dce1] text-[#882d3c]">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -371,21 +414,21 @@
                 </div>
                 <div class="mt-3 space-y-1.5">
                     <div class="flex items-center justify-between text-sm">
-                        <span class="text-slate-600">Tadika Sahaja</span>
-                        <span class="font-bold text-slate-900 bg-slate-100 px-2.5 py-0.5 rounded-lg" id="statTadikaSahaja">0</span>
+                        <span class="text-[#661e2b] font-medium">Tadika Sahaja</span>
+                        <span class="font-bold text-[#661e2b] bg-white/80 border border-[#ecc6cd] px-3 py-0.5 rounded-full" id="statTadikaSahaja">0</span>
                     </div>
                     <div class="flex items-center justify-between text-sm">
-                        <span class="text-slate-600">Tadika dan Transit</span>
-                        <span class="font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-lg" id="statTadikaTransit">0</span>
+                        <span class="text-[#661e2b] font-medium">Tadika dan Transit</span>
+                        <span class="font-bold text-[#882d3c] bg-[#f5dce1] px-3 py-0.5 rounded-full" id="statTadikaTransit">0</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Card 3: Status Pelajar -->
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <!-- Card 3: Velvet -->
+            <div class="sticky-velvet rounded-3xl p-5 shadow-burgundy flex flex-col justify-between">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Status Kemasukan</span>
-                    <span class="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#6b1d2e]">Status Kemasukan</span>
+                    <span class="p-2 rounded-2xl bg-[#ecd0d7] text-[#6b1d2e]">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -393,72 +436,72 @@
                 </div>
                 <div class="mt-3 space-y-1.5">
                     <div class="flex items-center justify-between text-sm">
-                        <span class="text-slate-600">Pelajar Baru</span>
-                        <span class="font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-100" id="statPelajarBaru">0</span>
+                        <span class="text-[#521422] font-medium">Pelajar Baru</span>
+                        <span class="font-bold text-[#6b1d2e] bg-white/80 px-3 py-0.5 rounded-full border border-[#dfb7c1]" id="statPelajarBaru">0</span>
                     </div>
                     <div class="flex items-center justify-between text-sm">
-                        <span class="text-slate-600">Pelajar Lama</span>
-                        <span class="font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-lg border border-teal-100" id="statPelajarLama">0</span>
+                        <span class="text-[#521422] font-medium">Pelajar Lama</span>
+                        <span class="font-bold text-[#521422] bg-[#ecd0d7] px-3 py-0.5 rounded-full" id="statPelajarLama">0</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Card 4: Ringkasan Checklist (Villa Putra Sahaja) -->
-            <div id="checklistKpiCard" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <!-- Card 4: Blush -->
+            <div id="checklistKpiCard" class="sticky-blush rounded-3xl p-5 shadow-burgundy flex flex-col justify-between">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Status Checklist</span>
-                    <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#82342e]">Status Checklist</span>
+                    <span class="p-2 rounded-2xl bg-[#f4dfdb] text-[#82342e]">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                         </svg>
                     </span>
                 </div>
                 <div class="mt-2.5 grid grid-cols-2 gap-1.5 text-xs">
-                    <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        <span class="text-slate-500 block">Group WS</span>
-                        <span class="font-bold text-slate-800" id="statWs">0/0</span>
+                    <div class="bg-white/80 px-2.5 py-1.5 rounded-2xl border border-[#ebd0cb]">
+                        <span class="text-[#82342e] block">Group WS</span>
+                        <span class="font-bold text-[#61231f]" id="statWs">0/0</span>
                     </div>
-                    <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        <span class="text-slate-500 block">Ambil Baju</span>
-                        <span class="font-bold text-slate-800" id="statBaju">0/0</span>
+                    <div class="bg-white/80 px-2.5 py-1.5 rounded-2xl border border-[#ebd0cb]">
+                        <span class="text-[#82342e] block">Ambil Baju</span>
+                        <span class="font-bold text-[#61231f]" id="statBaju">0/0</span>
                     </div>
-                    <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        <span class="text-slate-500 block">Set Roketkidz</span>
-                        <span class="font-bold text-slate-800" id="statBuku">0/0</span>
+                    <div class="bg-white/80 px-2.5 py-1.5 rounded-2xl border border-[#ebd0cb]">
+                        <span class="text-[#82342e] block">Set Roketkidz</span>
+                        <span class="font-bold text-[#61231f]" id="statBuku">0/0</span>
                     </div>
-                    <div class="bg-orange-50 px-2.5 py-1.5 rounded-lg border border-orange-100">
-                        <span class="text-orange-700 block">Tak Nak Uniform</span>
-                        <span class="font-bold text-orange-800" id="statNoUniform">0</span>
+                    <div class="bg-[#f4dfdb] px-2.5 py-1.5 rounded-2xl border border-[#ebd0cb]">
+                        <span class="text-[#82342e] block">Tak Nak Uniform</span>
+                        <span class="font-bold text-[#61231f]" id="statNoUniform">0</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Senarai Nama Pelajar & Checklist -->
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <section class="bg-white/95 rounded-3xl border border-[#ebd3d7] shadow-burgundy overflow-hidden">
             <!-- Header & Tabs Umur -->
-            <div class="p-5 sm:p-6 border-b border-slate-200 space-y-4">
+            <div class="p-5 sm:p-6 border-b border-[#f0dce0] bg-[#fdf2f4]/50 space-y-4">
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                     <div>
-                        <h2 id="studentListHeading" class="text-lg font-bold text-slate-900">Senarai Nama Pelajar &amp; Checklist</h2>
-                        <p id="studentListSubheading" class="text-xs sm:text-sm text-slate-500">Tandakan kotak senarai semak (list view) di bawah setiap pelajar untuk mengemas kini status</p>
+                        <h2 id="studentListHeading" class="text-lg font-bold text-[#1e293b]">Senarai Nama Pelajar &amp; Checklist</h2>
+                        <p id="studentListSubheading" class="text-xs sm:text-sm text-[#64748b]">Tandakan kotak senarai semak (list view) di bawah setiap pelajar untuk mengemas kini status</p>
                     </div>
 
                     <!-- Tab Umur (Semua, 3 thn, 4 thn, 5 thn, 6 thn) -->
-                    <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl" id="ageTabs">
-                        <button type="button" data-age="all" onclick="setAgeFilter('all')" class="age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                    <div class="flex flex-wrap items-center gap-1.5 bg-[#f9eaed] border border-[#ebd3d7] p-1.5 rounded-full" id="ageTabs">
+                        <button type="button" data-age="all" onclick="setAgeFilter('all')" class="age-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">
                             Semua <span class="ml-1 opacity-80" id="count-age-all">(0)</span>
                         </button>
-                        <button type="button" data-age="3" onclick="setAgeFilter('3')" class="age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                        <button type="button" data-age="3" onclick="setAgeFilter('3')" class="age-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">
                             3 Thn <span class="ml-1 opacity-80" id="count-age-3">(0)</span>
                         </button>
-                        <button type="button" data-age="4" onclick="setAgeFilter('4')" class="age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                        <button type="button" data-age="4" onclick="setAgeFilter('4')" class="age-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">
                             4 Thn <span class="ml-1 opacity-80" id="count-age-4">(0)</span>
                         </button>
-                        <button type="button" data-age="5" onclick="setAgeFilter('5')" class="age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                        <button type="button" data-age="5" onclick="setAgeFilter('5')" class="age-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">
                             5 Thn <span class="ml-1 opacity-80" id="count-age-5">(0)</span>
                         </button>
-                        <button type="button" data-age="6" onclick="setAgeFilter('6')" class="age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                        <button type="button" data-age="6" onclick="setAgeFilter('6')" class="age-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">
                             6 Thn <span class="ml-1 opacity-80" id="count-age-6">(0)</span>
                         </button>
                     </div>
@@ -468,15 +511,15 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                     <!-- Carian Nama -->
                     <div class="lg:col-span-2 relative">
-                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 text-[#882d3c]/60 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
-                        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Cari nama pelajar atau no. tel ibu / ayah..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Cari nama pelajar atau no. tel ibu / ayah..." class="input-soft-tint w-full pl-10 pr-4 py-2.5 text-sm border rounded-full focus:outline-none focus:ring-2 focus:ring-[#882d3c] transition">
                     </div>
 
                     <!-- Filter Program -->
                     <div>
-                        <select id="filterProgram" onchange="applyFilters()" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                        <select id="filterProgram" onchange="applyFilters()" class="input-soft-tint w-full px-4 py-2.5 text-sm border rounded-full font-medium text-[#1e293b] focus:outline-none focus:ring-2 focus:ring-[#882d3c] transition">
                             <option value="all">Semua Pakej</option>
                             <option value="Tadika Sahaja">Tadika Sahaja</option>
                             <option value="Tadika dan Transit">Tadika dan Transit</option>
@@ -485,7 +528,7 @@
 
                     <!-- Filter Status Pelajar -->
                     <div>
-                        <select id="filterStatus" onchange="applyFilters()" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                        <select id="filterStatus" onchange="applyFilters()" class="input-soft-tint w-full px-4 py-2.5 text-sm border rounded-full font-medium text-[#1e293b] focus:outline-none focus:ring-2 focus:ring-[#882d3c] transition">
                             <option value="all">Pelajar Baru &amp; Lama</option>
                             <option value="Pelajar Baru">Pelajar Baru Sahaja</option>
                             <option value="Pelajar Lama">Pelajar Lama Sahaja</option>
@@ -494,7 +537,7 @@
 
                     <!-- Filter Checklist / Jantina -->
                     <div>
-                        <select id="filterChecklist" onchange="applyFilters()" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                        <select id="filterChecklist" onchange="applyFilters()" class="input-soft-tint w-full px-4 py-2.5 text-sm border rounded-full font-medium text-[#1e293b] focus:outline-none focus:ring-2 focus:ring-[#882d3c] transition">
                             <option value="all">Semua Status Checklist</option>
                             <option value="no_ws">Belum Add Group WS</option>
                             <option value="no_baju">Belum Ambil Baju</option>
@@ -512,7 +555,7 @@
             <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="bg-slate-50/80 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <tr class="bg-[#fdf2f4] border-b border-[#ebd3d7] text-xs font-semibold uppercase tracking-wider text-[#7a2332]">
                             <th class="py-3.5 px-4 w-12 text-center">Bil</th>
                             <th class="py-3.5 px-4">Nama Pelajar</th>
                             <th class="py-3.5 px-3">Umur &amp; Jantina</th>
@@ -521,34 +564,34 @@
                             <th class="py-3.5 px-4 text-right">Tindakan</th>
                         </tr>
                     </thead>
-                    <tbody id="desktopStudentTableBody" class="divide-y divide-slate-100 text-sm">
+                    <tbody id="desktopStudentTableBody" class="divide-y divide-[#f0dce0] text-sm">
                         <!-- Baris jadual dijana melalui JS -->
                     </tbody>
                 </table>
             </div>
 
             <!-- Paparan Kad Mudah Alih (Mobile < md) -->
-            <div id="mobileStudentCardList" class="md:hidden divide-y divide-slate-200">
+            <div id="mobileStudentCardList" class="md:hidden divide-y divide-[#ebd3d7]">
                 <!-- Kad pelajar dijana melalui JS -->
             </div>
 
             <!-- Empty State jika tiada rekod sepadan -->
             <div id="emptyState" class="hidden py-12 px-4 text-center">
-                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center mb-3">
+                <div class="w-14 h-14 rounded-3xl bg-[#f9eaed] text-[#882d3c] border border-[#e4bec6] mx-auto flex items-center justify-center mb-3">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                     </svg>
                 </div>
-                <h3 id="emptyStateTitle" class="text-base font-bold text-slate-800">Tiada rekod pelajar sepadan</h3>
-                <p id="emptyStateDesc" class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Cuba ubah pilihan penapis atau tambah rekod pelajar baharu bagi Cawangan Villa Putra.</p>
+                <h3 id="emptyStateTitle" class="text-base font-bold text-[#1e293b]">Tiada rekod pelajar sepadan</h3>
+                <p id="emptyStateDesc" class="text-sm text-[#64748b] mt-1 max-w-md mx-auto">Cuba ubah pilihan penapis atau tambah rekod pelajar baharu bagi Cawangan Villa Putra.</p>
                 <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-                    <button type="button" onclick="openStudentModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition">
+                    <button type="button" onclick="openStudentModal()" class="btn-burgundy-gradient inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-bold transition shadow-burgundy-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                         </svg>
                         <span>Tambah Pelajar</span>
                     </button>
-                    <button type="button" id="resetFilterEmptyBtn" onclick="resetFilters()" class="hidden px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+                    <button type="button" id="resetFilterEmptyBtn" onclick="resetFilters()" class="hidden px-5 py-2.5 rounded-full text-sm font-semibold text-[#7a2332] bg-[#f9eaed] hover:bg-[#fae4e8] border border-[#e4bec6] transition">
                         Set Semula Penapis
                     </button>
                 </div>
@@ -558,21 +601,21 @@
         <!-- Bahagian Graf & Pecahan Mengikut Umur -->
         <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Graf Lelaki / Perempuan Ikut Umur -->
-            <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
+            <div class="lg:col-span-2 bg-white/95 rounded-3xl p-5 sm:p-6 border border-[#ebd3d7] shadow-burgundy flex flex-col">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
                     <div>
-                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Graf Lelaki &amp; Perempuan Ikut Umur</h2>
-                        <p class="text-xs text-slate-500">Perbandingan bilangan pelajar lelaki dan perempuan bagi umur 3, 4, 5 &amp; 6 tahun</p>
+                        <h2 class="text-base sm:text-lg font-bold text-[#1e293b]">Graf Lelaki &amp; Perempuan Ikut Umur</h2>
+                        <p class="text-xs text-[#64748b]">Perbandingan bilangan pelajar lelaki dan perempuan bagi umur 3, 4, 5 &amp; 6 tahun</p>
                     </div>
                     <!-- Legend -->
                     <div class="flex items-center gap-4 text-xs font-semibold">
                         <div class="flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded-sm bg-sky-500 inline-block"></span>
-                            <span class="text-slate-700">Lelaki</span>
+                            <span class="w-3 h-3 rounded-full bg-[#882d3c] inline-block"></span>
+                            <span class="text-[#5c1824]">Lelaki</span>
                         </div>
                         <div class="flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span>
-                            <span class="text-slate-700">Perempuan</span>
+                            <span class="w-3 h-3 rounded-full bg-[#d98290] inline-block"></span>
+                            <span class="text-[#732347]">Perempuan</span>
                         </div>
                     </div>
                 </div>
@@ -581,17 +624,17 @@
             </div>
 
             <!-- Jadual Ringkas Pecahan Umur -->
-            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-[#ebd3d7] shadow-burgundy flex flex-col justify-between">
                 <div>
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Pecahan Mengikut Umur</h2>
-                    <p class="text-xs text-slate-500 mb-4">Ringkasan kapasiti setiap kelas umur</p>
+                    <h2 class="text-base sm:text-lg font-bold text-[#1e293b]">Pecahan Mengikut Umur</h2>
+                    <p class="text-xs text-[#64748b] mb-4">Ringkasan kapasiti setiap kelas umur</p>
                     <div class="space-y-3" id="ageBreakdownList">
                         <!-- Dijana secara dinamik melalui JS -->
                     </div>
                 </div>
-                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
-                    <span>Sesi Akademik: <strong id="breakdownSessionYear" class="text-slate-700">2027</strong></span>
-                    <span>Cawangan: <strong id="breakdownBranchName" class="text-emerald-700">Villa Putra</strong></span>
+                <div class="mt-4 pt-3 border-t border-[#f0dce0] text-xs text-[#64748b] flex items-center justify-between">
+                    <span>Sesi Akademik: <strong id="breakdownSessionYear" class="text-[#1e293b]">2027</strong></span>
+                    <span>Cawangan: <strong id="breakdownBranchName" class="text-[#882d3c]">Villa Putra</strong></span>
                 </div>
             </div>
         </section>
@@ -601,22 +644,22 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-10 py-5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <p>Sistem Rekod Pelajar Sesi 2027–2030 &bull; <strong class="text-slate-700">Villa Putra, U19, BRP &amp; KM</strong></p>
+    <footer class="bg-white/90 border-t border-[#ebd3d7] mt-10 py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748b]">
+            <p><strong class="text-[#882d3c]">Alfaqeh Kidz Workspace</strong> &bull; Rekod Pelajar Sesi 2027–2030 (<strong class="text-[#1e293b]">Villa Putra, U19, BRP &amp; KM</strong>)</p>
             <p>Umur 3, 4, 5 &amp; 6 Tahun &bull; Tadika Sahaja / Tadika &amp; Transit</p>
         </div>
     </footer>
 
     <!-- Modal Tambah / Edit Pelajar -->
     <div id="studentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden my-auto">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+        <div class="bg-white rounded-3xl shadow-burgundy border border-[#ebd3d7] w-full max-w-lg overflow-hidden my-auto">
+            <div class="px-6 py-4 border-b border-[#f0dce0] flex items-center justify-between bg-[#fdf2f4]">
                 <div>
-                    <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Tambah Pelajar Baru</h3>
-                    <p id="modalBranchSubtitle" class="text-xs text-slate-500">Cawangan Villa Putra &bull; Sesi 2027</p>
+                    <h3 id="modalTitle" class="text-lg font-bold text-[#5c1824]">Tambah Pelajar Baru</h3>
+                    <p id="modalBranchSubtitle" class="text-xs text-[#882d3c]">Cawangan Villa Putra &bull; Sesi 2027</p>
                 </div>
-                <button type="button" onclick="closeStudentModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition">
+                <button type="button" onclick="closeStudentModal()" class="p-2 rounded-full text-[#882d3c]/70 hover:text-[#681f2b] hover:bg-[#fae4e8] transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -629,12 +672,12 @@
                 <!-- Nama Pelajar & Sesi -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div class="sm:col-span-2">
-                        <label for="studentName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nama Penuh Pelajar <span class="text-rose-500">*</span></label>
-                        <input type="text" id="studentName" required placeholder="Contoh: Muhammad Rayyan bin Ahmad" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-[#64748b] mb-1.5">Nama Penuh Pelajar <span class="text-[#882d3c]">*</span></label>
+                        <input type="text" id="studentName" required placeholder="Contoh: Muhammad Rayyan bin Ahmad" class="input-soft-tint w-full px-4 py-2.5 text-sm border rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#882d3c] transition">
                     </div>
                     <div>
-                        <label for="studentSession" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Sesi / Tahun <span class="text-rose-500">*</span></label>
-                        <select id="studentSession" onchange="updateModalSessionLabel()" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <label for="studentSession" class="block text-xs font-bold uppercase tracking-wider text-[#64748b] mb-1.5">Sesi / Tahun <span class="text-[#882d3c]">*</span></label>
+                        <select id="studentSession" onchange="updateModalSessionLabel()" required class="input-soft-tint w-full px-3.5 py-2.5 text-sm border rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#882d3c] transition">
                             <option value="2027">2027</option>
                             <option value="2028">2028</option>
                             <option value="2029">2029</option>
@@ -646,8 +689,8 @@
                 <!-- Umur & Jantina -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="studentAge" id="studentAgeLabel" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Umur (Sesi 2027) <span class="text-rose-500">*</span></label>
-                        <select id="studentAge" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <label for="studentAge" id="studentAgeLabel" class="block text-xs font-bold uppercase tracking-wider text-[#64748b] mb-1.5">Umur (Sesi 2027) <span class="text-[#882d3c]">*</span></label>
+                        <select id="studentAge" required class="input-soft-tint w-full px-3.5 py-2.5 text-sm border rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#882d3c] transition">
                             <option value="3">3 Tahun</option>
                             <option value="4" selected>4 Tahun</option>
                             <option value="5">5 Tahun</option>
@@ -655,8 +698,8 @@
                         </select>
                     </div>
                     <div>
-                        <label for="studentGender" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Jantina <span class="text-rose-500">*</span></label>
-                        <select id="studentGender" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <label for="studentGender" class="block text-xs font-bold uppercase tracking-wider text-[#64748b] mb-1.5">Jantina <span class="text-[#882d3c]">*</span></label>
+                        <select id="studentGender" required class="input-soft-tint w-full px-3.5 py-2.5 text-sm border rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#882d3c] transition">
                             <option value="Lelaki">Lelaki</option>
                             <option value="Perempuan">Perempuan</option>
                         </select>
@@ -666,15 +709,15 @@
                 <!-- Pakej & Status Pelajar -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="studentProgram" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Pakej Program <span class="text-rose-500">*</span></label>
-                        <select id="studentProgram" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <label for="studentProgram" class="block text-xs font-bold uppercase tracking-wider text-[#64748b] mb-1.5">Pakej Program <span class="text-[#882d3c]">*</span></label>
+                        <select id="studentProgram" required class="input-soft-tint w-full px-3.5 py-2.5 text-sm border rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#882d3c] transition">
                             <option value="Tadika Sahaja">Tadika Sahaja</option>
                             <option value="Tadika dan Transit">Tadika dan Transit</option>
                         </select>
                     </div>
                     <div>
-                        <label for="studentStatus" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Status Pelajar <span class="text-rose-500">*</span></label>
-                        <select id="studentStatus" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <label for="studentStatus" class="block text-xs font-bold uppercase tracking-wider text-[#64748b] mb-1.5">Status Pelajar <span class="text-[#882d3c]">*</span></label>
+                        <select id="studentStatus" required class="input-soft-tint w-full px-3.5 py-2.5 text-sm border rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#882d3c] transition">
                             <option value="Pelajar Baru">Pelajar Baru</option>
                             <option value="Pelajar Lama">Pelajar Lama</option>
                         </select>
@@ -684,51 +727,51 @@
                 <!-- No Telefon Ibu & Ayah (Pilihan) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="phoneIbu" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">No. Tel Ibu (Pilihan)</label>
-                        <input type="tel" id="phoneIbu" placeholder="Contoh: 012-3456789" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label for="phoneIbu" class="block text-xs font-bold uppercase tracking-wider text-[#64748b] mb-1.5">No. Tel Ibu (Pilihan)</label>
+                        <input type="tel" id="phoneIbu" placeholder="Contoh: 012-3456789" class="input-soft-tint w-full px-3.5 py-2.5 text-sm border rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#882d3c] transition">
                     </div>
                     <div>
-                        <label for="phoneAyah" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">No. Tel Ayah (Pilihan)</label>
-                        <input type="tel" id="phoneAyah" placeholder="Contoh: 019-8765432" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label for="phoneAyah" class="block text-xs font-bold uppercase tracking-wider text-[#64748b] mb-1.5">No. Tel Ayah (Pilihan)</label>
+                        <input type="tel" id="phoneAyah" placeholder="Contoh: 019-8765432" class="input-soft-tint w-full px-3.5 py-2.5 text-sm border rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#882d3c] transition">
                     </div>
                 </div>
 
                 <!-- Checklist Items (Hanya untuk Cawangan Villa Putra) -->
-                <div id="modalChecklistSection" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
-                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Checklist Pentadbiran</span>
+                <div id="modalChecklistSection" class="bg-[#fdf2f4] p-4 rounded-3xl border border-[#ebd3d7] space-y-2">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-[#7a2332] mb-1">Checklist Pentadbiran</span>
 
                     <label class="flex items-center gap-3 cursor-pointer p-1.5 rounded-lg hover:bg-white transition">
-                        <input type="checkbox" id="chkWs" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
-                        <span class="text-sm font-medium text-slate-700">Dah add group WS (WhatsApp)</span>
+                        <input type="checkbox" id="chkWs" class="w-4 h-4 rounded accent-[#882d3c] focus:ring-[#882d3c] border-[#ebd3d7]">
+                        <span class="text-sm font-medium text-[#1e293b]">Dah add group WS (WhatsApp)</span>
                     </label>
 
                     <label class="flex items-center gap-3 cursor-pointer p-1.5 rounded-lg hover:bg-white transition">
-                        <input type="checkbox" id="chkBaju" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
-                        <span class="text-sm font-medium text-slate-700">Dah ambil baju</span>
+                        <input type="checkbox" id="chkBaju" class="w-4 h-4 rounded accent-[#882d3c] focus:ring-[#882d3c] border-[#ebd3d7]">
+                        <span class="text-sm font-medium text-[#1e293b]">Dah ambil baju</span>
                     </label>
 
                     <label class="flex items-center gap-3 cursor-pointer p-1.5 rounded-lg hover:bg-white transition">
-                        <input type="checkbox" id="chkBuku" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
-                        <span class="text-sm font-medium text-slate-700">Dah ambil Set Roketkidz</span>
+                        <input type="checkbox" id="chkBuku" class="w-4 h-4 rounded accent-[#882d3c] focus:ring-[#882d3c] border-[#ebd3d7]">
+                        <span class="text-sm font-medium text-[#1e293b]">Dah ambil Set Roketkidz</span>
                     </label>
 
                     <label class="flex items-center gap-3 cursor-pointer p-1.5 rounded-lg hover:bg-white transition">
-                        <input type="checkbox" id="chkFreeOldUniform" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
-                        <span class="text-sm font-medium text-slate-700">Uniform free</span>
+                        <input type="checkbox" id="chkFreeOldUniform" class="w-4 h-4 rounded accent-[#882d3c] focus:ring-[#882d3c] border-[#ebd3d7]">
+                        <span class="text-sm font-medium text-[#1e293b]">Uniform free</span>
                     </label>
 
-                    <label class="flex items-center gap-3 cursor-pointer p-1.5 rounded-lg hover:bg-orange-50/70 transition border-t border-slate-200/70 pt-2.5 mt-1">
-                        <input type="checkbox" id="chkTakNakUniform" class="w-4 h-4 rounded text-orange-600 focus:ring-orange-500 border-slate-300">
-                        <span class="text-sm font-medium text-orange-800">Tak nak baju uniform</span>
+                    <label class="flex items-center gap-3 cursor-pointer p-1.5 rounded-lg hover:bg-[#fae4e8]/70 transition border-t border-[#ebd3d7] pt-2.5 mt-1">
+                        <input type="checkbox" id="chkTakNakUniform" class="w-4 h-4 rounded accent-[#681f2b] focus:ring-[#681f2b] border-[#ebd3d7]">
+                        <span class="text-sm font-medium text-[#61231f]">Tak nak baju uniform</span>
                     </label>
                 </div>
 
                 <!-- Submit & Cancel -->
                 <div class="flex items-center justify-end gap-2.5 pt-2">
-                    <button type="button" onclick="closeStudentModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+                    <button type="button" onclick="closeStudentModal()" class="px-5 py-2.5 rounded-full text-sm font-semibold text-[#5c1824] bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#ebd3d7] transition">
                         Batal
                     </button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm">
+                    <button type="submit" class="btn-burgundy-gradient px-6 py-2.5 rounded-full text-sm font-bold transition shadow-burgundy-sm">
                         Simpan Rekod
                     </button>
                 </div>
@@ -738,21 +781,21 @@
 
     <!-- Modal Pengesahan Padam -->
     <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
-        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm p-6 text-center space-y-4">
-            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 mx-auto flex items-center justify-center">
+        <div class="bg-white rounded-3xl shadow-burgundy border border-[#ebd3d7] w-full max-w-sm p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-[#f9eaed] text-[#882d3c] border border-[#e4bec6] mx-auto flex items-center justify-center">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                 </svg>
             </div>
             <div>
-                <h3 class="text-lg font-bold text-slate-900">Padam Rekod Pelajar?</h3>
-                <p class="text-sm text-slate-500 mt-1">Anda pasti mahu memadam rekod <strong id="deleteTargetName" class="text-slate-800"></strong> daripada senarai <span id="deleteTargetBranch">Villa Putra</span>?</p>
+                <h3 class="text-lg font-bold text-[#1e293b]">Padam Rekod Pelajar?</h3>
+                <p class="text-sm text-[#64748b] mt-1">Anda pasti mahu memadam rekod <strong id="deleteTargetName" class="text-[#5c1824]"></strong> daripada senarai <span id="deleteTargetBranch">Villa Putra</span>?</p>
             </div>
             <div class="flex items-center justify-center gap-3 pt-2">
-                <button type="button" onclick="closeDeleteModal()" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+                <button type="button" onclick="closeDeleteModal()" class="flex-1 px-4 py-2.5 rounded-full text-sm font-semibold text-[#5c1824] bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#ebd3d7] transition">
                     Batal
                 </button>
-                <button type="button" onclick="confirmDeleteStudent()" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">
+                <button type="button" onclick="confirmDeleteStudent()" class="flex-1 btn-burgundy-gradient px-4 py-2.5 rounded-full text-sm font-bold transition shadow-burgundy-sm">
                     Ya, Padam
                 </button>
             </div>
@@ -761,10 +804,10 @@
 
     <!-- Modal Tukar Nama Cawangan -->
     <div id="renameBranchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
-        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
-                <h3 class="text-base font-bold text-slate-900">Tukar Nama Cawangan</h3>
-                <button type="button" onclick="closeRenameBranchModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition">
+        <div class="bg-white rounded-3xl shadow-burgundy border border-[#ebd3d7] w-full max-w-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-[#f0dce0] flex items-center justify-between bg-[#fdf2f4]">
+                <h3 class="text-base font-bold text-[#5c1824]">Tukar Nama Cawangan</h3>
+                <button type="button" onclick="closeRenameBranchModal()" class="p-1.5 rounded-full text-[#882d3c]/70 hover:text-[#681f2b] hover:bg-[#fae4e8] transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -772,12 +815,12 @@
             </div>
             <form onsubmit="saveBranchName(event)" class="p-6 space-y-4">
                 <div>
-                    <label for="branchNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nama Cawangan</label>
-                    <input type="text" id="branchNameInput" required maxlength="30" placeholder="Contoh: Saujana Utama" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <label for="branchNameInput" class="block text-xs font-bold uppercase tracking-wider text-[#64748b] mb-1.5">Nama Cawangan</label>
+                    <input type="text" id="branchNameInput" required maxlength="30" placeholder="Contoh: Saujana Utama" class="input-soft-tint w-full px-4 py-2.5 text-sm border rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#882d3c] transition">
                 </div>
                 <div class="flex items-center justify-end gap-2">
-                    <button type="button" onclick="closeRenameBranchModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition">Simpan Nama</button>
+                    <button type="button" onclick="closeRenameBranchModal()" class="px-4 py-2 rounded-full text-sm font-semibold text-[#5c1824] bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#ebd3d7] transition">Batal</button>
+                    <button type="submit" class="btn-burgundy-gradient px-5 py-2 rounded-full text-sm font-bold transition shadow-burgundy-sm">Simpan Nama</button>
                 </div>
             </form>
         </div>
@@ -785,20 +828,20 @@
 
     <!-- Modal Sambungan Google Sheets -->
     <div id="sheetsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-2xl overflow-hidden my-auto">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+        <div class="bg-white rounded-3xl shadow-burgundy border border-[#ebd3d7] w-full max-w-2xl overflow-hidden my-auto">
+            <div class="px-6 py-4 border-b border-[#f0dce0] flex items-center justify-between bg-[#fdf2f4]">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                    <div class="w-9 h-9 rounded-2xl bg-[#ecfdf5] border border-[#a7f3d0] text-[#047857] flex items-center justify-center">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold text-slate-900">Sambungan Google Sheets</h3>
-                        <p class="text-xs text-slate-500">Auto-Sync Rekod Pelajar Sesi 2027–2030 (Semua Cawangan)</p>
+                        <h3 class="text-lg font-bold text-[#5c1824]">Sambungan Google Sheets</h3>
+                        <p class="text-xs text-[#64748b]">Auto-Sync Rekod Pelajar Sesi 2027–2030 (Semua Cawangan)</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeSheetsModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition">
+                <button type="button" onclick="closeSheetsModal()" class="p-2 rounded-full text-[#882d3c]/70 hover:text-[#681f2b] hover:bg-[#fae4e8] transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -807,35 +850,35 @@
 
             <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
                 <!-- Status & Input URL Web App -->
-                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                <div class="bg-[#fdf2f4] p-4 rounded-3xl border border-[#ebd3d7] space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">URL Web App Google Apps Script</span>
-                        <span id="modalSheetsBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#7a2332]">URL Web App Google Apps Script</span>
+                        <span id="modalSheetsBadge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0]">
                             Bersambung (Auto-Sync)
                         </span>
                     </div>
 
-                    <input type="url" id="sheetsWebAppUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="url" id="sheetsWebAppUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-4 py-2.5 text-sm bg-white border border-[#ebd3d7] rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#882d3c]">
 
                     <div class="flex flex-wrap items-center gap-2 pt-1">
-                        <button type="button" onclick="saveAndConnectSheets()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm">
+                        <button type="button" onclick="saveAndConnectSheets()" class="btn-burgundy-gradient inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition shadow-burgundy-sm">
                             <span>Simpan &amp; Hantar Data (Push)</span>
                         </button>
-                        <button type="button" onclick="pullFromGoogleSheets(false)" id="btnPullSheets" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition">
+                        <button type="button" onclick="pullFromGoogleSheets(false)" id="btnPullSheets" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#5c1824] bg-white border border-[#ebd3d7] hover:bg-[#fae4e8] transition">
                             <span>Tarik dari Sheets (Pull)</span>
                         </button>
-                        <button type="button" onclick="disconnectSheets()" id="btnDisconnectSheets" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-rose-600 hover:bg-rose-50 transition ml-auto">
+                        <button type="button" onclick="disconnectSheets()" id="btnDisconnectSheets" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#882d3c] hover:bg-[#fae4e8] transition ml-auto">
                             <span>Putuskan</span>
                         </button>
                     </div>
-                    <p id="sheetsLastSyncText" class="text-xs text-slate-500">Setiap kali anda tanda checklist atau edit pelajar, data akan dihantar automatik ke Google Sheets apabila bersambung.</p>
+                    <p id="sheetsLastSyncText" class="text-xs text-[#64748b]">Setiap kali anda tanda checklist atau edit pelajar, data akan dihantar automatik ke Google Sheets apabila bersambung.</p>
                 </div>
 
                 <!-- Panduan Pemasangan 4 Langkah -->
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                        <h4 class="text-sm font-bold text-slate-900">Cara Sambung ke Google Sheets (2 Minit)</h4>
-                        <button type="button" onclick="copyAppsScriptCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">
+                        <h4 class="text-sm font-bold text-[#1e293b]">Cara Sambung ke Google Sheets (2 Minit)</h4>
+                        <button type="button" onclick="copyAppsScriptCode()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-[#7a2332] bg-[#f9eaed] hover:bg-[#fae4e8] border border-[#e4bec6] transition">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                             </svg>
@@ -843,7 +886,7 @@
                         </button>
                     </div>
 
-                    <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-600 space-y-1.5 bg-white p-3.5 rounded-xl border border-slate-200">
+                    <ol class="list-decimal list-inside text-xs sm:text-sm text-[#475569] space-y-1.5 bg-white p-4 rounded-3xl border border-[#ebd3d7]">
                         <li>Buka fail <strong>Google Sheets</strong> baharu (atau sedia ada) di pelayar anda.</li>
                         <li>Klik menu <strong>Extensions &rarr; Apps Script</strong>, padam kod asal, dan tampal (<em>paste</em>) kod di bawah.</li>
                         <li>Klik butang <strong>Deploy &rarr; New deployment</strong>, pilih jenis <strong>Web app</strong>, tetapkan <em>Who has access</em> kepada <strong>Anyone</strong>, kemudian klik <strong>Deploy</strong>.</li>
@@ -851,7 +894,7 @@
                     </ol>
 
                     <div class="relative">
-                        <textarea id="appsScriptCodeBox" readonly rows="8" class="w-full p-3 text-xs font-mono bg-slate-900 text-emerald-300 rounded-xl border border-slate-700 focus:outline-none select-all"></textarea>
+                        <textarea id="appsScriptCodeBox" readonly rows="8" class="w-full p-3.5 text-xs font-mono bg-[#3d1119] text-[#f9eaed] rounded-2xl border border-[#681f2b] focus:outline-none select-all"></textarea>
                     </div>
                 </div>
             </div>
@@ -1184,8 +1227,8 @@
 
             if (dashBtn) {
                 dashBtn.className = activeViewMode === 'dashboard'
-                    ? 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-900 text-white border-slate-900 shadow-sm'
-                    : 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+                    ? 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition btn-burgundy-gradient border-[#882d3c] shadow-burgundy-sm'
+                    : 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition bg-[#fdf2f4] text-[#5c1824] border-[#ebd3d7] hover:bg-[#fae4e8]';
             }
 
             if (overallView && branchView) {
@@ -1200,13 +1243,13 @@
                     const count = students.filter(s => (s.branch || 'villa_putra') === def.id && (s.session || '2027') === activeYear).length;
                     const isActive = activeViewMode === 'branch' && def.id === activeBranchId;
                     const btnClasses = isActive
-                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+                        ? 'btn-burgundy-gradient border-[#882d3c] shadow-burgundy-sm'
+                        : 'bg-[#fdf2f4] text-[#5c1824] border-[#ebd3d7] hover:bg-[#fae4e8]';
                     const badgeClasses = isActive
                         ? 'bg-white/20 text-white'
-                        : 'bg-slate-200/80 text-slate-600';
+                        : 'bg-[#f2d6dc] text-[#7a2332]';
                     return `
-                        <button type="button" onclick="selectBranch('${def.id}')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${btnClasses}">
+                        <button type="button" onclick="selectBranch('${def.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition ${btnClasses}">
                             <span>${escapeHtml(info.name)}</span>
                             <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeClasses}">${count}</span>
                         </button>
@@ -1222,13 +1265,13 @@
                         : students.filter(s => (s.branch || 'villa_putra') === activeBranchId && (s.session || '2027') === yr).length;
                     const isActive = yr === activeYear;
                     const btnClasses = isActive
-                        ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+                        ? 'btn-burgundy-gradient border-[#882d3c] shadow-burgundy-sm'
+                        : 'bg-[#fdf2f4] text-[#661e2b] border-[#ebd3d7] hover:bg-[#fae4e8]';
                     const badgeClasses = isActive
                         ? 'bg-white/20 text-white'
-                        : 'bg-slate-200/80 text-slate-600';
+                        : 'bg-[#f2d6dc] text-[#7a2332]';
                     return `
-                        <button type="button" onclick="selectYear('${yr}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${btnClasses}">
+                        <button type="button" onclick="selectYear('${yr}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${btnClasses}">
                             <span>Sesi ${yr}</span>
                             <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold ${badgeClasses}">${count}</span>
                         </button>
@@ -1237,29 +1280,26 @@
             }
 
             const currentBranch = getBranchInfo(activeBranchId);
-
             const headerTitle = document.getElementById('headerMainTitle');
             const headerBadge = document.getElementById('headerBranchBadge');
             const headerSubtitle = document.getElementById('headerBranchSubtitle');
             const checklistNote = document.getElementById('branchChecklistNote');
             const renameBtn = document.getElementById('renameBranchBtn');
-            const checklistKpiCard = document.getElementById('checklistKpiCard');
-            const kpiSection = document.getElementById('kpiSection');
-            const tableChecklistHeader = document.getElementById('tableChecklistHeader');
-            const studentListHeading = document.getElementById('studentListHeading');
-            const studentListSubheading = document.getElementById('studentListSubheading');
-            const filterChecklistEl = document.getElementById('filterChecklist');
             const breakdownBranchName = document.getElementById('breakdownBranchName');
             const breakdownSessionYear = document.getElementById('breakdownSessionYear');
             const statTotalLabel = document.getElementById('statTotalLabel');
+            const checklistKpiCard = document.getElementById('checklistKpiCard');
+            const tableChecklistHeader = document.getElementById('tableChecklistHeader');
+            const studentListHeading = document.getElementById('studentListHeading');
+            const studentListSubheading = document.getElementById('studentListSubheading');
 
             if (activeViewMode === 'dashboard') {
                 if (headerTitle) headerTitle.textContent = `Dashboard Keseluruhan Sesi ${activeYear}`;
                 if (headerBadge) headerBadge.textContent = 'Semua Cawangan (4)';
-                if (headerSubtitle) headerSubtitle.textContent = `Ringkasan Enrolmen, Pecahan Umur & Status Persediaan — Sesi ${activeYear}`;
+                if (headerSubtitle) headerSubtitle.textContent = `Alfaqeh Kidz Workspace \u2022 Ringkasan Enrolmen & Persediaan Sesi ${activeYear}`;
                 if (checklistNote) {
                     checklistNote.textContent = 'Paparan: Dashboard Utama';
-                    checklistNote.className = 'text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200';
+                    checklistNote.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-[#f9eaed] text-[#7a2332] border border-[#e4bec6]';
                 }
                 if (renameBtn) renameBtn.classList.add('hidden');
                 renderOverallDashboard();
@@ -1277,52 +1317,42 @@
             }
 
             if (currentBranch.hasChecklist) {
-                if (headerSubtitle) headerSubtitle.textContent = `Rekod Pendaftaran (3–6 Tahun), Pakej Tadika & Checklist Persediaan (${activeYear})`;
+                if (headerSubtitle) headerSubtitle.textContent = `Alfaqeh Kidz Workspace \u2022 Pendaftaran (3–6 Tahun) & Checklist Persediaan (${activeYear})`;
                 if (checklistNote) {
                     checklistNote.textContent = 'Mod: Dengan Checklist';
-                    checklistNote.className = 'text-xs font-medium px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200';
+                    checklistNote.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-[#f9eaed] text-[#7a2332] border border-[#e4bec6]';
                 }
                 if (checklistKpiCard) checklistKpiCard.classList.remove('hidden');
-                if (kpiSection) kpiSection.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4';
                 if (tableChecklistHeader) tableChecklistHeader.classList.remove('hidden');
-                if (studentListHeading) studentListHeading.textContent = `Senarai Nama Pelajar & Checklist (${currentBranch.name} - ${activeYear})`;
+                if (studentListHeading) studentListHeading.textContent = `Senarai Nama Pelajar & Checklist (${currentBranch.name} ${activeYear})`;
                 if (studentListSubheading) studentListSubheading.textContent = 'Tandakan kotak senarai semak (list view) di bawah setiap pelajar untuk mengemas kini status';
-                if (filterChecklistEl) {
-                    filterChecklistEl.innerHTML = `
-                        <option value="all">Semua Status Checklist</option>
-                        <option value="no_ws">Belum Add Group WS</option>
-                        <option value="no_baju">Belum Ambil Baju</option>
-                        <option value="no_buku">Belum Ambil Set Roketkidz</option>
-                        <option value="no_free_uniform">Belum Uniform Free</option>
-                        <option value="tak_nak_uniform">Tak Nak Baju Uniform</option>
-                        <option value="lelaki">Jantina: Lelaki</option>
-                        <option value="perempuan">Jantina: Perempuan</option>
-                    `;
-                }
             } else {
-                if (headerSubtitle) headerSubtitle.textContent = `Rekod Pendaftaran (3–6 Tahun) & Pakej Tadika — Cawangan ${currentBranch.name} (${activeYear})`;
+                if (headerSubtitle) headerSubtitle.textContent = `Alfaqeh Kidz Workspace \u2022 Rekod Pendaftaran Cawangan ${currentBranch.name} (${activeYear})`;
                 if (checklistNote) {
                     checklistNote.textContent = 'Mod: Tanpa Checklist';
-                    checklistNote.className = 'text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200';
+                    checklistNote.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-[#fdf2f4] text-[#64748b] border border-[#ebd3d7]';
                 }
                 if (checklistKpiCard) checklistKpiCard.classList.add('hidden');
-                if (kpiSection) kpiSection.className = 'grid grid-cols-1 sm:grid-cols-3 gap-4';
                 if (tableChecklistHeader) tableChecklistHeader.classList.add('hidden');
-                if (studentListHeading) studentListHeading.textContent = `Senarai Nama Pelajar (${currentBranch.name} - ${activeYear})`;
-                if (studentListSubheading) studentListSubheading.textContent = 'Senarai pendaftaran pelajar mengikut umur (3–6 Tahun), pakej & status kemasukan';
-                if (filterChecklistEl) {
-                    filterChecklistEl.innerHTML = `
-                        <option value="all">Semua Jantina</option>
-                        <option value="lelaki">Jantina: Lelaki</option>
-                        <option value="perempuan">Jantina: Perempuan</option>
-                    `;
+                if (studentListHeading) studentListHeading.textContent = `Senarai Nama Pelajar (${currentBranch.name} ${activeYear})`;
+                if (studentListSubheading) studentListSubheading.textContent = `Rekod pendaftaran pelajar Cawangan ${currentBranch.name} bagi Sesi ${activeYear}`;
+            }
+
+            const filterChecklistEl = document.getElementById('filterChecklist');
+            if (filterChecklistEl) {
+                const checklistOptions = ['no_ws', 'no_baju', 'no_buku', 'no_free_uniform', 'tak_nak_uniform'];
+                Array.from(filterChecklistEl.options).forEach(opt => {
+                    if (checklistOptions.includes(opt.value)) {
+                        opt.hidden = !currentBranch.hasChecklist;
+                    }
+                });
+                if (!currentBranch.hasChecklist && checklistOptions.includes(filterChecklistEl.value)) {
+                    filterChecklistEl.value = 'all';
                 }
             }
-        }
 
-        function setAgeFilter(age) {
-            activeAgeFilter = String(age);
             updateAgeTabsUI();
+            updateDashboardStats();
             renderStudentList();
         }
 
@@ -1333,46 +1363,44 @@
         }
 
         function selectBranch(branchId) {
-            if (!DEFAULT_BRANCHES.some(b => b.id === branchId)) return;
             activeViewMode = 'branch';
-            safeStorage.setItem(ACTIVE_VIEW_KEY, activeViewMode);
             activeBranchId = branchId;
+            safeStorage.setItem(ACTIVE_VIEW_KEY, activeViewMode);
             safeStorage.setItem(ACTIVE_BRANCH_KEY, activeBranchId);
-            activeAgeFilter = 'all';
-            const filterChecklistEl = document.getElementById('filterChecklist');
-            if (filterChecklistEl) filterChecklistEl.value = 'all';
-
             renderBranchUI();
-            updateAgeTabsUI();
-            updateDashboardStats();
-            renderStudentList();
         }
 
-        function jumpToBranchFilter(branchId, checklistFilterVal = 'all') {
-            selectBranch(branchId);
-            const filterChecklistEl = document.getElementById('filterChecklist');
-            if (filterChecklistEl && checklistFilterVal) {
-                filterChecklistEl.value = checklistFilterVal;
-                applyFilters();
-            }
-        }
-
-        function selectYear(year) {
-            if (!AVAILABLE_YEARS.includes(String(year))) return;
-            activeYear = String(year);
+        function selectYear(yr) {
+            if (!AVAILABLE_YEARS.includes(yr)) return;
+            activeYear = yr;
             safeStorage.setItem(ACTIVE_YEAR_KEY, activeYear);
+            renderBranchUI();
+        }
+
+        function jumpToBranchFilter(branchId, filterVal) {
+            activeViewMode = 'branch';
+            activeBranchId = branchId;
             activeAgeFilter = 'all';
+            safeStorage.setItem(ACTIVE_VIEW_KEY, activeViewMode);
+            safeStorage.setItem(ACTIVE_BRANCH_KEY, activeBranchId);
+
+            const searchEl = document.getElementById('searchInput');
+            const progEl = document.getElementById('filterProgram');
+            const statusEl = document.getElementById('filterStatus');
+            const chkEl = document.getElementById('filterChecklist');
+            if (searchEl) searchEl.value = '';
+            if (progEl) progEl.value = 'all';
+            if (statusEl) statusEl.value = 'all';
+            if (chkEl) chkEl.value = filterVal || 'all';
 
             renderBranchUI();
-            updateAgeTabsUI();
-            updateDashboardStats();
-            renderStudentList();
         }
 
         function openRenameBranchModal() {
-            const currentBranch = getBranchInfo(activeBranchId);
+            const branch = getBranchInfo(activeBranchId);
+            if (!branch.renamable) return;
             const input = document.getElementById('branchNameInput');
-            if (input) input.value = currentBranch.name;
+            if (input) input.value = branch.name;
             const modal = document.getElementById('renameBranchModal');
             if (modal) {
                 modal.classList.remove('hidden');
@@ -1391,69 +1419,71 @@
         function saveBranchName(event) {
             event.preventDefault();
             const input = document.getElementById('branchNameInput');
-            const newName = (input ? input.value : '').trim();
+            const newName = (input?.value || '').trim();
             if (!newName) return;
-
             const map = getBranchNameMap();
             map[activeBranchId] = newName;
             safeStorage.setItem(BRANCH_NAMES_KEY, JSON.stringify(map));
-
             closeRenameBranchModal();
             renderBranchUI();
-            updateDashboardStats();
-            renderStudentList();
-            showToast(`Nama cawangan dikemas kini kepada "${newName}"`);
+            showToast(`Nama cawangan dikemas kini kepada ${newName}`);
         }
 
         // =========================================================================
-        // 5B. PAPARAN & CARTA DASHBOARD KESELURUHAN (SEMUA CAWANGAN)
+        // 4. DASHBOARD KESELURUHAN (SEMUA CAWANGAN)
         // =========================================================================
         function renderOverallDashboard() {
             const yearStudents = students.filter(s => (s.session || '2027') === activeYear);
+
+            const bannerTitle = document.getElementById('dashBannerTitle');
+            const totalLabel = document.getElementById('dashTotalLabel');
+            const matrixHeading = document.getElementById('dashMatrixHeading');
+            if (bannerTitle) bannerTitle.textContent = `Dashboard Enrolmen Sesi ${activeYear}`;
+            if (totalLabel) totalLabel.textContent = `Jumlah Semua Cawangan (${activeYear})`;
+            if (matrixHeading) matrixHeading.textContent = `Ringkasan Enrolmen Mengikut Cawangan (Sesi ${activeYear})`;
+
             const total = yearStudents.length;
             const boys = yearStudents.filter(s => s.gender === 'Lelaki').length;
             const girls = yearStudents.filter(s => s.gender === 'Perempuan').length;
-            const tadikaSahaja = yearStudents.filter(s => s.program === 'Tadika Sahaja').length;
-            const tadikaTransit = yearStudents.filter(s => s.program === 'Tadika dan Transit').length;
+            const sahaja = yearStudents.filter(s => s.program === 'Tadika Sahaja').length;
+            const transit = yearStudents.filter(s => s.program === 'Tadika dan Transit').length;
             const baru = yearStudents.filter(s => s.status === 'Pelajar Baru').length;
             const lama = yearStudents.filter(s => s.status === 'Pelajar Lama').length;
 
-            const setTxt = (id, val) => {
+            const setText = (id, val) => {
                 const el = document.getElementById(id);
-                if (el) el.textContent = val;
+                if (el) el.textContent = String(val);
             };
 
-            setTxt('dashBannerTitle', `Dashboard Enrolmen Sesi ${activeYear}`);
-            setTxt('dashTotalLabel', `Jumlah Semua Cawangan (${activeYear})`);
-            setTxt('dashMatrixHeading', `Ringkasan Enrolmen Mengikut Cawangan (Sesi ${activeYear})`);
-            setTxt('dashTotal', total);
-            setTxt('dashBoys', boys);
-            setTxt('dashGirls', girls);
-            setTxt('dashTadikaSahaja', tadikaSahaja);
-            setTxt('dashTadikaTransit', tadikaTransit);
-            setTxt('dashPelajarBaru', baru);
-            setTxt('dashPelajarLama', lama);
+            setText('dashTotal', total);
+            setText('dashBoys', boys);
+            setText('dashGirls', girls);
+            setText('dashTadikaSahaja', sahaja);
+            setText('dashTadikaTransit', transit);
+            setText('dashPelajarBaru', baru);
+            setText('dashPelajarLama', lama);
 
-            // Kira kemajuan checklist Villa Putra bagi sesi aktif
-            const vpList = yearStudents.filter(s => (s.branch || 'villa_putra') === 'villa_putra');
-            const vpTotal = vpList.length;
-            const wsDone = vpList.filter(s => s.chkWs).length;
-            const bajuDone = vpList.filter(s => s.chkBaju || s.chkTakNakUniform).length;
-            const bukuDone = vpList.filter(s => s.chkBuku).length;
-            const totalChecksPossible = vpTotal * 3;
-            const totalChecksDone = wsDone + bajuDone + bukuDone;
-            const pctReady = totalChecksPossible > 0 ? Math.round((totalChecksDone / totalChecksPossible) * 100) : 0;
-
-            setTxt('dashVpChecklistPct', `${pctReady}%`);
-            setTxt('dashVpChecklistSummary', `${totalChecksDone}/${totalChecksPossible} item utama`);
-            const vpBar = document.getElementById('dashVpChecklistBar');
-            if (vpBar) vpBar.style.width = `${pctReady}%`;
+            // Kemajuan Checklist Villa Putra
+            const vpStudents = yearStudents.filter(s => (s.branch || 'villa_putra') === 'villa_putra');
+            let totalTasks = 0;
+            let doneTasks = 0;
+            vpStudents.forEach(s => {
+                totalTasks += 3;
+                if (s.chkWs) doneTasks++;
+                if (s.chkBaju || s.chkTakNakUniform) doneTasks++;
+                if (s.chkBuku) doneTasks++;
+            });
+            const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+            setText('dashVpChecklistPct', `${pct}%`);
+            setText('dashVpChecklistSummary', `${doneTasks}/${totalTasks} tugasan`);
+            const barEl = document.getElementById('dashVpChecklistBar');
+            if (barEl) barEl.style.width = `${pct}%`;
 
             renderDashBranchChart(yearStudents);
             renderDashAgeChart(yearStudents);
-            renderDashBranchMatrix(yearStudents);
+            renderDashMatrixTable(yearStudents);
             renderDashYearTrendChart();
-            renderDashActionAlerts(vpList);
+            renderDashActionAlerts(vpStudents);
         }
 
         function renderDashBranchChart(yearStudents) {
@@ -1470,13 +1500,13 @@
                 };
             });
 
-            const maxVal = Math.max(4, ...data.map(d => Math.max(d.boys, d.girls)));
-            const yMax = Math.ceil(maxVal / 2) * 2;
-            const width = 520;
+            const maxVal = Math.max(4, ...data.flatMap(d => [d.boys, d.girls]));
+            const yMax = Math.ceil(maxVal / 4) * 4;
+            const width = Math.max(300, container.clientWidth || 500);
             const height = 240;
-            const padLeft = 36;
+            const padLeft = 34;
             const padRight = 16;
-            const padTop = 24;
+            const padTop = 22;
             const padBottom = 36;
             const chartW = width - padLeft - padRight;
             const chartH = height - padTop - padBottom;
@@ -1486,8 +1516,8 @@
                 const val = Math.round((yMax / 4) * i);
                 const y = padTop + chartH - (chartH * (val / yMax));
                 gridSvg += `
-                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1" />
-                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Inter, sans-serif">${val}</text>
+                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#f0dce0" stroke-dasharray="4 4" stroke-width="1" />
+                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Quicksand, sans-serif">${val}</text>
                 `;
             }
 
@@ -1506,22 +1536,16 @@
 
                 return `
                     <g>
-                        <rect x="${bX}" y="${bY}" width="${barW}" height="${Math.max(0, bH)}" rx="5" fill="#0ea5e9" />
-                        <text x="${bX + barW / 2}" y="${bY - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1" font-family="Inter, sans-serif">${d.boys}</text>
-                        <rect x="${gX}" y="${gY}" width="${barW}" height="${Math.max(0, gH)}" rx="5" fill="#f43f5e" />
-                        <text x="${gX + barW / 2}" y="${gY - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c" font-family="Inter, sans-serif">${d.girls}</text>
-                        <text x="${cx}" y="${height - 12}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155" font-family="Inter, sans-serif">${escapeHtml(d.label)}</text>
+                        <rect x="${bX}" y="${bY}" width="${barW}" height="${Math.max(0, bH)}" rx="6" fill="#882d3c" />
+                        <text x="${bX + barW / 2}" y="${bY - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#5c1824" font-family="Quicksand, sans-serif">${d.boys}</text>
+                        <rect x="${gX}" y="${gY}" width="${barW}" height="${Math.max(0, gH)}" rx="6" fill="#d98290" />
+                        <text x="${gX + barW / 2}" y="${gY - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#732347" font-family="Quicksand, sans-serif">${d.girls}</text>
+                        <text x="${cx}" y="${height - 12}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" font-family="Quicksand, sans-serif">${escapeHtml(d.label)}</text>
                     </g>
                 `;
             }).join('');
 
-            container.innerHTML = `
-                <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
-                    ${gridSvg}
-                    <line x1="${padLeft}" y1="${padTop + chartH}" x2="${width - padRight}" y2="${padTop + chartH}" stroke="#cbd5e1" stroke-width="1.5" />
-                    ${barsSvg}
-                </svg>
-            `;
+            container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">${gridSvg}${barsSvg}</svg>`;
         }
 
         function renderDashAgeChart(yearStudents) {
@@ -1538,13 +1562,13 @@
                 };
             });
 
-            const maxVal = Math.max(4, ...data.map(d => Math.max(d.sahaja, d.transit)));
-            const yMax = Math.ceil(maxVal / 2) * 2;
-            const width = 520;
+            const maxVal = Math.max(4, ...data.flatMap(d => [d.sahaja, d.transit]));
+            const yMax = Math.ceil(maxVal / 4) * 4;
+            const width = Math.max(300, container.clientWidth || 500);
             const height = 240;
-            const padLeft = 36;
+            const padLeft = 34;
             const padRight = 16;
-            const padTop = 24;
+            const padTop = 22;
             const padBottom = 36;
             const chartW = width - padLeft - padRight;
             const chartH = height - padTop - padBottom;
@@ -1554,8 +1578,8 @@
                 const val = Math.round((yMax / 4) * i);
                 const y = padTop + chartH - (chartH * (val / yMax));
                 gridSvg += `
-                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1" />
-                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Inter, sans-serif">${val}</text>
+                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#f0dce0" stroke-dasharray="4 4" stroke-width="1" />
+                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Quicksand, sans-serif">${val}</text>
                 `;
             }
 
@@ -1574,30 +1598,25 @@
 
                 return `
                     <g>
-                        <rect x="${sX}" y="${sY}" width="${barW}" height="${Math.max(0, sH)}" rx="5" fill="#10b981" />
-                        <text x="${sX + barW / 2}" y="${sY - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#047857" font-family="Inter, sans-serif">${d.sahaja}</text>
-                        <rect x="${tX}" y="${tY}" width="${barW}" height="${Math.max(0, tH)}" rx="5" fill="#f59e0b" />
-                        <text x="${tX + barW / 2}" y="${tY - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309" font-family="Inter, sans-serif">${d.transit}</text>
-                        <text x="${cx}" y="${height - 12}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155" font-family="Inter, sans-serif">${d.label}</text>
+                        <rect x="${sX}" y="${sY}" width="${barW}" height="${Math.max(0, sH)}" rx="6" fill="#9e3b4b" />
+                        <text x="${sX + barW / 2}" y="${sY - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#681f2b" font-family="Quicksand, sans-serif">${d.sahaja}</text>
+                        <rect x="${tX}" y="${tY}" width="${barW}" height="${Math.max(0, tH)}" rx="6" fill="#d4968c" />
+                        <text x="${tX + barW / 2}" y="${tY - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#61231f" font-family="Quicksand, sans-serif">${d.transit}</text>
+                        <text x="${cx}" y="${height - 12}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" font-family="Quicksand, sans-serif">${d.label}</text>
                     </g>
                 `;
             }).join('');
 
-            container.innerHTML = `
-                <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
-                    ${gridSvg}
-                    <line x1="${padLeft}" y1="${padTop + chartH}" x2="${width - padRight}" y2="${padTop + chartH}" stroke="#cbd5e1" stroke-width="1.5" />
-                    ${barsSvg}
-                </svg>
-            `;
+            container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">${gridSvg}${barsSvg}</svg>`;
         }
 
-        function renderDashBranchMatrix(yearStudents) {
+        function renderDashMatrixTable(yearStudents) {
             const tbody = document.getElementById('dashBranchMatrixBody');
             const tfoot = document.getElementById('dashBranchMatrixFoot');
             if (!tbody || !tfoot) return;
 
-            let sum3 = 0, sum4 = 0, sum5 = 0, sum6 = 0, sumB = 0, sumG = 0, sumSahaja = 0, sumTransit = 0, sumBaru = 0, sumLama = 0, sumAll = 0;
+            let sum3 = 0, sum4 = 0, sum5 = 0, sum6 = 0;
+            let sumL = 0, sumP = 0, sumSahaja = 0, sumTransit = 0, sumBaru = 0, sumLama = 0, sumAll = 0;
 
             tbody.innerHTML = DEFAULT_BRANCHES.map(def => {
                 const info = getBranchInfo(def.id);
@@ -1606,40 +1625,33 @@
                 const a4 = list.filter(s => Number(s.age) === 4).length;
                 const a5 = list.filter(s => Number(s.age) === 5).length;
                 const a6 = list.filter(s => Number(s.age) === 6).length;
-                const b = list.filter(s => s.gender === 'Lelaki').length;
-                const g = list.filter(s => s.gender === 'Perempuan').length;
-                const sahaja = list.filter(s => s.program === 'Tadika Sahaja').length;
-                const transit = list.filter(s => s.program === 'Tadika dan Transit').length;
-                const baru = list.filter(s => s.status === 'Pelajar Baru').length;
-                const lama = list.filter(s => s.status === 'Pelajar Lama').length;
+                const l = list.filter(s => s.gender === 'Lelaki').length;
+                const p = list.filter(s => s.gender === 'Perempuan').length;
+                const shj = list.filter(s => s.program === 'Tadika Sahaja').length;
+                const trs = list.filter(s => s.program === 'Tadika dan Transit').length;
+                const br = list.filter(s => s.status === 'Pelajar Baru').length;
+                const lm = list.filter(s => s.status === 'Pelajar Lama').length;
                 const tot = list.length;
 
                 sum3 += a3; sum4 += a4; sum5 += a5; sum6 += a6;
-                sumB += b; sumG += g; sumSahaja += sahaja; sumTransit += transit;
-                sumBaru += baru; sumLama += lama; sumAll += tot;
+                sumL += l; sumP += p; sumSahaja += shj; sumTransit += trs;
+                sumBaru += br; sumLama += lm; sumAll += tot;
 
                 return `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="py-3.5 px-4 font-bold text-slate-900">
-                            <div class="flex items-center gap-2">
-                                <span>${escapeHtml(info.name)}</span>
-                                ${info.hasChecklist ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Checklist</span>' : ''}
-                            </div>
-                        </td>
-                        <td class="py-3.5 px-3 text-center text-slate-700">${a3}</td>
-                        <td class="py-3.5 px-3 text-center text-slate-700">${a4}</td>
-                        <td class="py-3.5 px-3 text-center text-slate-700">${a5}</td>
-                        <td class="py-3.5 px-3 text-center text-slate-700">${a6}</td>
-                        <td class="py-3.5 px-3 text-center text-xs font-semibold">
-                            <span class="text-sky-700">${b}L</span> / <span class="text-rose-700">${g}P</span>
-                        </td>
-                        <td class="py-3.5 px-3 text-center text-xs text-slate-600">${sahaja} / ${transit}</td>
-                        <td class="py-3.5 px-3 text-center text-xs text-slate-600">${baru} / ${lama}</td>
+                    <tr class="hover:bg-[#fdf2f4]/60 transition">
+                        <td class="py-3.5 px-4 font-bold text-[#1e293b]">${escapeHtml(info.name)}</td>
+                        <td class="py-3.5 px-3 text-center text-[#475569]">${a3}</td>
+                        <td class="py-3.5 px-3 text-center text-[#475569]">${a4}</td>
+                        <td class="py-3.5 px-3 text-center text-[#475569]">${a5}</td>
+                        <td class="py-3.5 px-3 text-center text-[#475569]">${a6}</td>
+                        <td class="py-3.5 px-3 text-center font-semibold text-[#5c1824]">${l} / ${p}</td>
+                        <td class="py-3.5 px-3 text-center text-[#661e2b]">${shj} / ${trs}</td>
+                        <td class="py-3.5 px-3 text-center text-[#521422]">${br} / ${lm}</td>
                         <td class="py-3.5 px-4 text-center">
-                            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">${tot}</span>
+                            <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full text-xs font-bold bg-[#f9eaed] text-[#7a2332] border border-[#e4bec6]">${tot}</span>
                         </td>
                         <td class="py-3.5 px-4 text-right">
-                            <button type="button" onclick="selectBranch('${def.id}')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">
+                            <button type="button" onclick="selectBranch('${def.id}')" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-bold text-[#7a2332] bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#ebd3d7] transition">
                                 <span>Lihat Senarai</span>
                             </button>
                         </td>
@@ -1649,16 +1661,16 @@
 
             tfoot.innerHTML = `
                 <tr>
-                    <td class="py-3.5 px-4 text-xs uppercase tracking-wider">Jumlah Keseluruhan</td>
+                    <td class="py-3.5 px-4">JUMLAH KESELURUHAN</td>
                     <td class="py-3.5 px-3 text-center">${sum3}</td>
                     <td class="py-3.5 px-3 text-center">${sum4}</td>
                     <td class="py-3.5 px-3 text-center">${sum5}</td>
                     <td class="py-3.5 px-3 text-center">${sum6}</td>
-                    <td class="py-3.5 px-3 text-center text-xs"><span class="text-sky-700">${sumB}L</span> / <span class="text-rose-700">${sumG}P</span></td>
-                    <td class="py-3.5 px-3 text-center text-xs">${sumSahaja} / ${sumTransit}</td>
-                    <td class="py-3.5 px-3 text-center text-xs">${sumBaru} / ${sumLama}</td>
-                    <td class="py-3.5 px-4 text-center text-emerald-700 font-extrabold">${sumAll}</td>
-                    <td class="py-3.5 px-4"></td>
+                    <td class="py-3.5 px-3 text-center">${sumL} / ${sumP}</td>
+                    <td class="py-3.5 px-3 text-center">${sumSahaja} / ${sumTransit}</td>
+                    <td class="py-3.5 px-3 text-center">${sumBaru} / ${sumLama}</td>
+                    <td class="py-3.5 px-4 text-center">${sumAll}</td>
+                    <td class="py-3.5 px-4 text-right text-xs font-semibold text-[#7a2332]">Sesi ${activeYear}</td>
                 </tr>
             `;
         }
@@ -1672,13 +1684,13 @@
                 count: students.filter(s => (s.session || '2027') === yr).length
             }));
 
-            const maxVal = Math.max(10, ...data.map(d => d.count));
-            const yMax = Math.ceil(maxVal / 5) * 5;
-            const width = 580;
+            const maxVal = Math.max(8, ...data.map(d => d.count));
+            const yMax = Math.ceil(maxVal / 4) * 4;
+            const width = Math.max(300, container.clientWidth || 560);
             const height = 210;
             const padLeft = 36;
-            const padRight = 20;
-            const padTop = 24;
+            const padRight = 18;
+            const padTop = 22;
             const padBottom = 34;
             const chartW = width - padLeft - padRight;
             const chartH = height - padTop - padBottom;
@@ -1688,8 +1700,8 @@
                 const val = Math.round((yMax / 4) * i);
                 const y = padTop + chartH - (chartH * (val / yMax));
                 gridSvg += `
-                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1" />
-                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Inter, sans-serif">${val}</text>
+                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#f0dce0" stroke-dasharray="4 4" stroke-width="1" />
+                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Quicksand, sans-serif">${val}</text>
                 `;
             }
 
@@ -1702,48 +1714,42 @@
                 const bX = cx - barW / 2;
                 const bY = padTop + chartH - bH;
                 const isSelected = d.year === activeYear;
-                const fill = isSelected ? '#059669' : '#94a3b8';
+                const fill = isSelected ? '#882d3c' : '#dfb7c1';
 
                 return `
                     <g>
-                        <rect x="${bX}" y="${bY}" width="${barW}" height="${Math.max(0, bH)}" rx="7" fill="${fill}" />
-                        <text x="${cx}" y="${bY - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="${isSelected ? '#047857' : '#475569'}" font-family="Inter, sans-serif">${d.count}</text>
-                        <text x="${cx}" y="${height - 10}" text-anchor="middle" font-size="12" font-weight="${isSelected ? '700' : '600'}" fill="${isSelected ? '#0f172a' : '#475569'}" font-family="Inter, sans-serif">Sesi ${d.year}</text>
+                        <rect x="${bX}" y="${bY}" width="${barW}" height="${Math.max(0, bH)}" rx="8" fill="${fill}" />
+                        <text x="${cx}" y="${bY - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="${isSelected ? '#5c1824' : '#7a2332'}" font-family="Quicksand, sans-serif">${d.count}</text>
+                        <text x="${cx}" y="${height - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="${isSelected ? '#5c1824' : '#64748b'}" font-family="Quicksand, sans-serif">Sesi ${d.year}</text>
                     </g>
                 `;
             }).join('');
 
-            container.innerHTML = `
-                <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
-                    ${gridSvg}
-                    <line x1="${padLeft}" y1="${padTop + chartH}" x2="${width - padRight}" y2="${padTop + chartH}" stroke="#cbd5e1" stroke-width="1.5" />
-                    ${barsSvg}
-                </svg>
-            `;
+            container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">${gridSvg}${barsSvg}</svg>`;
         }
 
-        function renderDashActionAlerts(vpList) {
+        function renderDashActionAlerts(vpStudents) {
             const container = document.getElementById('dashActionAlerts');
             if (!container) return;
 
-            const pendingWs = vpList.filter(s => !s.chkWs).length;
-            const pendingBaju = vpList.filter(s => !s.chkBaju && !s.chkTakNakUniform).length;
-            const pendingBuku = vpList.filter(s => !s.chkBuku).length;
-            const pendingFreeUniform = vpList.filter(s => !s.chkFreeOldUniform).length;
+            const noWs = vpStudents.filter(s => !s.chkWs).length;
+            const noBaju = vpStudents.filter(s => !s.chkBaju && !s.chkTakNakUniform).length;
+            const noBuku = vpStudents.filter(s => !s.chkBuku).length;
+            const noFree = vpStudents.filter(s => !s.chkFreeOldUniform).length;
 
             const alerts = [
-                { label: 'Belum Add Group WS', count: pendingWs, filter: 'no_ws', color: 'amber' },
-                { label: 'Belum Ambil Baju', count: pendingBaju, filter: 'no_baju', color: 'sky' },
-                { label: 'Belum Ambil Set Roketkidz', count: pendingBuku, filter: 'no_buku', color: 'indigo' },
-                { label: 'Belum Uniform Free', count: pendingFreeUniform, filter: 'no_free_uniform', color: 'emerald' }
+                { label: 'Belum Add Group WS', count: noWs, filter: 'no_ws' },
+                { label: 'Belum Ambil Baju', count: noBaju, filter: 'no_baju' },
+                { label: 'Belum Ambil Set Roketkidz', count: noBuku, filter: 'no_buku' },
+                { label: 'Belum Uniform Free', count: noFree, filter: 'no_free_uniform' }
             ];
 
             container.innerHTML = alerts.map(item => `
-                <button type="button" onclick="jumpToBranchFilter('villa_putra', '${item.filter}')" class="w-full flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-200 transition text-left">
-                    <span class="text-xs sm:text-sm font-medium text-slate-700">${item.label}</span>
+                <button type="button" onclick="jumpToBranchFilter('villa_putra', '${item.filter}')" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-white/85 hover:bg-white border border-[#ebd0cb] transition text-left shadow-burgundy-sm">
+                    <span class="text-xs sm:text-sm font-semibold text-[#61231f]">${item.label}</span>
                     <span class="inline-flex items-center gap-1.5">
-                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${item.count > 0 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${item.count}</span>
-                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${item.count > 0 ? 'bg-[#f4dfdb] text-[#82342e]' : 'bg-[#ecfdf5] text-[#047857]'}">${item.count}</span>
+                        <svg class="w-4 h-4 text-[#82342e]/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                         </svg>
                     </span>
@@ -1751,6 +1757,9 @@
             `).join('');
         }
 
+        // =========================================================================
+        // 5. PENAPIS UMUR & STATISTIK CAWANGAN
+        // =========================================================================
         function updateAgeTabsUI() {
             const branchStudents = getActiveBranchStudents();
             const counts = {
@@ -1769,11 +1778,17 @@
             document.querySelectorAll('.age-tab').forEach(btn => {
                 const isSelected = btn.getAttribute('data-age') === activeAgeFilter;
                 if (isSelected) {
-                    btn.className = 'age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-emerald-700 shadow-sm';
+                    btn.className = 'age-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition btn-burgundy-gradient shadow-burgundy-sm';
                 } else {
-                    btn.className = 'age-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+                    btn.className = 'age-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition text-[#661e2b] hover:bg-[#fae4e8]';
                 }
             });
+        }
+
+        function setAgeFilter(age) {
+            activeAgeFilter = String(age);
+            updateAgeTabsUI();
+            renderStudentList();
         }
 
         function applyFilters() {
@@ -1784,91 +1799,57 @@
             activeAgeFilter = 'all';
             const searchEl = document.getElementById('searchInput');
             const progEl = document.getElementById('filterProgram');
-            const statEl = document.getElementById('filterStatus');
+            const statusEl = document.getElementById('filterStatus');
             const chkEl = document.getElementById('filterChecklist');
             if (searchEl) searchEl.value = '';
             if (progEl) progEl.value = 'all';
-            if (statEl) statEl.value = 'all';
+            if (statusEl) statusEl.value = 'all';
             if (chkEl) chkEl.value = 'all';
 
             updateAgeTabsUI();
             renderStudentList();
         }
 
-        // =========================================================================
-        // 5. STATISTIK KPI & PECAHAN UMUR
-        // =========================================================================
         function updateDashboardStats() {
             const branchStudents = getActiveBranchStudents();
             const total = branchStudents.length;
             const boys = branchStudents.filter(s => s.gender === 'Lelaki').length;
             const girls = branchStudents.filter(s => s.gender === 'Perempuan').length;
-            const tadikaSahaja = branchStudents.filter(s => s.program === 'Tadika Sahaja').length;
-            const tadikaTransit = branchStudents.filter(s => s.program === 'Tadika dan Transit').length;
-            const pelajarBaru = branchStudents.filter(s => s.status === 'Pelajar Baru').length;
-            const pelajarLama = branchStudents.filter(s => s.status === 'Pelajar Lama').length;
+            const sahaja = branchStudents.filter(s => s.program === 'Tadika Sahaja').length;
+            const transit = branchStudents.filter(s => s.program === 'Tadika dan Transit').length;
+            const baru = branchStudents.filter(s => s.status === 'Pelajar Baru').length;
+            const lama = branchStudents.filter(s => s.status === 'Pelajar Lama').length;
 
-            const setTxt = (id, val) => {
+            const setText = (id, val) => {
                 const el = document.getElementById(id);
-                if (el) el.textContent = val;
+                if (el) el.textContent = String(val);
             };
 
-            setTxt('statTotal', total);
-            setTxt('statBoys', boys);
-            setTxt('statGirls', girls);
-            setTxt('statTadikaSahaja', tadikaSahaja);
-            setTxt('statTadikaTransit', tadikaTransit);
-            setTxt('statPelajarBaru', pelajarBaru);
-            setTxt('statPelajarLama', pelajarLama);
+            setText('statTotal', total);
+            setText('statBoys', boys);
+            setText('statGirls', girls);
+            setText('statTadikaSahaja', sahaja);
+            setText('statTadikaTransit', transit);
+            setText('statPelajarBaru', baru);
+            setText('statPelajarLama', lama);
 
             const wsDone = branchStudents.filter(s => s.chkWs).length;
-            const bajuDone = branchStudents.filter(s => s.chkBaju).length;
+            const bajuEligible = branchStudents.filter(s => !s.chkTakNakUniform).length;
+            const bajuDone = branchStudents.filter(s => s.chkBaju && !s.chkTakNakUniform).length;
             const bukuDone = branchStudents.filter(s => s.chkBuku).length;
-            const noUniform = branchStudents.filter(s => s.chkTakNakUniform).length;
+            const takNakUniform = branchStudents.filter(s => s.chkTakNakUniform).length;
 
-            setTxt('statWs', `${wsDone}/${total}`);
-            setTxt('statBaju', `${bajuDone}/${total}`);
-            setTxt('statBuku', `${bukuDone}/${total}`);
-            setTxt('statNoUniform', noUniform);
+            setText('statWs', `${wsDone}/${total}`);
+            setText('statBaju', `${bajuDone}/${bajuEligible}`);
+            setText('statBuku', `${bukuDone}/${total}`);
+            setText('statNoUniform', takNakUniform);
 
-            renderAgeBreakdown(branchStudents);
             renderAgeGenderChart(branchStudents);
-        }
-
-        function renderAgeBreakdown(branchStudents) {
-            const container = document.getElementById('ageBreakdownList');
-            if (!container) return;
-
-            const totalAll = branchStudents.length;
-            const ages = [3, 4, 5, 6];
-
-            container.innerHTML = ages.map(age => {
-                const group = branchStudents.filter(s => Number(s.age) === age);
-                const count = group.length;
-                const bCount = group.filter(s => s.gender === 'Lelaki').length;
-                const gCount = group.filter(s => s.gender === 'Perempuan').length;
-                const pct = totalAll > 0 ? Math.round((count / totalAll) * 100) : 0;
-
-                return `
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5">
-                        <div class="flex items-center justify-between text-xs sm:text-sm">
-                            <span class="font-bold text-slate-800">${age} Tahun</span>
-                            <span class="font-extrabold text-emerald-700">${count} pelajar <span class="font-normal text-slate-400">(${pct}%)</span></span>
-                        </div>
-                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-                            <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
-                        </div>
-                        <div class="flex items-center justify-between text-[11px] text-slate-500">
-                            <span>Lelaki: <strong class="text-sky-700">${bCount}</strong></span>
-                            <span>Perempuan: <strong class="text-rose-700">${gCount}</strong></span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            renderAgeBreakdown(branchStudents);
         }
 
         // =========================================================================
-        // 6. GRAF BAR SVG LELAKI & PEREMPUAN IKUT UMUR
+        // 6. GRAF LELAKI / PEREMPUAN & PECAHAN MENGIKUT UMUR
         // =========================================================================
         function renderAgeGenderChart(branchStudents) {
             const container = document.getElementById('ageGenderChartContainer');
@@ -1884,25 +1865,25 @@
                 };
             });
 
-            const maxVal = Math.max(4, ...data.map(d => Math.max(d.boys, d.girls)));
-            const yMax = Math.ceil(maxVal / 2) * 2;
-            const width = 600;
+            const maxVal = Math.max(4, ...data.flatMap(d => [d.boys, d.girls]));
+            const yMax = Math.ceil(maxVal / 4) * 4;
+            const width = Math.max(300, container.clientWidth || 520);
             const height = 250;
-            const padLeft = 38;
-            const padRight = 20;
+            const padLeft = 36;
+            const padRight = 18;
             const padTop = 24;
             const padBottom = 36;
             const chartW = width - padLeft - padRight;
             const chartH = height - padTop - padBottom;
-
             const gridSteps = 4;
+
             let gridSvg = '';
             for (let i = 0; i <= gridSteps; i++) {
                 const val = Math.round((yMax / gridSteps) * i);
                 const y = padTop + chartH - (chartH * (val / yMax));
                 gridSvg += `
-                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1" />
-                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Inter, sans-serif">${val}</text>
+                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#f0dce0" stroke-dasharray="4 4" stroke-width="1" />
+                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Quicksand, sans-serif">${val}</text>
                 `;
             }
 
@@ -1921,24 +1902,50 @@
 
                 return `
                     <g>
-                        <rect x="${boyX}" y="${boyY}" width="${barWidth}" height="${Math.max(0, boyH)}" rx="6" fill="#0ea5e9" />
-                        <text x="${boyX + barWidth / 2}" y="${boyY - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1" font-family="Inter, sans-serif">${d.boys}</text>
+                        <rect x="${boyX}" y="${boyY}" width="${barWidth}" height="${Math.max(0, boyH)}" rx="7" fill="#882d3c" />
+                        <text x="${boyX + barWidth / 2}" y="${boyY - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#5c1824" font-family="Quicksand, sans-serif">${d.boys}</text>
 
-                        <rect x="${girlX}" y="${girlY}" width="${barWidth}" height="${Math.max(0, girlH)}" rx="6" fill="#f43f5e" />
-                        <text x="${girlX + barWidth / 2}" y="${girlY - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c" font-family="Inter, sans-serif">${d.girls}</text>
+                        <rect x="${girlX}" y="${girlY}" width="${barWidth}" height="${Math.max(0, girlH)}" rx="7" fill="#d98290" />
+                        <text x="${girlX + barWidth / 2}" y="${girlY - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#732347" font-family="Quicksand, sans-serif">${d.girls}</text>
 
-                        <text x="${centerX}" y="${height - 12}" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" font-family="Inter, sans-serif">${d.label}</text>
+                        <text x="${centerX}" y="${height - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" font-family="Quicksand, sans-serif">${d.label}</text>
                     </g>
                 `;
             }).join('');
 
-            container.innerHTML = `
-                <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
-                    ${gridSvg}
-                    <line x1="${padLeft}" y1="${padTop + chartH}" x2="${width - padRight}" y2="${padTop + chartH}" stroke="#cbd5e1" stroke-width="1.5" />
-                    ${barsSvg}
-                </svg>
-            `;
+            container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">${gridSvg}${barsSvg}</svg>`;
+        }
+
+        function renderAgeBreakdown(branchStudents) {
+            const listEl = document.getElementById('ageBreakdownList');
+            if (!listEl) return;
+
+            const totalAll = Math.max(1, branchStudents.length);
+            const ages = [3, 4, 5, 6];
+
+            listEl.innerHTML = ages.map(age => {
+                const group = branchStudents.filter(s => Number(s.age) === age);
+                const count = group.length;
+                const boys = group.filter(s => s.gender === 'Lelaki').length;
+                const girls = group.filter(s => s.gender === 'Perempuan').length;
+                const pct = branchStudents.length > 0 ? Math.round((count / totalAll) * 100) : 0;
+
+                return `
+                    <div class="p-3 rounded-2xl bg-[#fdf2f4] border border-[#ebd3d7] space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-bold">
+                            <span class="text-[#5c1824]">${age} Tahun</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#f2d6dc] text-[#7a2332]">${count} pelajar (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-[#ebd3d7]">
+                            <div class="h-full bg-[#882d3c] rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] font-semibold text-[#64748b]">
+                            <span>Lelaki: <strong class="text-[#5c1824]">${boys}</strong></span>
+                            <span>Perempuan: <strong class="text-[#732347]">${girls}</strong></span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         // =========================================================================
@@ -1952,7 +1959,7 @@
                     checked: Boolean(student.chkWs),
                     doneText: 'Sudah',
                     undoneText: 'Belum',
-                    variant: 'emerald'
+                    variant: 'primary'
                 },
                 {
                     key: 'chkBaju',
@@ -1960,7 +1967,7 @@
                     checked: Boolean(student.chkBaju),
                     doneText: 'Sudah',
                     undoneText: 'Belum',
-                    variant: 'emerald'
+                    variant: 'primary'
                 },
                 {
                     key: 'chkBuku',
@@ -1968,7 +1975,7 @@
                     checked: Boolean(student.chkBuku),
                     doneText: 'Sudah',
                     undoneText: 'Belum',
-                    variant: 'emerald'
+                    variant: 'primary'
                 },
                 {
                     key: 'chkFreeOldUniform',
@@ -1976,7 +1983,7 @@
                     checked: Boolean(student.chkFreeOldUniform),
                     doneText: 'Sudah',
                     undoneText: 'Belum',
-                    variant: 'emerald'
+                    variant: 'primary'
                 },
                 {
                     key: 'chkTakNakUniform',
@@ -1989,29 +1996,29 @@
             ];
 
             return `
-                <div class="flex flex-col divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden">
+                <div class="flex flex-col divide-y divide-[#f0dce0] rounded-2xl border border-[#ebd3d7] bg-[#fdf2f4]/60 overflow-hidden">
                     ${items.map(item => {
                         const isOrange = item.variant === 'orange';
                         const rowBg = item.checked
-                            ? (isOrange ? 'bg-orange-50/90' : 'bg-emerald-50/70')
-                            : 'bg-white hover:bg-slate-50';
+                            ? (isOrange ? 'bg-[#fbf0ee]' : 'bg-[#f9eaed]')
+                            : 'bg-white hover:bg-[#fdf2f4]';
                         const badgeClass = item.checked
                             ? (isOrange
-                                ? 'bg-orange-100 text-orange-800 border-orange-200'
-                                : 'bg-emerald-100 text-emerald-800 border-emerald-200')
-                            : 'bg-slate-100 text-slate-500 border-slate-200';
+                                ? 'bg-[#f4dfdb] text-[#82342e] border-[#ebd0cb]'
+                                : 'bg-[#f2d6dc] text-[#7a2332] border-[#e4bec6]')
+                            : 'bg-[#fdf2f4] text-[#64748b] border-[#ebd3d7]';
                         const accentClass = isOrange
-                            ? 'text-orange-600 focus:ring-orange-500'
-                            : 'text-emerald-600 focus:ring-emerald-500';
+                            ? 'accent-[#681f2b] focus:ring-[#681f2b]'
+                            : 'accent-[#882d3c] focus:ring-[#882d3c]';
                         const statusLabel = item.checked ? item.doneText : item.undoneText;
 
                         return `
                             <label class="flex items-center justify-between gap-2.5 px-3 py-2 cursor-pointer transition ${rowBg}">
                                 <span class="flex items-center gap-2.5 min-w-0">
-                                    <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleChecklist('${escapeHtml(student.id)}', '${item.key}')" class="w-4 h-4 rounded border-slate-300 ${accentClass} shrink-0">
-                                    <span class="text-xs font-medium text-slate-700 truncate">${item.label}</span>
+                                    <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleChecklist('${escapeHtml(student.id)}', '${item.key}')" class="w-4 h-4 rounded border-[#ebd3d7] ${accentClass} shrink-0">
+                                    <span class="text-xs font-semibold text-[#1e293b] truncate">${item.label}</span>
                                 </span>
-                                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border shrink-0 ${badgeClass}">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${badgeClass}">
                                     ${statusLabel}
                                 </span>
                             </label>
@@ -2022,74 +2029,74 @@
         }
 
         function renderStudentList() {
-            const list = getFilteredStudents();
             const branch = getBranchInfo(activeBranchId);
+            const branchStudents = getActiveBranchStudents();
+            const list = getFilteredStudents();
             const tbody = document.getElementById('desktopStudentTableBody');
             const mobileList = document.getElementById('mobileStudentCardList');
             const emptyState = document.getElementById('emptyState');
-            const resetFilterEmptyBtn = document.getElementById('resetFilterEmptyBtn');
-            const emptyStateTitle = document.getElementById('emptyStateTitle');
-            const emptyStateDesc = document.getElementById('emptyStateDesc');
+            const emptyTitle = document.getElementById('emptyStateTitle');
+            const emptyDesc = document.getElementById('emptyStateDesc');
+            const resetBtn = document.getElementById('resetFilterEmptyBtn');
 
             if (list.length === 0) {
                 if (tbody) tbody.innerHTML = '';
                 if (mobileList) mobileList.innerHTML = '';
                 if (emptyState) emptyState.classList.remove('hidden');
 
-                const totalInBranch = getActiveBranchStudents().length;
-                if (totalInBranch === 0) {
-                    if (emptyStateTitle) emptyStateTitle.textContent = `Tiada rekod pelajar di ${branch.name} (Sesi ${activeYear})`;
-                    if (emptyStateDesc) emptyStateDesc.textContent = `Klik butang "Tambah Pelajar" untuk mula memasukkan rekod pendaftaran bagi Cawangan ${branch.name} Sesi ${activeYear}.`;
-                    if (resetFilterEmptyBtn) resetFilterEmptyBtn.classList.add('hidden');
+                if (branchStudents.length === 0) {
+                    if (emptyTitle) emptyTitle.textContent = `Tiada rekod pelajar di Cawangan ${branch.name} (Sesi ${activeYear})`;
+                    if (emptyDesc) emptyDesc.textContent = `Klik butang "Tambah Pelajar" untuk mula mendaftarkan pelajar baharu bagi Cawangan ${branch.name}.`;
+                    if (resetBtn) resetBtn.classList.add('hidden');
                 } else {
-                    if (emptyStateTitle) emptyStateTitle.textContent = 'Tiada rekod pelajar sepadan dengan penapis';
-                    if (emptyStateDesc) emptyStateDesc.textContent = 'Cuba ubah kata kunci carian atau tekan butang set semula penapis di bawah.';
-                    if (resetFilterEmptyBtn) resetFilterEmptyBtn.classList.remove('hidden');
+                    if (emptyTitle) emptyTitle.textContent = 'Tiada rekod pelajar sepadan';
+                    if (emptyDesc) emptyDesc.textContent = `Tiada nama atau penapis sepadan dalam senarai Cawangan ${branch.name} (Sesi ${activeYear}).`;
+                    if (resetBtn) resetBtn.classList.remove('hidden');
                 }
                 return;
             }
 
             if (emptyState) emptyState.classList.add('hidden');
 
-            // 1. Desktop Table Rows
+            // 1. Desktop Table Rows (md ke atas)
             if (tbody) {
                 tbody.innerHTML = list.map((s, index) => {
                     const genderBadge = s.gender === 'Lelaki'
-                        ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">Lelaki</span>'
-                        : '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">Perempuan</span>';
+                        ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f9eaed] text-[#7a2332] border border-[#e4bec6]">Lelaki</span>'
+                        : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f7e8ef] text-[#732347] border border-[#e2bdd0]">Perempuan</span>';
 
                     const programBadge = s.program === 'Tadika dan Transit'
-                        ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">Tadika &amp; Transit</span>'
-                        : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Tadika Sahaja</span>';
+                        ? '<span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-[#fbeef0] text-[#882d3c] border border-[#ecc6cd]">Tadika &amp; Transit</span>'
+                        : '<span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-[#fdf2f4] text-[#475569] border border-[#ebd3d7]">Tadika Sahaja</span>';
 
                     const statusBadge = s.status === 'Pelajar Lama'
-                        ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">Pelajar Lama</span>'
-                        : '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Pelajar Baru</span>';
+                        ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f6e6ea] text-[#6b1d2e] border border-[#dfb7c1]">Pelajar Lama</span>'
+                        : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#fbf0ee] text-[#82342e] border border-[#ebd0cb]">Pelajar Baru</span>';
 
                     const phoneLines = [];
                     if (s.phoneIbu) {
-                        phoneLines.push(`<a href="tel:${escapeHtml(s.phoneIbu)}" class="inline-flex items-center gap-1 text-xs text-slate-600 hover:text-emerald-700 font-medium"><span class="text-slate-400">Ibu:</span> ${escapeHtml(s.phoneIbu)}</a>`);
+                        phoneLines.push(`<a href="tel:${escapeHtml(s.phoneIbu)}" class="inline-flex items-center gap-1 text-xs text-[#475569] hover:text-[#882d3c] font-semibold"><span class="text-[#64748b]">Ibu:</span> ${escapeHtml(s.phoneIbu)}</a>`);
                     }
                     if (s.phoneAyah) {
-                        phoneLines.push(`<a href="tel:${escapeHtml(s.phoneAyah)}" class="inline-flex items-center gap-1 text-xs text-slate-600 hover:text-emerald-700 font-medium"><span class="text-slate-400">Ayah:</span> ${escapeHtml(s.phoneAyah)}</a>`);
+                        phoneLines.push(`<a href="tel:${escapeHtml(s.phoneAyah)}" class="inline-flex items-center gap-1 text-xs text-[#475569] hover:text-[#882d3c] font-semibold"><span class="text-[#64748b]">Ayah:</span> ${escapeHtml(s.phoneAyah)}</a>`);
                     }
                     const phoneHTML = phoneLines.length > 0
                         ? `<div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">${phoneLines.join('')}</div>`
-                        : `<button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="mt-1.5 inline-flex items-center text-[11px] font-medium text-emerald-600 hover:text-emerald-700">+ Tambah No. Tel Ibu / Ayah</button>`;
+                        : `<button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="mt-1.5 inline-flex items-center text-[11px] font-semibold text-[#882d3c] hover:text-[#681f2b]">+ Tambah No. Tel Ibu / Ayah</button>`;
 
                     const checklistCell = branch.hasChecklist
                         ? `<td class="py-3.5 px-4 align-top">${renderChecklistListHTML(s)}</td>`
                         : '';
 
                     return `
-                        <tr class="hover:bg-slate-50/70 transition">
-                            <td class="py-3.5 px-4 text-center font-semibold text-slate-400 align-top">${index + 1}</td>
+                        <tr class="hover:bg-[#fdf2f4]/60 transition">
+                            <td class="py-3.5 px-4 text-center font-bold text-[#64748b] align-top">${index + 1}</td>
                             <td class="py-3.5 px-4 align-top">
-                                <div class="font-bold text-slate-900 leading-snug">${escapeHtml(s.name)}</div>
+                                <div class="font-bold text-[#1e293b] leading-snug">${escapeHtml(s.name)}</div>
                                 ${phoneHTML}
                             </td>
                             <td class="py-3.5 px-3 align-top">
-                                <div class="font-bold text-slate-800 mb-1">${s.age} Tahun</div>
+                                <div class="font-bold text-[#5c1824] mb-1">${s.age} Tahun</div>
                                 ${genderBadge}
                             </td>
                             <td class="py-3.5 px-3 align-top">
@@ -2101,12 +2108,12 @@
                             ${checklistCell}
                             <td class="py-3.5 px-4 text-right align-top">
                                 <div class="inline-flex items-center justify-end gap-1.5">
-                                    <button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="p-2 rounded-xl text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition" title="Sunting Rekod">
+                                    <button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="p-2 rounded-full text-[#64748b] hover:text-[#882d3c] hover:bg-[#fae4e8] transition" title="Sunting Rekod">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                         </svg>
                                     </button>
-                                    <button type="button" onclick="openDeleteModal('${escapeHtml(s.id)}')" class="p-2 rounded-xl text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition" title="Padam Rekod">
+                                    <button type="button" onclick="openDeleteModal('${escapeHtml(s.id)}')" class="p-2 rounded-full text-[#64748b] hover:text-[#681f2b] hover:bg-[#f2d6dc] transition" title="Padam Rekod">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                         </svg>
@@ -2122,42 +2129,42 @@
             if (mobileList) {
                 mobileList.innerHTML = list.map((s, index) => {
                     const genderBadge = s.gender === 'Lelaki'
-                        ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Lelaki</span>'
-                        : '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">Perempuan</span>';
+                        ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#f9eaed] text-[#7a2332] border border-[#e4bec6]">Lelaki</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#f7e8ef] text-[#732347] border border-[#e2bdd0]">Perempuan</span>';
 
                     const programBadge = s.program === 'Tadika dan Transit'
-                        ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">Tadika &amp; Transit</span>'
-                        : '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">Tadika Sahaja</span>';
+                        ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fbeef0] text-[#882d3c] border border-[#ecc6cd]">Tadika &amp; Transit</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fdf2f4] text-[#475569] border border-[#ebd3d7]">Tadika Sahaja</span>';
 
                     const statusBadge = s.status === 'Pelajar Lama'
-                        ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-teal-50 text-teal-700 border border-teal-200">Pelajar Lama</span>'
-                        : '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Pelajar Baru</span>';
+                        ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#f6e6ea] text-[#6b1d2e] border border-[#dfb7c1]">Pelajar Lama</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fbf0ee] text-[#82342e] border border-[#ebd0cb]">Pelajar Baru</span>';
 
                     const phoneHTML = (s.phoneIbu || s.phoneAyah)
-                        ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
-                            ${s.phoneIbu ? `<a href="tel:${escapeHtml(s.phoneIbu)}" class="hover:text-emerald-700 font-medium"><span class="text-slate-400">Ibu:</span> ${escapeHtml(s.phoneIbu)}</a>` : ''}
-                            ${s.phoneAyah ? `<a href="tel:${escapeHtml(s.phoneAyah)}" class="hover:text-emerald-700 font-medium"><span class="text-slate-400">Ayah:</span> ${escapeHtml(s.phoneAyah)}</a>` : ''}
+                        ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#475569]">
+                            ${s.phoneIbu ? `<a href="tel:${escapeHtml(s.phoneIbu)}" class="hover:text-[#882d3c] font-semibold"><span class="text-[#64748b]">Ibu:</span> ${escapeHtml(s.phoneIbu)}</a>` : ''}
+                            ${s.phoneAyah ? `<a href="tel:${escapeHtml(s.phoneAyah)}" class="hover:text-[#882d3c] font-semibold"><span class="text-[#64748b]">Ayah:</span> ${escapeHtml(s.phoneAyah)}</a>` : ''}
                            </div>`
-                        : `<button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="text-xs font-medium text-emerald-600 hover:text-emerald-700">+ Tambah No. Tel Ibu / Ayah</button>`;
+                        : `<button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="text-xs font-semibold text-[#882d3c] hover:text-[#681f2b]">+ Tambah No. Tel Ibu / Ayah</button>`;
 
                     return `
                         <div class="p-4 space-y-3 bg-white">
                             <div class="flex items-start justify-between gap-2">
                                 <div class="space-y-1">
                                     <div class="flex items-center gap-2">
-                                        <span class="text-xs font-bold text-slate-400">#${index + 1}</span>
-                                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">${s.age} Tahun</span>
+                                        <span class="text-xs font-bold text-[#64748b]">#${index + 1}</span>
+                                        <span class="text-xs font-bold text-[#7a2332] bg-[#f9eaed] px-2.5 py-0.5 rounded-full border border-[#e4bec6]">${s.age} Tahun</span>
                                         ${genderBadge}
                                     </div>
-                                    <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(s.name)}</h3>
+                                    <h3 class="text-sm font-bold text-[#1e293b] leading-snug">${escapeHtml(s.name)}</h3>
                                 </div>
                                 <div class="flex items-center gap-1 shrink-0">
-                                    <button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="p-2 rounded-xl text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition" title="Sunting">
+                                    <button type="button" onclick="openStudentModal('${escapeHtml(s.id)}')" class="p-2 rounded-full text-[#64748b] hover:text-[#882d3c] hover:bg-[#fae4e8] transition" title="Sunting">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                         </svg>
                                     </button>
-                                    <button type="button" onclick="openDeleteModal('${escapeHtml(s.id)}')" class="p-2 rounded-xl text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition" title="Padam">
+                                    <button type="button" onclick="openDeleteModal('${escapeHtml(s.id)}')" class="p-2 rounded-full text-[#64748b] hover:text-[#681f2b] hover:bg-[#f2d6dc] transition" title="Padam">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                         </svg>
@@ -2354,9 +2361,9 @@
             if (!container) return;
             const toast = document.createElement('div');
             const bgClass = type === 'error'
-                ? 'bg-rose-600 text-white'
-                : 'bg-slate-900 text-white';
-            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 ${bgClass}`;
+                ? 'bg-[#681f2b] text-white border border-[#e4bec6]'
+                : 'btn-burgundy-gradient text-white border border-[#9e3b4b]';
+            toast.className = `pointer-events-auto px-5 py-3 rounded-full shadow-burgundy text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300 ${bgClass}`;
             toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
             container.appendChild(toast);
             setTimeout(() => {
@@ -2364,312 +2371,4 @@
                 setTimeout(() => toast.remove(), 300);
             }, 3200);
         }
-
-        // =========================================================================
-        // 9. PENYELARASAN GOOGLE SHEETS (AUTO-SYNC 2-HALA)
-        // =========================================================================
-        function getSheetsUrl() {
-            if (safeStorage.getItem(SHEETS_DISCONNECTED_KEY) === 'true') {
-                return '';
-            }
-            return (safeStorage.getItem(SHEETS_URL_KEY) || DEFAULT_SHEETS_URL).trim();
-        }
-
-        function updateSheetsStatusUI(isSyncing = false) {
-            const url = getSheetsUrl();
-            const dot = document.getElementById('sheetsStatusDot');
-            const btnLabel = document.getElementById('sheetsBtnLabel');
-            const modalBadge = document.getElementById('modalSheetsBadge');
-            const btnDisconnect = document.getElementById('btnDisconnectSheets');
-            const lastSyncEl = document.getElementById('sheetsLastSyncText');
-            const urlInput = document.getElementById('sheetsWebAppUrl');
-
-            if (urlInput && !urlInput.value && url) {
-                urlInput.value = url;
-            }
-
-            if (isSyncing) {
-                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
-                if (btnLabel) btnLabel.textContent = 'Menyelaras...';
-                if (modalBadge) {
-                    modalBadge.textContent = 'Sedang Menyelaras...';
-                    modalBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
-                }
-                return;
-            }
-
-            if (url) {
-                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
-                if (btnLabel) btnLabel.textContent = 'Sheets Aktif';
-                if (modalBadge) {
-                    modalBadge.textContent = 'Bersambung (Auto-Sync)';
-                    modalBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
-                }
-                if (btnDisconnect) btnDisconnect.classList.remove('hidden');
-                const lastSync = safeStorage.getItem(SHEETS_LAST_SYNC_KEY);
-                if (lastSyncEl) {
-                    lastSyncEl.textContent = lastSync
-                        ? `Terakhir diselaraskan dengan Google Sheets: ${lastSync}`
-                        : 'Bersambung. Setiap perubahan akan diselaraskan secara automatik ke Google Sheets.';
-                }
-            } else {
-                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-300';
-                if (btnLabel) btnLabel.textContent = 'Google Sheets';
-                if (modalBadge) {
-                    modalBadge.textContent = 'Belum Disambung';
-                    modalBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700';
-                }
-                if (btnDisconnect) btnDisconnect.classList.add('hidden');
-                if (lastSyncEl) {
-                    lastSyncEl.textContent = 'Setiap kali anda tanda checklist atau edit pelajar, data akan dihantar automatik ke Google Sheets apabila bersambung.';
-                }
-            }
-        }
-
-        function openSheetsModal() {
-            const modal = document.getElementById('sheetsModal');
-            const codeBox = document.getElementById('appsScriptCodeBox');
-            const urlInput = document.getElementById('sheetsWebAppUrl');
-            if (codeBox) codeBox.value = APPS_SCRIPT_LINES.join('\n');
-            if (urlInput) urlInput.value = getSheetsUrl();
-            updateSheetsStatusUI(false);
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-        }
-
-        function closeSheetsModal() {
-            const modal = document.getElementById('sheetsModal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        function buildSheetsPayload() {
-            const branch = getBranchInfo(activeBranchId);
-            const list = getActiveBranchStudents();
-            const safeBranchTab = branch.name.replace(/[^a-zA-Z0-9]+/g, '_');
-            const tabName = `${safeBranchTab}_${activeYear}`;
-
-            const headers = [
-                'ID', 'BranchID', 'Cawangan', 'Sesi', 'Nama_Pelajar', 'Umur', 'Jantina',
-                'Pakej', 'Status', 'No_Tel_Ibu', 'No_Tel_Ayah',
-                'Add_Group_WS', 'Ambil_Baju', 'Ambil_Set_Roketkidz', 'Uniform_Free', 'Tak_Nak_Uniform'
-            ];
-
-            const rows = [
-                headers,
-                ...list.map(s => [
-                    s.id,
-                    s.branch || activeBranchId,
-                    branch.name,
-                    s.session || activeYear,
-                    s.name,
-                    s.age,
-                    s.gender,
-                    s.program,
-                    s.status,
-                    s.phoneIbu || '',
-                    s.phoneAyah || '',
-                    branch.hasChecklist ? (s.chkWs ? 'Sudah' : 'Belum') : '-',
-                    branch.hasChecklist ? (s.chkBaju ? 'Sudah' : 'Belum') : '-',
-                    branch.hasChecklist ? (s.chkBuku ? 'Sudah' : 'Belum') : '-',
-                    branch.hasChecklist ? (s.chkFreeOldUniform ? 'Sudah' : 'Belum') : '-',
-                    branch.hasChecklist ? (s.chkTakNakUniform ? 'Dikecualikan' : 'Tidak') : '-'
-                ])
-            ];
-
-            return { tabName, rows };
-        }
-
-        async function pushToGoogleSheets(silent = true) {
-            const url = getSheetsUrl();
-            if (!url) return;
-
-            updateSheetsStatusUI(true);
-            try {
-                const payload = buildSheetsPayload();
-                await fetch(url, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(payload)
-                });
-                const nowStr = new Date().toLocaleString('ms-MY');
-                safeStorage.setItem(SHEETS_LAST_SYNC_KEY, nowStr);
-                updateSheetsStatusUI(false);
-                if (!silent) {
-                    showToast(`Data (${payload.tabName}) berjaya dihantar ke Google Sheets`);
-                }
-            } catch (err) {
-                updateSheetsStatusUI(false);
-                if (!silent) {
-                    showToast('Gagal menghantar data ke Google Sheets', 'error');
-                }
-            }
-        }
-
-        let syncDebounceTimer = null;
-        function autoSyncSheets() {
-            if (!getSheetsUrl()) return;
-            clearTimeout(syncDebounceTimer);
-            syncDebounceTimer = setTimeout(() => {
-                pushToGoogleSheets(true);
-            }, 600);
-        }
-
-        async function saveAndConnectSheets() {
-            const input = document.getElementById('sheetsWebAppUrl');
-            const url = (input ? input.value : '').trim();
-            if (!url || !url.startsWith('https://script.google.com/')) {
-                showToast('Sila masukkan URL Web App Google Apps Script yang sah', 'error');
-                return;
-            }
-            safeStorage.removeItem(SHEETS_DISCONNECTED_KEY);
-            safeStorage.setItem(SHEETS_URL_KEY, url);
-            await pushToGoogleSheets(false);
-        }
-
-        async function pullFromGoogleSheets(silent = false) {
-            const url = getSheetsUrl();
-            if (!url) {
-                if (!silent) showToast('Sila masukkan URL Web App terlebih dahulu', 'error');
-                return;
-            }
-
-            updateSheetsStatusUI(true);
-            try {
-                const response = await fetch(url, { method: 'GET' });
-                const data = await response.json();
-                if (data && data.status === 'ok' && Array.isArray(data.students)) {
-                    if (data.students.length > 0) {
-                        students = data.students.map(normalizeStudent);
-                        saveStudentsToStorage();
-                        renderBranchUI();
-                        updateAgeTabsUI();
-                        updateDashboardStats();
-                        renderStudentList();
-                    } else if (students.length > 0) {
-                        await pushToGoogleSheets(true);
-                    }
-                    const nowStr = new Date().toLocaleString('ms-MY');
-                    safeStorage.setItem(SHEETS_LAST_SYNC_KEY, nowStr);
-                    updateSheetsStatusUI(false);
-                    if (!silent) {
-                        showToast(`Berjaya tarik ${data.students.length} rekod dari Google Sheets`);
-                    }
-                } else {
-                    throw new Error('Format respons tidak sah');
-                }
-            } catch (err) {
-                updateSheetsStatusUI(false);
-                if (!silent) {
-                    showToast('Gagal menarik data dari Google Sheets. Pastikan akses Web App ialah "Anyone".', 'error');
-                }
-            }
-        }
-
-        function disconnectSheets() {
-            safeStorage.setItem(SHEETS_DISCONNECTED_KEY, 'true');
-            safeStorage.removeItem(SHEETS_URL_KEY);
-            safeStorage.removeItem(SHEETS_LAST_SYNC_KEY);
-            const urlInput = document.getElementById('sheetsWebAppUrl');
-            if (urlInput) urlInput.value = '';
-            updateSheetsStatusUI(false);
-            showToast('Sambungan Google Sheets telah diputuskan');
-        }
-
-        function copyAppsScriptCode() {
-            const box = document.getElementById('appsScriptCodeBox');
-            if (!box) return;
-            box.value = APPS_SCRIPT_LINES.join('\n');
-            box.focus();
-            box.select();
-            try {
-                document.execCommand('copy');
-                showToast('Kod Google Apps Script berjaya disalin');
-            } catch (e) {
-                showToast('Sila tekan Ctrl+C / Salin secara manual dari kotak kod', 'error');
-            }
-        }
-
-        // =========================================================================
-        // 10. EKSPORT KE FAIL CSV (EXCEL)
-        // =========================================================================
-        function exportToCSV() {
-            const branch = getBranchInfo(activeBranchId);
-            const list = getFilteredStudents();
-            if (list.length === 0) {
-                showToast('Tiada rekod untuk dieksport', 'error');
-                return;
-            }
-
-            const headers = branch.hasChecklist
-                ? ['Bil', 'Cawangan', 'Sesi', 'Nama Pelajar', 'Umur', 'Jantina', 'Pakej', 'Status', 'No Tel Ibu', 'No Tel Ayah', 'Dah Add Group WS', 'Dah Ambil Baju', 'Dah Ambil Set Roketkidz', 'Uniform Free', 'Tak Nak Baju Uniform']
-                : ['Bil', 'Cawangan', 'Sesi', 'Nama Pelajar', 'Umur', 'Jantina', 'Pakej', 'Status', 'No Tel Ibu', 'No Tel Ayah'];
-
-            const rows = list.map((s, i) => {
-                const base = [
-                    i + 1,
-                    branch.name,
-                    s.session || activeYear,
-                    `"${String(s.name || '').replace(/"/g, '""')}"`,
-                    `${s.age} Tahun`,
-                    s.gender,
-                    s.program,
-                    s.status,
-                    `"${String(s.phoneIbu || '').replace(/"/g, '""')}"`,
-                    `"${String(s.phoneAyah || '').replace(/"/g, '""')}"`
-                ];
-                if (branch.hasChecklist) {
-                    base.push(
-                        s.chkWs ? 'Sudah' : 'Belum',
-                        s.chkBaju ? 'Sudah' : 'Belum',
-                        s.chkBuku ? 'Sudah' : 'Belum',
-                        s.chkFreeOldUniform ? 'Sudah' : 'Belum',
-                        s.chkTakNakUniform ? 'Dikecualikan' : 'Tidak'
-                    );
-                }
-                return base.join(',');
-            });
-
-            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            const safeBranch = branch.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-            link.href = url;
-            link.download = `senarai_pelajar_${safeBranch}_${activeYear}.csv`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-
-            showToast(`Fail CSV (${branch.name} - Sesi ${activeYear}) berjaya dimuat turun`);
-        }
-
-        // =========================================================================
-        // 11. INISIALISASI APLIKASI
-        // =========================================================================
-        function initApp() {
-            loadStudents();
-            renderBranchUI();
-            updateAgeTabsUI();
-            updateDashboardStats();
-            renderStudentList();
-            updateSheetsStatusUI(false);
-            if (getSheetsUrl()) {
-                pullFromGoogleSheets(true);
-            }
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initApp);
-        } else {
-            initApp();
-        }
-    </script>
-</body>
-</html>
+// ... existing code ... -->
