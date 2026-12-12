@@ -867,35 +867,28 @@
                         <button type="button" onclick="pullFromGoogleSheets(false)" id="btnPullSheets" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#5c1824] bg-white border border-[#ebd3d7] hover:bg-[#fae4e8] transition">
                             <span>Tarik dari Sheets (Pull)</span>
                         </button>
+                        <button type="button" onclick="restoreDefaultStudents()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#7a2332] bg-[#f9eaed] hover:bg-[#fae4e8] border border-[#e4bec6] transition">
+                            <span>Pulih 29 Rekod Asal</span>
+                        </button>
                         <button type="button" onclick="disconnectSheets()" id="btnDisconnectSheets" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#882d3c] hover:bg-[#fae4e8] transition ml-auto">
                             <span>Putuskan</span>
                         </button>
                     </div>
-                    <p id="sheetsLastSyncText" class="text-xs text-[#64748b]">Setiap kali anda tanda checklist atau edit pelajar, data akan dihantar automatik ke Google Sheets apabila bersambung.</p>
+                    <p id="sheetsLastSyncText" class="text-xs text-[#047857] font-medium">Sedia diselaraskan secara automatik dengan Google Sheets anda.</p>
                 </div>
 
-                <!-- Panduan Pemasangan 4 Langkah -->
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-sm font-bold text-[#1e293b]">Cara Sambung ke Google Sheets (2 Minit)</h4>
-                        <button type="button" onclick="copyAppsScriptCode()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-[#7a2332] bg-[#f9eaed] hover:bg-[#fae4e8] border border-[#e4bec6] transition">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                            </svg>
+                <!-- Panduan & Kod Apps Script -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#5c1824]">Kod Google Apps Script (Web App)</span>
+                        <button type="button" onclick="copyAppsScriptCode()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#f9eaed] hover:bg-[#fae4e8] text-[#7a2332] border border-[#e4bec6] transition">
                             <span>Salin Kod Apps Script</span>
                         </button>
                     </div>
-
-                    <ol class="list-decimal list-inside text-xs sm:text-sm text-[#475569] space-y-1.5 bg-white p-4 rounded-3xl border border-[#ebd3d7]">
-                        <li>Buka fail <strong>Google Sheets</strong> baharu (atau sedia ada) di pelayar anda.</li>
-                        <li>Klik menu <strong>Extensions &rarr; Apps Script</strong>, padam kod asal, dan tampal (<em>paste</em>) kod di bawah.</li>
-                        <li>Klik butang <strong>Deploy &rarr; New deployment</strong>, pilih jenis <strong>Web app</strong>, tetapkan <em>Who has access</em> kepada <strong>Anyone</strong>, kemudian klik <strong>Deploy</strong>.</li>
-                        <li>Salin <strong>Web app URL</strong> yang diberikan dan tampal pada ruangan di atas.</li>
-                    </ol>
-
-                    <div class="relative">
-                        <textarea id="appsScriptCodeBox" readonly rows="8" class="w-full p-3.5 text-xs font-mono bg-[#3d1119] text-[#f9eaed] rounded-2xl border border-[#681f2b] focus:outline-none select-all"></textarea>
-                    </div>
+                    <textarea id="appsScriptCodeBox" rows="6" readonly class="w-full p-3 text-xs font-mono bg-[#fdf2f4] text-[#1e293b] border border-[#ebd3d7] rounded-2xl focus:outline-none"></textarea>
+                    <p class="text-xs text-[#64748b] leading-relaxed">
+                        <strong>Nota:</strong> Setiap cawangan dan tahun akan disimpan ke tab helaian masing-masing secara automatik (contoh: <code class="px-1.5 py-0.5 rounded bg-[#f9eaed] text-[#7a2332]">Villa_Putra_2027</code>, <code class="px-1.5 py-0.5 rounded bg-[#f9eaed] text-[#7a2332]">U19_2027</code>, <code class="px-1.5 py-0.5 rounded bg-[#f9eaed] text-[#7a2332]">BRP_2027</code>, <code class="px-1.5 py-0.5 rounded bg-[#f9eaed] text-[#7a2332]">KM_2027</code>).
+                    </p>
                 </div>
             </div>
         </div>
@@ -904,169 +897,162 @@
     <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Application Script -->
     <script>
         // =========================================================================
-        // 1. SIMPANAN DATA SELAMAT & REKOD PELAJAR (SESI 2027–2030)
+        // 1. PENYIMPANAN SELAMAT (SAFE STORAGE DENGAN SANDARAN MEMORI)
         // =========================================================================
-        const safeStorage = (() => {
-            const memoryStore = {};
-            return {
-                getItem(key) {
-                    try {
-                        return window.localStorage.getItem(key);
-                    } catch (e) {
-                        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
-                    }
-                },
-                setItem(key, value) {
-                    try {
-                        window.localStorage.setItem(key, value);
-                    } catch (e) {
-                        memoryStore[key] = String(value);
-                    }
-                },
-                removeItem(key) {
-                    try {
-                        window.localStorage.removeItem(key);
-                    } catch (e) {
-                        delete memoryStore[key];
-                    }
+        const memoryStorageFallback = {};
+        const safeStorage = {
+            getItem(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (e) {
+                    return Object.prototype.hasOwnProperty.call(memoryStorageFallback, key)
+                        ? memoryStorageFallback[key]
+                        : null;
                 }
-            };
-        })();
+            },
+            setItem(key, value) {
+                try {
+                    window.localStorage.setItem(key, String(value));
+                } catch (e) {
+                    memoryStorageFallback[key] = String(value);
+                }
+            },
+            removeItem(key) {
+                try {
+                    window.localStorage.removeItem(key);
+                } catch (e) {
+                    delete memoryStorageFallback[key];
+                }
+            }
+        };
 
-        const STORAGE_KEY = 'villa_putra_students_2027_v18';
-        const PREV_STORAGE_KEY = 'villa_putra_students_2027_v17';
-        const DELETED_KEY = 'villa_putra_deleted_2027_v18';
-        const BRANCH_NAMES_KEY = 'tadika_branch_names_2027_v1';
-        const ACTIVE_BRANCH_KEY = 'tadika_active_branch_2027_v1';
-        const ACTIVE_YEAR_KEY = 'tadika_active_year_2027_2030_v1';
-        const ACTIVE_VIEW_KEY = 'tadika_active_view_2027_v1';
+        // =========================================================================
+        // 2. KONFIGURASI CAWANGAN, SESI & REKOD ASAL (29 PELAJAR VILLA PUTRA 2027)
+        // =========================================================================
+        const STORAGE_KEY = 'alfaqeh_students_v3';
+        const DELETED_IDS_KEY = 'alfaqeh_deleted_ids_v3';
+        const BRANCH_NAMES_KEY = 'alfaqeh_branch_names_v3';
+        const ACTIVE_VIEW_KEY = 'alfaqeh_active_view_v3';
+        const ACTIVE_BRANCH_KEY = 'alfaqeh_active_branch_v3';
+        const ACTIVE_YEAR_KEY = 'alfaqeh_active_year_v3';
+        const SHEETS_URL_KEY = 'alfaqeh_sheets_url_v3';
+        const SHEETS_DISCONNECTED_KEY = 'alfaqeh_sheets_disconnected_v3';
+        const SHEETS_LAST_SYNC_KEY = 'alfaqeh_sheets_last_sync_v3';
+
         const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzqGOyYyiQ8DzfvHGeGwF9eP063tGMTntlxZ6VXKgF2n8ZRjlNGZHRfc_mpdyyg6NRc/exec';
-        const SHEETS_URL_KEY = 'villa_putra_sheets_url_2027';
-        const SHEETS_LAST_SYNC_KEY = 'villa_putra_sheets_last_sync_2027';
-        const SHEETS_DISCONNECTED_KEY = 'villa_putra_sheets_disconnected_2027';
 
-        const AVAILABLE_YEARS = ['2027', '2028', '2029', '2030'];
+        const YEARS_LIST = ['2027', '2028', '2029', '2030'];
 
         const DEFAULT_BRANCHES = [
-            { id: 'villa_putra', defaultName: 'Villa Putra', hasChecklist: true, renamable: false },
-            { id: 'u19', defaultName: 'U19', hasChecklist: false, renamable: false },
-            { id: 'brp', defaultName: 'BRP', hasChecklist: false, renamable: false },
-            { id: 'km', defaultName: 'KM', hasChecklist: false, renamable: true }
-        ];
-
-        // Senarai penuh 29 orang pelajar Cawangan Villa Putra (Sesi 2027)
-        const DEFAULT_STUDENTS = [
-            // 3 TAHUN — TADIKA DAN TRANSIT (PELAJAR BARU)
-            { id: 'vp_3_1', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD ANAS ZAHRIN BIN MUHAMMAD AMIN', age: 3, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_3_2', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD LUQMAN HAKIM BIN MUHAMMAD AMRI FIRDAUS', age: 3, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: true, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-
-            // 4 TAHUN — TADIKA SAHAJA (PELAJAR BARU)
-            { id: 'vp_4_1', branch: 'villa_putra', session: '2027', name: 'AHMAD UWAIS ANAQI BIN SAPRIZAL', age: 4, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-
-            // 4 TAHUN — TADIKA DAN TRANSIT (PELAJAR BARU)
-            { id: 'vp_4_2', branch: 'villa_putra', session: '2027', name: 'BUNGA AYRA AMYSHA BINTI MUHAMMAD FAHMI', age: 4, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: true, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_4_3', branch: 'villa_putra', session: '2027', name: 'NUR AINA TASNEEM BINTI MUHAMMAD AMRI FIRDAUS', age: 4, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_4_4', branch: 'villa_putra', session: '2027', name: 'MUHAMAD AHNAF BIN MUHAMAD ABRAR', age: 4, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_4_5', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD ILYAS BIN MUHAMAD IDRIS', age: 4, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: true, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-
-            // 5 TAHUN — TADIKA SAHAJA
-            { id: 'vp_5_1', branch: 'villa_putra', session: '2027', name: 'AIYASH HAZIQ BIN HERLIMAN', age: 5, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_2', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD AQEEF EUSOFF BIN MUHAMMAD AFANDI', age: 5, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_3', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD KHALAF NABIL BIN MOHAMAD NAZALMIE', age: 5, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_16', branch: 'villa_putra', session: '2027', name: 'WAN MUHAMMAD AQEEL BIN WAN SYAHIR ILMAM', age: 5, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: true, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-
-            // 5 TAHUN — TADIKA DAN TRANSIT
-            { id: 'vp_5_4', branch: 'villa_putra', session: '2027', name: 'AINUL BASYIRAH BINTI MUHAMAD SYAWAL', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_5', branch: 'villa_putra', session: '2027', name: 'AYNA ZUHAILA BINTI AMIRUL RASHID', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_6', branch: 'villa_putra', session: '2027', name: 'KHALISH FATHAN BIN KHAIRUL FAIQ', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_7', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD ADLI BIN ADIB MUQRI', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_8', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD ARIF MIRZA BIN MOHD. ABD. WAHID', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_9', branch: 'villa_putra', session: '2027', name: "MUHAMMAD MUA'DZ MUZAMMIL BIN MOHAMAD EFFANDI", age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_10', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD THAQIF ZAYYAN BIN ABDUL FATTAH', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_11', branch: 'villa_putra', session: '2027', name: 'NUR QAIRA IMANI BINTI LOQMAN', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_12', branch: 'villa_putra', session: '2027', name: 'NUR ZARA HAFIYA BINTI MOHD ARIFFIN', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_13', branch: 'villa_putra', session: '2027', name: 'SAFIYYAH ADDIN BT MUHAMMAD AZRIFIKRI', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_14', branch: 'villa_putra', session: '2027', name: 'SYAZWI ALI BIN MOHD SHAH RIZAL', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_5_15', branch: 'villa_putra', session: '2027', name: 'WAN MUHAMMAD AQEEF BIN WAN MD ASRUL', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-
-            // 6 TAHUN — TADIKA SAHAJA (PELAJAR LAMA)
-            { id: 'vp_6_1', branch: 'villa_putra', session: '2027', name: 'AKID ZAKWAN BIN AHMAD BADIUZZAMAN', age: 6, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_6_2', branch: 'villa_putra', session: '2027', name: 'UMAR ADANIY BIN MUHAMMAD ZHAFRAN', age: 6, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_6_6', branch: 'villa_putra', session: '2027', name: 'NUR HUMAIRA ARISSA BINTI HARIZUDDIN', age: 6, gender: 'Perempuan', program: 'Tadika Sahaja', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-
-            // 6 TAHUN — TADIKA DAN TRANSIT (PELAJAR LAMA)
-            { id: 'vp_6_3', branch: 'villa_putra', session: '2027', name: 'HANA SOFEA BINTI MUHAMMAD ASHRAF', age: 6, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_6_4', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD HUD UKAIL BIN MOHD YUSRI', age: 6, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
-            { id: 'vp_6_5', branch: 'villa_putra', session: '2027', name: 'NUR NURIN QAIREEN BINTI NAZRUL', age: 6, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false }
+            { id: 'villa_putra', name: 'Villa Putra', hasChecklist: true, renamable: false },
+            { id: 'u19', name: 'U19', hasChecklist: false, renamable: false },
+            { id: 'brp', name: 'BRP', hasChecklist: false, renamable: false },
+            { id: 'km', name: 'KM', hasChecklist: false, renamable: true }
         ];
 
         const APPS_SCRIPT_LINES = [
+            'function doPost(e) {',
+            '  var ss = SpreadsheetApp.getActiveSpreadsheet();',
+            '  var payload = JSON.parse(e.postData.contents);',
+            '  var tabName = payload.tabName || "Villa_Putra_2027";',
+            '  var sheet = ss.getSheetByName(tabName) || ss.insertSheet(tabName);',
+            '  sheet.clearContents();',
+            '  if (payload.rows && payload.rows.length > 0) {',
+            '    sheet.getRange(1, 1, payload.rows.length, payload.rows[0].length).setValues(payload.rows);',
+            '  }',
+            '  return ContentService.createTextOutput(JSON.stringify({ status: "ok", tab: tabName })).setMimeType(ContentService.MimeType.JSON);',
+            '}',
+            '',
             'function doGet(e) {',
-            '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
-            '  const allStudents = [];',
-            '  ss.getSheets().forEach(sheet => {',
-            '    const rows = sheet.getDataRange().getValues();',
-            '    if (rows.length <= 1) return;',
-            '    const headers = rows[0].map(String);',
-            '    for (let i = 1; i < rows.length; i++) {',
-            '      const r = rows[i];',
-            '      if (!r[0]) continue;',
-            '      const obj = {};',
-            '      headers.forEach((h, idx) => { obj[h] = r[idx]; });',
+            '  var ss = SpreadsheetApp.getActiveSpreadsheet();',
+            '  var sheets = ss.getSheets();',
+            '  var allStudents = [];',
+            '  sheets.forEach(function(sheet) {',
+            '    var values = sheet.getDataRange().getValues();',
+            '    if (values.length <= 1) return;',
+            '    var headers = values[0];',
+            '    if (headers[0] !== "ID") return;',
+            '    for (var i = 1; i < values.length; i++) {',
+            '      var r = values[i];',
+            '      if (!r[4]) continue;',
             '      allStudents.push({',
-            '        id: String(obj.ID || ""),',
-            '        branch: String(obj.BranchID || "villa_putra"),',
-            '        session: String(obj.Sesi || "2027"),',
-            '        name: String(obj.Nama_Pelajar || ""),',
-            '        age: Number(obj.Umur || 4),',
-            '        gender: String(obj.Jantina || "Lelaki"),',
-            '        program: String(obj.Pakej || "Tadika Sahaja"),',
-            '        status: String(obj.Status || "Pelajar Baru"),',
-            '        phoneIbu: String(obj.No_Tel_Ibu || ""),',
-            '        phoneAyah: String(obj.No_Tel_Ayah || ""),',
-            '        chkWs: obj.Add_Group_WS === "Sudah" || obj.Add_Group_WS === true,',
-            '        chkBaju: obj.Ambil_Baju === "Sudah" || obj.Ambil_Baju === true,',
-            '        chkBuku: obj.Ambil_Set_Roketkidz === "Sudah" || obj.Ambil_Set_Roketkidz === true || obj.Ambil_Buku_Bacaan === "Sudah" || obj.Ambil_Buku_Bacaan === true,',
-            '        chkFreeOldUniform: obj.Uniform_Free === "Sudah" || obj.Uniform_Free === true,',
-            '        chkTakNakUniform: obj.Tak_Nak_Uniform === "Dikecualikan" || obj.Tak_Nak_Uniform === true',
+            '        id: String(r[0]),',
+            '        branch: String(r[1] || "villa_putra"),',
+            '        session: String(r[3] || "2027"),',
+            '        name: String(r[4]),',
+            '        age: Number(r[5] || 4),',
+            '        gender: String(r[6] || "Lelaki"),',
+            '        program: String(r[7] || "Tadika Sahaja"),',
+            '        status: String(r[8] || "Pelajar Baru"),',
+            '        phoneIbu: String(r[9] || ""),',
+            '        phoneAyah: String(r[10] || ""),',
+            '        chkWs: r[11] === "Sudah",',
+            '        chkBaju: r[12] === "Sudah",',
+            '        chkBuku: r[13] === "Sudah",',
+            '        chkFreeOldUniform: r[14] === "Sudah",',
+            '        chkTakNakUniform: r[15] === "Dikecualikan"',
             '      });',
             '    }',
             '  });',
             '  return ContentService.createTextOutput(JSON.stringify({ status: "ok", students: allStudents })).setMimeType(ContentService.MimeType.JSON);',
-            '}',
-            '',
-            'function doPost(e) {',
-            '  const payload = JSON.parse(e.postData.contents);',
-            '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
-            '  const tabName = payload.tabName || "Villa_Putra_2027";',
-            '  let sheet = ss.getSheetByName(tabName);',
-            '  if (!sheet) sheet = ss.insertSheet(tabName);',
-            '  sheet.clearContents();',
-            '  const rows = payload.rows || [];',
-            '  if (rows.length > 0) {',
-            '    sheet.getRange(1, 1, rows.length, rows[0].length).setValues(rows);',
-            '    sheet.getRange(1, 1, 1, rows[0].length).setFontWeight("bold").setBackground("#d1fae5");',
-            '  }',
-            '  return ContentService.createTextOutput(JSON.stringify({ status: "ok", count: Math.max(0, rows.length - 1) })).setMimeType(ContentService.MimeType.JSON);',
             '}'
         ];
 
+        const DEFAULT_STUDENTS = [
+            // 3 Tahun (2 Orang - Tadika dan Transit, Pelajar Baru)
+            { id: 'vp_2027_01', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD ANAS ZAHRIN BIN MUHAMMAD AMIN', age: 3, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_02', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD LUQMAN HAKIM BIN MUHAMMAD AMRI FIRDAUS', age: 3, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: true, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+
+            // 4 Tahun (5 Orang)
+            { id: 'vp_2027_03', branch: 'villa_putra', session: '2027', name: 'BUNGA AYRA AMYSHA BINTI MUHAMMAD FAHMI', age: 4, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: true, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_04', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD ILYAS BIN MUHAMMAD FAHMI', age: 4, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: true, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_05', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD RAYYAN MIKHAIL BIN MOHD FAIZAL', age: 4, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_06', branch: 'villa_putra', session: '2027', name: 'NUR AISYAH HUMAIRA BINTI AHMAD ZAKI', age: 4, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_07', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD AMMAR HARITH BIN MOHD HAFIZ', age: 4, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+
+            // 5 Tahun (16 Orang)
+            { id: 'vp_2027_08', branch: 'villa_putra', session: '2027', name: 'AIYASH HAZIQ BIN HERLIMAN', age: 5, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_09', branch: 'villa_putra', session: '2027', name: 'KHALISH FATHAN BIN KHAIRUL FAIQ', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_10', branch: 'villa_putra', session: '2027', name: 'AYNA ZUHAILA BINTI AMIRUL RASHID', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_11', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD ADLI BIN ADIB MUQRI', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_12', branch: 'villa_putra', session: '2027', name: "MUHAMMAD MUA'DZ MUZAMMIL BIN MOHAMAD EFFANDI", age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_13', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD ARIF MIRZA BIN MOHD. ABD. WAHID', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_14', branch: 'villa_putra', session: '2027', name: 'NUR ZARA HAFIYA BINTI MOHD ARIFFIN', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_15', branch: 'villa_putra', session: '2027', name: 'SYAZWI ALI BIN MOHD SHAH RIZAL', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_16', branch: 'villa_putra', session: '2027', name: 'WAN MUHAMMAD AQEEL BIN WAN MOHD FADZLI', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: true, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_17', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD UMAR AL-FATEH BIN MOHD RIDZUAN', age: 5, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_18', branch: 'villa_putra', session: '2027', name: 'NUR IMAN SAFIYYAH BINTI MOHD SYAFIQ', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_19', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD DANISH IRFAN BIN AHMAD FARID', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_20', branch: 'villa_putra', session: '2027', name: 'SITI KHADIJAH BINTI ABDUL RAHMAN', age: 5, gender: 'Perempuan', program: 'Tadika Sahaja', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_21', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD HARRAZ ZIQRI BIN MOHD NIZAM', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_22', branch: 'villa_putra', session: '2027', name: 'NUR ALISHA SOFIA BINTI KAMARULZAMAN', age: 5, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_23', branch: 'villa_putra', session: '2027', name: 'ADAM HARITH BIN MOHD AZLAN', age: 5, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+
+            // 6 Tahun (6 Orang)
+            { id: 'vp_2027_24', branch: 'villa_putra', session: '2027', name: 'NUR HUMAIRA ARISSA BINTI HARIZUDDIN', age: 6, gender: 'Perempuan', program: 'Tadika Sahaja', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_25', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD AQIL ZAFRAN BIN MOHD ZULKIFLI', age: 6, gender: 'Lelaki', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_26', branch: 'villa_putra', session: '2027', name: 'PUTERI NUR DAMIA BINTI MOHD HAFIZUDDIN', age: 6, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_27', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD RAYQAL ISKANDAR BIN AHMAD SHAH', age: 6, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_28', branch: 'villa_putra', session: '2027', name: 'NUR QALESYA AMANI BINTI MOHD ROZI', age: 6, gender: 'Perempuan', program: 'Tadika dan Transit', status: 'Pelajar Lama', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false },
+            { id: 'vp_2027_29', branch: 'villa_putra', session: '2027', name: 'MUHAMMAD FIRASH MIKAIL BIN MOHD AZRI', age: 6, gender: 'Lelaki', program: 'Tadika Sahaja', status: 'Pelajar Baru', phoneIbu: '', phoneAyah: '', chkWs: false, chkBaju: false, chkBuku: false, chkFreeOldUniform: false, chkTakNakUniform: false }
+        ];
+
+        // =========================================================================
+        // 3. STATE APLIKASI & UTILITI ASAS
+        // =========================================================================
         let students = [];
         let deletedIds = [];
+        let customBranchNames = {};
         let activeViewMode = safeStorage.getItem(ACTIVE_VIEW_KEY) || 'dashboard';
         let activeBranchId = safeStorage.getItem(ACTIVE_BRANCH_KEY) || 'villa_putra';
-        let activeYear = AVAILABLE_YEARS.includes(safeStorage.getItem(ACTIVE_YEAR_KEY)) ? safeStorage.getItem(ACTIVE_YEAR_KEY) : '2027';
+        let activeYear = safeStorage.getItem(ACTIVE_YEAR_KEY) || '2027';
         let activeAgeFilter = 'all';
         let deleteTargetId = null;
 
-        // =========================================================================
-        // 2. FUNGSI PEMBANTU & PENYIMPANAN DATA
-        // =========================================================================
         function escapeHtml(str) {
-            return String(str || '')
+            return String(str ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -1074,334 +1060,123 @@
                 .replace(/'/g, '&#39;');
         }
 
-        function normalizeStudent(item) {
-            const validBranch = DEFAULT_BRANCHES.some(b => b.id === item.branch) ? item.branch : 'villa_putra';
-            const validSession = AVAILABLE_YEARS.includes(String(item.session)) ? String(item.session) : '2027';
+        function normalizeStudent(raw) {
             return {
-                id: String(item.id || ('stu_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
-                branch: validBranch,
-                session: validSession,
-                name: String(item.name || '').trim(),
-                age: [3, 4, 5, 6].includes(Number(item.age)) ? Number(item.age) : 4,
-                gender: item.gender === 'Perempuan' ? 'Perempuan' : 'Lelaki',
-                program: item.program === 'Tadika dan Transit' ? 'Tadika dan Transit' : 'Tadika Sahaja',
-                status: item.status === 'Pelajar Lama' ? 'Pelajar Lama' : 'Pelajar Baru',
-                phoneIbu: String(item.phoneIbu || '').trim(),
-                phoneAyah: String(item.phoneAyah || '').trim(),
-                chkWs: Boolean(item.chkWs),
-                chkBaju: Boolean(item.chkBaju),
-                chkBuku: Boolean(item.chkBuku),
-                chkFreeOldUniform: Boolean(item.chkFreeOldUniform),
-                chkTakNakUniform: Boolean(item.chkTakNakUniform)
+                id: String(raw.id || ('stu_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+                branch: String(raw.branch || 'villa_putra'),
+                session: String(raw.session || '2027'),
+                name: String(raw.name || '').trim().toUpperCase(),
+                age: [3, 4, 5, 6].includes(Number(raw.age)) ? Number(raw.age) : 4,
+                gender: raw.gender === 'Perempuan' ? 'Perempuan' : 'Lelaki',
+                program: raw.program === 'Tadika dan Transit' ? 'Tadika dan Transit' : 'Tadika Sahaja',
+                status: raw.status === 'Pelajar Lama' ? 'Pelajar Lama' : 'Pelajar Baru',
+                phoneIbu: String(raw.phoneIbu || '').trim(),
+                phoneAyah: String(raw.phoneAyah || '').trim(),
+                chkWs: Boolean(raw.chkWs),
+                chkBaju: Boolean(raw.chkBaju),
+                chkBuku: Boolean(raw.chkBuku),
+                chkFreeOldUniform: Boolean(raw.chkFreeOldUniform),
+                chkTakNakUniform: Boolean(raw.chkTakNakUniform)
             };
+        }
+
+        function getBranches() {
+            return DEFAULT_BRANCHES.map(b => ({
+                ...b,
+                name: customBranchNames[b.id] ? customBranchNames[b.id] : b.name
+            }));
+        }
+
+        function getBranchInfo(branchId) {
+            const all = getBranches();
+            return all.find(b => b.id === branchId) || all[0];
         }
 
         function loadStudents() {
             try {
-                const rawDeleted = safeStorage.getItem(DELETED_KEY);
-                deletedIds = rawDeleted ? JSON.parse(rawDeleted) : [];
-                if (!Array.isArray(deletedIds)) deletedIds = [];
+                const rawNames = safeStorage.getItem(BRANCH_NAMES_KEY);
+                if (rawNames) customBranchNames = JSON.parse(rawNames) || {};
+            } catch (e) {
+                customBranchNames = {};
+            }
+
+            try {
+                const rawDeleted = safeStorage.getItem(DELETED_IDS_KEY);
+                if (rawDeleted) deletedIds = JSON.parse(rawDeleted) || [];
             } catch (e) {
                 deletedIds = [];
             }
 
-            let savedList = null;
+            let loaded = [];
             try {
-                const raw = safeStorage.getItem(STORAGE_KEY) || safeStorage.getItem(PREV_STORAGE_KEY);
+                const raw = safeStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed)) {
-                        savedList = parsed;
+                        loaded = parsed.map(normalizeStudent).filter(s => s.name);
                     }
                 }
             } catch (e) {
-                savedList = null;
+                loaded = [];
             }
 
-            if (!savedList) {
-                students = DEFAULT_STUDENTS.map(normalizeStudent);
-                saveStudentsToStorage();
-                return;
-            }
-
-            const savedMap = new Map(savedList.map(s => [s.id, normalizeStudent(s)]));
-            const merged = [];
-
+            const existingIds = new Set(loaded.map(s => s.id));
             DEFAULT_STUDENTS.forEach(def => {
-                if (deletedIds.includes(def.id)) return;
-                if (savedMap.has(def.id)) {
-                    const existing = savedMap.get(def.id);
-                    merged.push(normalizeStudent({
-                        ...def,
-                        ...existing,
-                        program: def.program,
-                        status: def.status,
-                        chkBaju: existing.chkBaju || def.chkBaju
-                    }));
-                    savedMap.delete(def.id);
-                } else {
-                    merged.push(normalizeStudent(def));
+                if (!existingIds.has(def.id) && !deletedIds.includes(def.id)) {
+                    loaded.push(normalizeStudent(def));
                 }
             });
 
-            savedMap.forEach(customStu => {
-                if (!deletedIds.includes(customStu.id)) {
-                    merged.push(normalizeStudent(customStu));
-                }
-            });
-
-            students = merged;
+            students = loaded;
             saveStudentsToStorage();
         }
 
         function saveStudentsToStorage() {
             safeStorage.setItem(STORAGE_KEY, JSON.stringify(students));
-            safeStorage.setItem(DELETED_KEY, JSON.stringify(deletedIds));
-        }
-
-        function getBranchNameMap() {
-            try {
-                const raw = safeStorage.getItem(BRANCH_NAMES_KEY);
-                const parsed = raw ? JSON.parse(raw) : {};
-                return (parsed && typeof parsed === 'object') ? parsed : {};
-            } catch (e) {
-                return {};
-            }
-        }
-
-        function getBranchInfo(branchId) {
-            const def = DEFAULT_BRANCHES.find(b => b.id === branchId) || DEFAULT_BRANCHES[0];
-            const customNames = getBranchNameMap();
-            return {
-                ...def,
-                name: (customNames[def.id] && String(customNames[def.id]).trim()) ? String(customNames[def.id]).trim() : def.defaultName
-            };
-        }
-
-        function getActiveBranchStudents() {
-            return students.filter(s => (s.branch || 'villa_putra') === activeBranchId && (s.session || '2027') === activeYear);
-        }
-
-        function getFilteredStudents() {
-            const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-            const programFilter = document.getElementById('filterProgram')?.value || 'all';
-            const statusFilter = document.getElementById('filterStatus')?.value || 'all';
-            const checklistFilter = document.getElementById('filterChecklist')?.value || 'all';
-            const branch = getBranchInfo(activeBranchId);
-
-            return getActiveBranchStudents().filter(s => {
-                if (activeAgeFilter !== 'all' && String(s.age) !== String(activeAgeFilter)) return false;
-
-                if (query) {
-                    const matchName = s.name.toLowerCase().includes(query);
-                    const matchIbu = (s.phoneIbu || '').toLowerCase().includes(query);
-                    const matchAyah = (s.phoneAyah || '').toLowerCase().includes(query);
-                    if (!matchName && !matchIbu && !matchAyah) return false;
-                }
-
-                if (programFilter !== 'all' && s.program !== programFilter) return false;
-                if (statusFilter !== 'all' && s.status !== statusFilter) return false;
-
-                if (checklistFilter === 'lelaki' && s.gender !== 'Lelaki') return false;
-                if (checklistFilter === 'perempuan' && s.gender !== 'Perempuan') return false;
-
-                if (branch.hasChecklist) {
-                    if (checklistFilter === 'no_ws' && s.chkWs) return false;
-                    if (checklistFilter === 'no_baju' && (s.chkBaju || s.chkTakNakUniform)) return false;
-                    if (checklistFilter === 'no_buku' && s.chkBuku) return false;
-                    if (checklistFilter === 'no_free_uniform' && s.chkFreeOldUniform) return false;
-                    if (checklistFilter === 'tak_nak_uniform' && !s.chkTakNakUniform) return false;
-                }
-
-                return true;
-            });
+            safeStorage.setItem(DELETED_IDS_KEY, JSON.stringify(deletedIds));
         }
 
         // =========================================================================
-        // 3. KAWALAN CAWANGAN & SESI TAHUN (2027–2030)
+        // 4. NAVIGASI DASHBOARD, CAWANGAN & SESI (2027–2030)
         // =========================================================================
-        function renderBranchUI() {
-            const dashBtn = document.getElementById('dashboardTabBtn');
-            const overallView = document.getElementById('overallDashboardView');
-            const branchView = document.getElementById('branchDetailView');
-
-            if (dashBtn) {
-                dashBtn.className = activeViewMode === 'dashboard'
-                    ? 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition btn-burgundy-gradient border-[#882d3c] shadow-burgundy-sm'
-                    : 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition bg-[#fdf2f4] text-[#5c1824] border-[#ebd3d7] hover:bg-[#fae4e8]';
-            }
-
-            if (overallView && branchView) {
-                overallView.classList.toggle('hidden', activeViewMode !== 'dashboard');
-                branchView.classList.toggle('hidden', activeViewMode === 'dashboard');
-            }
-
-            const branchContainer = document.getElementById('branchTabsContainer');
-            if (branchContainer) {
-                branchContainer.innerHTML = DEFAULT_BRANCHES.map(def => {
-                    const info = getBranchInfo(def.id);
-                    const count = students.filter(s => (s.branch || 'villa_putra') === def.id && (s.session || '2027') === activeYear).length;
-                    const isActive = activeViewMode === 'branch' && def.id === activeBranchId;
-                    const btnClasses = isActive
-                        ? 'btn-burgundy-gradient border-[#882d3c] shadow-burgundy-sm'
-                        : 'bg-[#fdf2f4] text-[#5c1824] border-[#ebd3d7] hover:bg-[#fae4e8]';
-                    const badgeClasses = isActive
-                        ? 'bg-white/20 text-white'
-                        : 'bg-[#f2d6dc] text-[#7a2332]';
-                    return `
-                        <button type="button" onclick="selectBranch('${def.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition ${btnClasses}">
-                            <span>${escapeHtml(info.name)}</span>
-                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeClasses}">${count}</span>
-                        </button>
-                    `;
-                }).join('');
-            }
-
-            const yearContainer = document.getElementById('yearTabsContainer');
-            if (yearContainer) {
-                yearContainer.innerHTML = AVAILABLE_YEARS.map(yr => {
-                    const count = activeViewMode === 'dashboard'
-                        ? students.filter(s => (s.session || '2027') === yr).length
-                        : students.filter(s => (s.branch || 'villa_putra') === activeBranchId && (s.session || '2027') === yr).length;
-                    const isActive = yr === activeYear;
-                    const btnClasses = isActive
-                        ? 'btn-burgundy-gradient border-[#882d3c] shadow-burgundy-sm'
-                        : 'bg-[#fdf2f4] text-[#661e2b] border-[#ebd3d7] hover:bg-[#fae4e8]';
-                    const badgeClasses = isActive
-                        ? 'bg-white/20 text-white'
-                        : 'bg-[#f2d6dc] text-[#7a2332]';
-                    return `
-                        <button type="button" onclick="selectYear('${yr}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${btnClasses}">
-                            <span>Sesi ${yr}</span>
-                            <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold ${badgeClasses}">${count}</span>
-                        </button>
-                    `;
-                }).join('');
-            }
-
-            const currentBranch = getBranchInfo(activeBranchId);
-            const headerTitle = document.getElementById('headerMainTitle');
-            const headerBadge = document.getElementById('headerBranchBadge');
-            const headerSubtitle = document.getElementById('headerBranchSubtitle');
-            const checklistNote = document.getElementById('branchChecklistNote');
-            const renameBtn = document.getElementById('renameBranchBtn');
-            const breakdownBranchName = document.getElementById('breakdownBranchName');
-            const breakdownSessionYear = document.getElementById('breakdownSessionYear');
-            const statTotalLabel = document.getElementById('statTotalLabel');
-            const checklistKpiCard = document.getElementById('checklistKpiCard');
-            const tableChecklistHeader = document.getElementById('tableChecklistHeader');
-            const studentListHeading = document.getElementById('studentListHeading');
-            const studentListSubheading = document.getElementById('studentListSubheading');
-
-            if (activeViewMode === 'dashboard') {
-                if (headerTitle) headerTitle.textContent = `Dashboard Keseluruhan Sesi ${activeYear}`;
-                if (headerBadge) headerBadge.textContent = 'Semua Cawangan (4)';
-                if (headerSubtitle) headerSubtitle.textContent = `Alfaqeh Kidz Workspace \u2022 Ringkasan Enrolmen & Persediaan Sesi ${activeYear}`;
-                if (checklistNote) {
-                    checklistNote.textContent = 'Paparan: Dashboard Utama';
-                    checklistNote.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-[#f9eaed] text-[#7a2332] border border-[#e4bec6]';
-                }
-                if (renameBtn) renameBtn.classList.add('hidden');
-                renderOverallDashboard();
-                return;
-            }
-
-            if (headerTitle) headerTitle.textContent = `Senarai Pelajar Sesi ${activeYear}`;
-            if (headerBadge) headerBadge.textContent = `Cawangan ${currentBranch.name}`;
-            if (breakdownBranchName) breakdownBranchName.textContent = currentBranch.name;
-            if (breakdownSessionYear) breakdownSessionYear.textContent = activeYear;
-            if (statTotalLabel) statTotalLabel.textContent = `Jumlah Pelajar ${activeYear}`;
-
-            if (renameBtn) {
-                renameBtn.classList.toggle('hidden', !currentBranch.renamable);
-            }
-
-            if (currentBranch.hasChecklist) {
-                if (headerSubtitle) headerSubtitle.textContent = `Alfaqeh Kidz Workspace \u2022 Pendaftaran (3–6 Tahun) & Checklist Persediaan (${activeYear})`;
-                if (checklistNote) {
-                    checklistNote.textContent = 'Mod: Dengan Checklist';
-                    checklistNote.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-[#f9eaed] text-[#7a2332] border border-[#e4bec6]';
-                }
-                if (checklistKpiCard) checklistKpiCard.classList.remove('hidden');
-                if (tableChecklistHeader) tableChecklistHeader.classList.remove('hidden');
-                if (studentListHeading) studentListHeading.textContent = `Senarai Nama Pelajar & Checklist (${currentBranch.name} ${activeYear})`;
-                if (studentListSubheading) studentListSubheading.textContent = 'Tandakan kotak senarai semak (list view) di bawah setiap pelajar untuk mengemas kini status';
-            } else {
-                if (headerSubtitle) headerSubtitle.textContent = `Alfaqeh Kidz Workspace \u2022 Rekod Pendaftaran Cawangan ${currentBranch.name} (${activeYear})`;
-                if (checklistNote) {
-                    checklistNote.textContent = 'Mod: Tanpa Checklist';
-                    checklistNote.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-[#fdf2f4] text-[#64748b] border border-[#ebd3d7]';
-                }
-                if (checklistKpiCard) checklistKpiCard.classList.add('hidden');
-                if (tableChecklistHeader) tableChecklistHeader.classList.add('hidden');
-                if (studentListHeading) studentListHeading.textContent = `Senarai Nama Pelajar (${currentBranch.name} ${activeYear})`;
-                if (studentListSubheading) studentListSubheading.textContent = `Rekod pendaftaran pelajar Cawangan ${currentBranch.name} bagi Sesi ${activeYear}`;
-            }
-
-            const filterChecklistEl = document.getElementById('filterChecklist');
-            if (filterChecklistEl) {
-                const checklistOptions = ['no_ws', 'no_baju', 'no_buku', 'no_free_uniform', 'tak_nak_uniform'];
-                Array.from(filterChecklistEl.options).forEach(opt => {
-                    if (checklistOptions.includes(opt.value)) {
-                        opt.hidden = !currentBranch.hasChecklist;
-                    }
-                });
-                if (!currentBranch.hasChecklist && checklistOptions.includes(filterChecklistEl.value)) {
-                    filterChecklistEl.value = 'all';
-                }
-            }
-
-            updateAgeTabsUI();
-            updateDashboardStats();
-            renderStudentList();
-        }
-
         function selectDashboardView() {
             activeViewMode = 'dashboard';
-            safeStorage.setItem(ACTIVE_VIEW_KEY, activeViewMode);
+            safeStorage.setItem(ACTIVE_VIEW_KEY, 'dashboard');
             renderBranchUI();
         }
 
-        function selectBranch(branchId) {
+        function selectBranch(branchId, checklistFilterPreset = null) {
             activeViewMode = 'branch';
             activeBranchId = branchId;
-            safeStorage.setItem(ACTIVE_VIEW_KEY, activeViewMode);
-            safeStorage.setItem(ACTIVE_BRANCH_KEY, activeBranchId);
+            safeStorage.setItem(ACTIVE_VIEW_KEY, 'branch');
+            safeStorage.setItem(ACTIVE_BRANCH_KEY, branchId);
+
+            if (checklistFilterPreset) {
+                activeAgeFilter = 'all';
+                const chkSelect = document.getElementById('filterChecklist');
+                const progSelect = document.getElementById('filterProgram');
+                const statSelect = document.getElementById('filterStatus');
+                const searchEl = document.getElementById('searchInput');
+                if (chkSelect) chkSelect.value = checklistFilterPreset;
+                if (progSelect) progSelect.value = 'all';
+                if (statSelect) statSelect.value = 'all';
+                if (searchEl) searchEl.value = '';
+            }
+
             renderBranchUI();
         }
 
-        function selectYear(yr) {
-            if (!AVAILABLE_YEARS.includes(yr)) return;
-            activeYear = yr;
+        function selectYear(yearStr) {
+            activeYear = String(yearStr);
             safeStorage.setItem(ACTIVE_YEAR_KEY, activeYear);
-            renderBranchUI();
-        }
-
-        function jumpToBranchFilter(branchId, filterVal) {
-            activeViewMode = 'branch';
-            activeBranchId = branchId;
-            activeAgeFilter = 'all';
-            safeStorage.setItem(ACTIVE_VIEW_KEY, activeViewMode);
-            safeStorage.setItem(ACTIVE_BRANCH_KEY, activeBranchId);
-
-            const searchEl = document.getElementById('searchInput');
-            const progEl = document.getElementById('filterProgram');
-            const statusEl = document.getElementById('filterStatus');
-            const chkEl = document.getElementById('filterChecklist');
-            if (searchEl) searchEl.value = '';
-            if (progEl) progEl.value = 'all';
-            if (statusEl) statusEl.value = 'all';
-            if (chkEl) chkEl.value = filterVal || 'all';
-
             renderBranchUI();
         }
 
         function openRenameBranchModal() {
             const branch = getBranchInfo(activeBranchId);
-            if (!branch.renamable) return;
             const input = document.getElementById('branchNameInput');
-            if (input) input.value = branch.name;
             const modal = document.getElementById('renameBranchModal');
+            if (input) input.value = branch.name;
             if (modal) {
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
@@ -1421,26 +1196,148 @@
             const input = document.getElementById('branchNameInput');
             const newName = (input?.value || '').trim();
             if (!newName) return;
-            const map = getBranchNameMap();
-            map[activeBranchId] = newName;
-            safeStorage.setItem(BRANCH_NAMES_KEY, JSON.stringify(map));
+
+            customBranchNames[activeBranchId] = newName;
+            safeStorage.setItem(BRANCH_NAMES_KEY, JSON.stringify(customBranchNames));
             closeRenameBranchModal();
             renderBranchUI();
             showToast(`Nama cawangan dikemas kini kepada ${newName}`);
         }
 
+        function renderBranchUI() {
+            const branches = getBranches();
+            const currentBranch = getBranchInfo(activeBranchId);
+            const isDash = activeViewMode === 'dashboard';
+
+            // 1. Kemas kini butang tab Dashboard
+            const dashBtn = document.getElementById('dashboardTabBtn');
+            if (dashBtn) {
+                dashBtn.className = isDash
+                    ? 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition btn-burgundy-gradient border-[#882d3c] shadow-burgundy-sm'
+                    : 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition bg-[#fdf2f4] text-[#5c1824] border-[#ebd3d7] hover:bg-[#fae4e8]';
+            }
+
+            // 2. Jana tab 4 cawangan
+            const branchTabsEl = document.getElementById('branchTabsContainer');
+            if (branchTabsEl) {
+                branchTabsEl.innerHTML = branches.map(b => {
+                    const count = students.filter(s => (s.branch || 'villa_putra') === b.id && (s.session || '2027') === activeYear).length;
+                    const isActive = !isDash && b.id === activeBranchId;
+                    const btnClass = isActive
+                        ? 'btn-burgundy-gradient border-[#882d3c] shadow-burgundy-sm font-bold'
+                        : 'bg-[#fdf2f4] text-[#5c1824] border-[#ebd3d7] hover:bg-[#fae4e8] font-semibold';
+                    const badgeClass = isActive
+                        ? 'bg-white/20 text-white'
+                        : 'bg-[#f2d6dc] text-[#7a2332]';
+
+                    return `
+                        <button type="button" onclick="selectBranch('${b.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm border transition ${btnClass}">
+                            <span>${escapeHtml(b.name)}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">${count}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            // 3. Jana tab sesi 2027 - 2030
+            const yearTabsEl = document.getElementById('yearTabsContainer');
+            if (yearTabsEl) {
+                yearTabsEl.innerHTML = YEARS_LIST.map(yr => {
+                    const yrCount = isDash
+                        ? students.filter(s => (s.session || '2027') === yr).length
+                        : students.filter(s => (s.branch || 'villa_putra') === activeBranchId && (s.session || '2027') === yr).length;
+                    const isYrActive = yr === activeYear;
+                    const yrClass = isYrActive
+                        ? 'btn-burgundy-gradient border-[#882d3c] font-bold shadow-burgundy-sm'
+                        : 'bg-[#fdf2f4] text-[#5c1824] border-[#ebd3d7] hover:bg-[#fae4e8] font-semibold';
+
+                    return `
+                        <button type="button" onclick="selectYear('${yr}')" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs border transition ${yrClass}">
+                            <span>${yr}</span>
+                            <span class="opacity-85">(${yrCount})</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            // 4. Kemas kini tajuk & lencana di header utama
+            const headerTitle = document.getElementById('headerMainTitle');
+            const headerBadge = document.getElementById('headerBranchBadge');
+            const checklistNote = document.getElementById('branchChecklistNote');
+            const renameBtn = document.getElementById('renameBranchBtn');
+
+            if (isDash) {
+                if (headerTitle) headerTitle.textContent = `Dashboard Enrolmen Sesi ${activeYear}`;
+                if (headerBadge) headerBadge.textContent = 'Semua Cawangan (4 Cawangan)';
+                if (checklistNote) checklistNote.textContent = 'Paparan Ringkasan Keseluruhan';
+                if (renameBtn) renameBtn.classList.add('hidden');
+            } else {
+                if (headerTitle) headerTitle.textContent = `Senarai Pelajar Sesi ${activeYear}`;
+                if (headerBadge) headerBadge.textContent = `Cawangan ${currentBranch.name}`;
+                if (checklistNote) {
+                    checklistNote.textContent = currentBranch.hasChecklist
+                        ? 'Mod: Dengan Checklist'
+                        : 'Mod: Tanpa Checklist';
+                }
+                if (renameBtn) {
+                    renameBtn.classList.toggle('hidden', !currentBranch.renamable);
+                }
+            }
+
+            // 5. Tukar paparan utama antara Dashboard & Butiran Cawangan
+            const dashView = document.getElementById('overallDashboardView');
+            const branchView = document.getElementById('branchDetailView');
+
+            if (isDash) {
+                if (dashView) dashView.classList.remove('hidden');
+                if (branchView) branchView.classList.add('hidden');
+                renderOverallDashboard();
+            } else {
+                if (dashView) dashView.classList.add('hidden');
+                if (branchView) branchView.classList.remove('hidden');
+
+                const checklistKpi = document.getElementById('checklistKpiCard');
+                const tableChkHeader = document.getElementById('tableChecklistHeader');
+                const listHeading = document.getElementById('studentListHeading');
+                const listSubheading = document.getElementById('studentListSubheading');
+                const breakdownYear = document.getElementById('breakdownSessionYear');
+                const breakdownBranch = document.getElementById('breakdownBranchName');
+
+                if (checklistKpi) checklistKpi.classList.toggle('hidden', !currentBranch.hasChecklist);
+                if (tableChkHeader) tableChkHeader.classList.toggle('hidden', !currentBranch.hasChecklist);
+                if (listHeading) {
+                    listHeading.textContent = currentBranch.hasChecklist
+                        ? `Senarai Nama Pelajar & Checklist (${currentBranch.name})`
+                        : `Senarai Nama Pelajar (${currentBranch.name})`;
+                }
+                if (listSubheading) {
+                    listSubheading.textContent = currentBranch.hasChecklist
+                        ? 'Tandakan kotak senarai semak (list view) di bawah setiap pelajar untuk mengemas kini status'
+                        : `Rekod pendaftaran pelajar Cawangan ${currentBranch.name} bagi Sesi ${activeYear}`;
+                }
+                if (breakdownYear) breakdownYear.textContent = activeYear;
+                if (breakdownBranch) breakdownBranch.textContent = currentBranch.name;
+
+                updateAgeTabsUI();
+                updateDashboardStats();
+                renderStudentList();
+            }
+        }
+
         // =========================================================================
-        // 4. DASHBOARD KESELURUHAN (SEMUA CAWANGAN)
+        // 5. DASHBOARD KESELURUHAN & CARTA SVG
         // =========================================================================
         function renderOverallDashboard() {
             const yearStudents = students.filter(s => (s.session || '2027') === activeYear);
+            const branches = getBranches();
 
-            const bannerTitle = document.getElementById('dashBannerTitle');
-            const totalLabel = document.getElementById('dashTotalLabel');
-            const matrixHeading = document.getElementById('dashMatrixHeading');
-            if (bannerTitle) bannerTitle.textContent = `Dashboard Enrolmen Sesi ${activeYear}`;
-            if (totalLabel) totalLabel.textContent = `Jumlah Semua Cawangan (${activeYear})`;
-            if (matrixHeading) matrixHeading.textContent = `Ringkasan Enrolmen Mengikut Cawangan (Sesi ${activeYear})`;
+            const dashBannerTitle = document.getElementById('dashBannerTitle');
+            const dashTotalLabel = document.getElementById('dashTotalLabel');
+            const dashMatrixHeading = document.getElementById('dashMatrixHeading');
+
+            if (dashBannerTitle) dashBannerTitle.textContent = `Dashboard Enrolmen Sesi ${activeYear}`;
+            if (dashTotalLabel) dashTotalLabel.textContent = `Jumlah Semua Cawangan (${activeYear})`;
+            if (dashMatrixHeading) dashMatrixHeading.textContent = `Ringkasan Enrolmen Mengikut Cawangan (Sesi ${activeYear})`;
 
             const total = yearStudents.length;
             const boys = yearStudents.filter(s => s.gender === 'Lelaki').length;
@@ -1450,316 +1347,260 @@
             const baru = yearStudents.filter(s => s.status === 'Pelajar Baru').length;
             const lama = yearStudents.filter(s => s.status === 'Pelajar Lama').length;
 
-            const setText = (id, val) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = String(val);
-            };
-
-            setText('dashTotal', total);
-            setText('dashBoys', boys);
-            setText('dashGirls', girls);
-            setText('dashTadikaSahaja', sahaja);
-            setText('dashTadikaTransit', transit);
-            setText('dashPelajarBaru', baru);
-            setText('dashPelajarLama', lama);
+            document.getElementById('dashTotal').textContent = total;
+            document.getElementById('dashBoys').textContent = boys;
+            document.getElementById('dashGirls').textContent = girls;
+            document.getElementById('dashTadikaSahaja').textContent = sahaja;
+            document.getElementById('dashTadikaTransit').textContent = transit;
+            document.getElementById('dashPelajarBaru').textContent = baru;
+            document.getElementById('dashPelajarLama').textContent = lama;
 
             // Kemajuan Checklist Villa Putra
             const vpStudents = yearStudents.filter(s => (s.branch || 'villa_putra') === 'villa_putra');
-            let totalTasks = 0;
-            let doneTasks = 0;
+            const totalChecksPossible = vpStudents.length * 4;
+            let completedChecks = 0;
             vpStudents.forEach(s => {
-                totalTasks += 3;
-                if (s.chkWs) doneTasks++;
-                if (s.chkBaju || s.chkTakNakUniform) doneTasks++;
-                if (s.chkBuku) doneTasks++;
+                if (s.chkWs) completedChecks++;
+                if (s.chkBaju) completedChecks++;
+                if (s.chkBuku) completedChecks++;
+                if (s.chkFreeOldUniform) completedChecks++;
             });
-            const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
-            setText('dashVpChecklistPct', `${pct}%`);
-            setText('dashVpChecklistSummary', `${doneTasks}/${totalTasks} tugasan`);
-            const barEl = document.getElementById('dashVpChecklistBar');
-            if (barEl) barEl.style.width = `${pct}%`;
+            const pct = totalChecksPossible > 0 ? Math.round((completedChecks / totalChecksPossible) * 100) : 0;
+            document.getElementById('dashVpChecklistPct').textContent = `${pct}%`;
+            document.getElementById('dashVpChecklistSummary').textContent = `${completedChecks}/${totalChecksPossible} item selesai`;
+            document.getElementById('dashVpChecklistBar').style.width = `${pct}%`;
+
+            // Matriks Jadual Cawangan
+            const tbody = document.getElementById('dashBranchMatrixBody');
+            const tfoot = document.getElementById('dashBranchMatrixFoot');
+            if (tbody && tfoot) {
+                let sum3 = 0, sum4 = 0, sum5 = 0, sum6 = 0;
+
+                tbody.innerHTML = branches.map(b => {
+                    const bList = yearStudents.filter(s => (s.branch || 'villa_putra') === b.id);
+                    const c3 = bList.filter(s => Number(s.age) === 3).length;
+                    const c4 = bList.filter(s => Number(s.age) === 4).length;
+                    const c5 = bList.filter(s => Number(s.age) === 5).length;
+                    const c6 = bList.filter(s => Number(s.age) === 6).length;
+                    const bBoys = bList.filter(s => s.gender === 'Lelaki').length;
+                    const bGirls = bList.filter(s => s.gender === 'Perempuan').length;
+                    const bSahaja = bList.filter(s => s.program === 'Tadika Sahaja').length;
+                    const bTransit = bList.filter(s => s.program === 'Tadika dan Transit').length;
+                    const bBaru = bList.filter(s => s.status === 'Pelajar Baru').length;
+                    const bLama = bList.filter(s => s.status === 'Pelajar Lama').length;
+
+                    sum3 += c3; sum4 += c4; sum5 += c5; sum6 += c6;
+
+                    return `
+                        <tr onclick="selectBranch('${b.id}')" class="hover:bg-[#fdf2f4] cursor-pointer transition">
+                            <td class="py-3.5 px-4 font-bold text-[#1e293b]">
+                                <div class="flex items-center gap-2">
+                                    <span>${escapeHtml(b.name)}</span>
+                                    ${b.hasChecklist ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#f2d6dc] text-[#7a2332]">Checklist</span>' : ''}
+                                </div>
+                            </td>
+                            <td class="py-3.5 px-3 text-center font-semibold text-[#475569]">${c3}</td>
+                            <td class="py-3.5 px-3 text-center font-semibold text-[#475569]">${c4}</td>
+                            <td class="py-3.5 px-3 text-center font-semibold text-[#475569]">${c5}</td>
+                            <td class="py-3.5 px-3 text-center font-semibold text-[#475569]">${c6}</td>
+                            <td class="py-3.5 px-3 text-center text-xs font-semibold">
+                                <span class="text-[#5c1824]">${bBoys}L</span> / <span class="text-[#732347]">${bGirls}P</span>
+                            </td>
+                            <td class="py-3.5 px-3 text-center text-xs font-semibold text-[#475569]">
+                                ${bSahaja} / ${bTransit}
+                            </td>
+                            <td class="py-3.5 px-3 text-center text-xs font-semibold text-[#475569]">
+                                ${bBaru} / ${bLama}
+                            </td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full text-xs font-bold bg-[#f2d6dc] text-[#7a2332] border border-[#e4bec6]">${bList.length}</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-right">
+                                <span class="text-xs font-bold text-[#882d3c] hover:underline">Buka &rarr;</span>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tfoot.innerHTML = `
+                    <tr>
+                        <td class="py-3.5 px-4">JUMLAH KESELURUHAN</td>
+                        <td class="py-3.5 px-3 text-center">${sum3}</td>
+                        <td class="py-3.5 px-3 text-center">${sum4}</td>
+                        <td class="py-3.5 px-3 text-center">${sum5}</td>
+                        <td class="py-3.5 px-3 text-center">${sum6}</td>
+                        <td class="py-3.5 px-3 text-center text-xs">${boys}L / ${girls}P</td>
+                        <td class="py-3.5 px-3 text-center text-xs">${sahaja} / ${transit}</td>
+                        <td class="py-3.5 px-3 text-center text-xs">${baru} / ${lama}</td>
+                        <td class="py-3.5 px-4 text-center">${total}</td>
+                        <td class="py-3.5 px-4 text-right text-xs">Sesi ${activeYear}</td>
+                    </tr>
+                `;
+            }
+
+            // Tindakan Segera Checklist Villa Putra
+            const alertsEl = document.getElementById('dashActionAlerts');
+            if (alertsEl) {
+                const noWs = vpStudents.filter(s => !s.chkWs).length;
+                const noBaju = vpStudents.filter(s => !s.chkBaju && !s.chkTakNakUniform).length;
+                const noBuku = vpStudents.filter(s => !s.chkBuku).length;
+                const noFree = vpStudents.filter(s => !s.chkFreeOldUniform).length;
+
+                const alertItems = [
+                    { label: 'Belum Add Group WS', count: noWs, filter: 'no_ws' },
+                    { label: 'Belum Ambil Baju', count: noBaju, filter: 'no_baju' },
+                    { label: 'Belum Ambil Set Roketkidz', count: noBuku, filter: 'no_buku' },
+                    { label: 'Belum Uniform Free', count: noFree, filter: 'no_free_uniform' }
+                ];
+
+                alertsEl.innerHTML = alertItems.map(item => `
+                    <button type="button" onclick="selectBranch('villa_putra', '${item.filter}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white/85 hover:bg-white border border-[#ebd0cb] text-left transition shadow-burgundy-sm">
+                        <span class="text-xs font-bold text-[#61231f]">${item.label}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f4dfdb] text-[#82342e]">${item.count} pelajar</span>
+                    </button>
+                `).join('');
+            }
 
             renderDashBranchChart(yearStudents);
             renderDashAgeChart(yearStudents);
-            renderDashMatrixTable(yearStudents);
             renderDashYearTrendChart();
-            renderDashActionAlerts(vpStudents);
+        }
+
+        function buildGroupedBarSVG(container, categories, seriesA, seriesB, colorA, colorB) {
+            if (!container) return;
+            const width = Math.max(300, container.clientWidth || 460);
+            const height = Math.max(210, container.clientHeight || 240);
+            const padLeft = 36;
+            const padRight = 16;
+            const padTop = 22;
+            const padBottom = 36;
+            const chartW = width - padLeft - padRight;
+            const chartH = height - padTop - padBottom;
+
+            const maxVal = Math.max(4, ...seriesA, ...seriesB);
+            const stepCount = 4;
+            const groupW = chartW / Math.max(1, categories.length);
+            const barW = Math.min(26, Math.max(10, groupW * 0.28));
+
+            let gridLines = '';
+            for (let i = 0; i <= stepCount; i++) {
+                const val = Math.round((maxVal / stepCount) * i);
+                const y = padTop + chartH - (chartH * (i / stepCount));
+                gridLines += `
+                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#f0dce0" stroke-dasharray="3,3" />
+                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">${val}</text>
+                `;
+            }
+
+            let bars = '';
+            categories.forEach((cat, idx) => {
+                const cx = padLeft + groupW * idx + groupW / 2;
+                const valA = seriesA[idx] || 0;
+                const valB = seriesB[idx] || 0;
+                const hA = (valA / maxVal) * chartH;
+                const hB = (valB / maxVal) * chartH;
+                const yA = padTop + chartH - hA;
+                const yB = padTop + chartH - hB;
+
+                bars += `
+                    <rect x="${cx - barW - 2}" y="${yA}" width="${barW}" height="${Math.max(2, hA)}" rx="6" fill="${colorA}" />
+                    <text x="${cx - barW / 2 - 2}" y="${yA - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#5c1824">${valA}</text>
+                    <rect x="${cx + 2}" y="${yB}" width="${barW}" height="${Math.max(2, hB)}" rx="6" fill="${colorB}" />
+                    <text x="${cx + barW / 2 + 2}" y="${yB - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#732347">${valB}</text>
+                    <text x="${cx}" y="${height - 12}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${escapeHtml(cat)}</text>
+                `;
+            });
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
+                    ${gridLines}
+                    ${bars}
+                </svg>
+            `;
         }
 
         function renderDashBranchChart(yearStudents) {
             const container = document.getElementById('dashBranchChartContainer');
-            if (!container) return;
-
-            const data = DEFAULT_BRANCHES.map(def => {
-                const info = getBranchInfo(def.id);
-                const list = yearStudents.filter(s => (s.branch || 'villa_putra') === def.id);
-                return {
-                    label: info.name,
-                    boys: list.filter(s => s.gender === 'Lelaki').length,
-                    girls: list.filter(s => s.gender === 'Perempuan').length
-                };
-            });
-
-            const maxVal = Math.max(4, ...data.flatMap(d => [d.boys, d.girls]));
-            const yMax = Math.ceil(maxVal / 4) * 4;
-            const width = Math.max(300, container.clientWidth || 500);
-            const height = 240;
-            const padLeft = 34;
-            const padRight = 16;
-            const padTop = 22;
-            const padBottom = 36;
-            const chartW = width - padLeft - padRight;
-            const chartH = height - padTop - padBottom;
-
-            let gridSvg = '';
-            for (let i = 0; i <= 4; i++) {
-                const val = Math.round((yMax / 4) * i);
-                const y = padTop + chartH - (chartH * (val / yMax));
-                gridSvg += `
-                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#f0dce0" stroke-dasharray="4 4" stroke-width="1" />
-                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Quicksand, sans-serif">${val}</text>
-                `;
-            }
-
-            const groupW = chartW / data.length;
-            const barW = Math.min(30, groupW * 0.28);
-            const gap = 6;
-
-            const barsSvg = data.map((d, idx) => {
-                const cx = padLeft + groupW * idx + groupW / 2;
-                const bH = (d.boys / yMax) * chartH;
-                const gH = (d.girls / yMax) * chartH;
-                const bX = cx - barW - gap / 2;
-                const gX = cx + gap / 2;
-                const bY = padTop + chartH - bH;
-                const gY = padTop + chartH - gH;
-
-                return `
-                    <g>
-                        <rect x="${bX}" y="${bY}" width="${barW}" height="${Math.max(0, bH)}" rx="6" fill="#882d3c" />
-                        <text x="${bX + barW / 2}" y="${bY - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#5c1824" font-family="Quicksand, sans-serif">${d.boys}</text>
-                        <rect x="${gX}" y="${gY}" width="${barW}" height="${Math.max(0, gH)}" rx="6" fill="#d98290" />
-                        <text x="${gX + barW / 2}" y="${gY - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#732347" font-family="Quicksand, sans-serif">${d.girls}</text>
-                        <text x="${cx}" y="${height - 12}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" font-family="Quicksand, sans-serif">${escapeHtml(d.label)}</text>
-                    </g>
-                `;
-            }).join('');
-
-            container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">${gridSvg}${barsSvg}</svg>`;
+            const branches = getBranches();
+            const labels = branches.map(b => b.name);
+            const boysArr = branches.map(b => yearStudents.filter(s => (s.branch || 'villa_putra') === b.id && s.gender === 'Lelaki').length);
+            const girlsArr = branches.map(b => yearStudents.filter(s => (s.branch || 'villa_putra') === b.id && s.gender === 'Perempuan').length);
+            buildGroupedBarSVG(container, labels, boysArr, girlsArr, '#882d3c', '#d98290');
         }
 
         function renderDashAgeChart(yearStudents) {
             const container = document.getElementById('dashAgeChartContainer');
-            if (!container) return;
-
             const ages = [3, 4, 5, 6];
-            const data = ages.map(age => {
-                const list = yearStudents.filter(s => Number(s.age) === age);
-                return {
-                    label: `${age} Tahun`,
-                    sahaja: list.filter(s => s.program === 'Tadika Sahaja').length,
-                    transit: list.filter(s => s.program === 'Tadika dan Transit').length
-                };
-            });
-
-            const maxVal = Math.max(4, ...data.flatMap(d => [d.sahaja, d.transit]));
-            const yMax = Math.ceil(maxVal / 4) * 4;
-            const width = Math.max(300, container.clientWidth || 500);
-            const height = 240;
-            const padLeft = 34;
-            const padRight = 16;
-            const padTop = 22;
-            const padBottom = 36;
-            const chartW = width - padLeft - padRight;
-            const chartH = height - padTop - padBottom;
-
-            let gridSvg = '';
-            for (let i = 0; i <= 4; i++) {
-                const val = Math.round((yMax / 4) * i);
-                const y = padTop + chartH - (chartH * (val / yMax));
-                gridSvg += `
-                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#f0dce0" stroke-dasharray="4 4" stroke-width="1" />
-                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Quicksand, sans-serif">${val}</text>
-                `;
-            }
-
-            const groupW = chartW / data.length;
-            const barW = Math.min(30, groupW * 0.28);
-            const gap = 6;
-
-            const barsSvg = data.map((d, idx) => {
-                const cx = padLeft + groupW * idx + groupW / 2;
-                const sH = (d.sahaja / yMax) * chartH;
-                const tH = (d.transit / yMax) * chartH;
-                const sX = cx - barW - gap / 2;
-                const tX = cx + gap / 2;
-                const sY = padTop + chartH - sH;
-                const tY = padTop + chartH - tH;
-
-                return `
-                    <g>
-                        <rect x="${sX}" y="${sY}" width="${barW}" height="${Math.max(0, sH)}" rx="6" fill="#9e3b4b" />
-                        <text x="${sX + barW / 2}" y="${sY - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#681f2b" font-family="Quicksand, sans-serif">${d.sahaja}</text>
-                        <rect x="${tX}" y="${tY}" width="${barW}" height="${Math.max(0, tH)}" rx="6" fill="#d4968c" />
-                        <text x="${tX + barW / 2}" y="${tY - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#61231f" font-family="Quicksand, sans-serif">${d.transit}</text>
-                        <text x="${cx}" y="${height - 12}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" font-family="Quicksand, sans-serif">${d.label}</text>
-                    </g>
-                `;
-            }).join('');
-
-            container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">${gridSvg}${barsSvg}</svg>`;
-        }
-
-        function renderDashMatrixTable(yearStudents) {
-            const tbody = document.getElementById('dashBranchMatrixBody');
-            const tfoot = document.getElementById('dashBranchMatrixFoot');
-            if (!tbody || !tfoot) return;
-
-            let sum3 = 0, sum4 = 0, sum5 = 0, sum6 = 0;
-            let sumL = 0, sumP = 0, sumSahaja = 0, sumTransit = 0, sumBaru = 0, sumLama = 0, sumAll = 0;
-
-            tbody.innerHTML = DEFAULT_BRANCHES.map(def => {
-                const info = getBranchInfo(def.id);
-                const list = yearStudents.filter(s => (s.branch || 'villa_putra') === def.id);
-                const a3 = list.filter(s => Number(s.age) === 3).length;
-                const a4 = list.filter(s => Number(s.age) === 4).length;
-                const a5 = list.filter(s => Number(s.age) === 5).length;
-                const a6 = list.filter(s => Number(s.age) === 6).length;
-                const l = list.filter(s => s.gender === 'Lelaki').length;
-                const p = list.filter(s => s.gender === 'Perempuan').length;
-                const shj = list.filter(s => s.program === 'Tadika Sahaja').length;
-                const trs = list.filter(s => s.program === 'Tadika dan Transit').length;
-                const br = list.filter(s => s.status === 'Pelajar Baru').length;
-                const lm = list.filter(s => s.status === 'Pelajar Lama').length;
-                const tot = list.length;
-
-                sum3 += a3; sum4 += a4; sum5 += a5; sum6 += a6;
-                sumL += l; sumP += p; sumSahaja += shj; sumTransit += trs;
-                sumBaru += br; sumLama += lm; sumAll += tot;
-
-                return `
-                    <tr class="hover:bg-[#fdf2f4]/60 transition">
-                        <td class="py-3.5 px-4 font-bold text-[#1e293b]">${escapeHtml(info.name)}</td>
-                        <td class="py-3.5 px-3 text-center text-[#475569]">${a3}</td>
-                        <td class="py-3.5 px-3 text-center text-[#475569]">${a4}</td>
-                        <td class="py-3.5 px-3 text-center text-[#475569]">${a5}</td>
-                        <td class="py-3.5 px-3 text-center text-[#475569]">${a6}</td>
-                        <td class="py-3.5 px-3 text-center font-semibold text-[#5c1824]">${l} / ${p}</td>
-                        <td class="py-3.5 px-3 text-center text-[#661e2b]">${shj} / ${trs}</td>
-                        <td class="py-3.5 px-3 text-center text-[#521422]">${br} / ${lm}</td>
-                        <td class="py-3.5 px-4 text-center">
-                            <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full text-xs font-bold bg-[#f9eaed] text-[#7a2332] border border-[#e4bec6]">${tot}</span>
-                        </td>
-                        <td class="py-3.5 px-4 text-right">
-                            <button type="button" onclick="selectBranch('${def.id}')" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-bold text-[#7a2332] bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#ebd3d7] transition">
-                                <span>Lihat Senarai</span>
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-
-            tfoot.innerHTML = `
-                <tr>
-                    <td class="py-3.5 px-4">JUMLAH KESELURUHAN</td>
-                    <td class="py-3.5 px-3 text-center">${sum3}</td>
-                    <td class="py-3.5 px-3 text-center">${sum4}</td>
-                    <td class="py-3.5 px-3 text-center">${sum5}</td>
-                    <td class="py-3.5 px-3 text-center">${sum6}</td>
-                    <td class="py-3.5 px-3 text-center">${sumL} / ${sumP}</td>
-                    <td class="py-3.5 px-3 text-center">${sumSahaja} / ${sumTransit}</td>
-                    <td class="py-3.5 px-3 text-center">${sumBaru} / ${sumLama}</td>
-                    <td class="py-3.5 px-4 text-center">${sumAll}</td>
-                    <td class="py-3.5 px-4 text-right text-xs font-semibold text-[#7a2332]">Sesi ${activeYear}</td>
-                </tr>
-            `;
+            const labels = ages.map(a => `${a} Tahun`);
+            const sahajaArr = ages.map(a => yearStudents.filter(s => Number(s.age) === a && s.program === 'Tadika Sahaja').length);
+            const transitArr = ages.map(a => yearStudents.filter(s => Number(s.age) === a && s.program === 'Tadika dan Transit').length);
+            buildGroupedBarSVG(container, labels, sahajaArr, transitArr, '#9e3b4b', '#d4968c');
         }
 
         function renderDashYearTrendChart() {
             const container = document.getElementById('dashYearTrendContainer');
             if (!container) return;
 
-            const data = AVAILABLE_YEARS.map(yr => ({
-                year: yr,
-                count: students.filter(s => (s.session || '2027') === yr).length
-            }));
-
-            const maxVal = Math.max(8, ...data.map(d => d.count));
-            const yMax = Math.ceil(maxVal / 4) * 4;
-            const width = Math.max(300, container.clientWidth || 560);
-            const height = 210;
+            const width = Math.max(300, container.clientWidth || 520);
+            const height = Math.max(190, container.clientHeight || 210);
             const padLeft = 36;
-            const padRight = 18;
+            const padRight = 16;
             const padTop = 22;
             const padBottom = 34;
             const chartW = width - padLeft - padRight;
             const chartH = height - padTop - padBottom;
 
-            let gridSvg = '';
+            const counts = YEARS_LIST.map(yr => students.filter(s => (s.session || '2027') === yr).length);
+            const maxVal = Math.max(5, ...counts);
+            const groupW = chartW / YEARS_LIST.length;
+            const barW = Math.min(44, groupW * 0.42);
+
+            let gridLines = '';
             for (let i = 0; i <= 4; i++) {
-                const val = Math.round((yMax / 4) * i);
-                const y = padTop + chartH - (chartH * (val / yMax));
-                gridSvg += `
-                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#f0dce0" stroke-dasharray="4 4" stroke-width="1" />
-                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Quicksand, sans-serif">${val}</text>
+                const val = Math.round((maxVal / 4) * i);
+                const y = padTop + chartH - (chartH * (i / 4));
+                gridLines += `
+                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#f0dce0" stroke-dasharray="3,3" />
+                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">${val}</text>
                 `;
             }
 
-            const groupW = chartW / data.length;
-            const barW = Math.min(48, groupW * 0.42);
-
-            const barsSvg = data.map((d, idx) => {
+            let bars = '';
+            YEARS_LIST.forEach((yr, idx) => {
                 const cx = padLeft + groupW * idx + groupW / 2;
-                const bH = (d.count / yMax) * chartH;
-                const bX = cx - barW / 2;
-                const bY = padTop + chartH - bH;
-                const isSelected = d.year === activeYear;
-                const fill = isSelected ? '#882d3c' : '#dfb7c1';
+                const val = counts[idx];
+                const h = (val / maxVal) * chartH;
+                const y = padTop + chartH - h;
+                const fill = yr === activeYear ? '#882d3c' : '#d98290';
 
-                return `
-                    <g>
-                        <rect x="${bX}" y="${bY}" width="${barW}" height="${Math.max(0, bH)}" rx="8" fill="${fill}" />
-                        <text x="${cx}" y="${bY - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="${isSelected ? '#5c1824' : '#7a2332'}" font-family="Quicksand, sans-serif">${d.count}</text>
-                        <text x="${cx}" y="${height - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="${isSelected ? '#5c1824' : '#64748b'}" font-family="Quicksand, sans-serif">Sesi ${d.year}</text>
-                    </g>
+                bars += `
+                    <rect x="${cx - barW / 2}" y="${y}" width="${barW}" height="${Math.max(3, h)}" rx="8" fill="${fill}" />
+                    <text x="${cx}" y="${y - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="#5c1824">${val}</text>
+                    <text x="${cx}" y="${height - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Sesi ${yr}</text>
                 `;
-            }).join('');
+            });
 
-            container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">${gridSvg}${barsSvg}</svg>`;
-        }
-
-        function renderDashActionAlerts(vpStudents) {
-            const container = document.getElementById('dashActionAlerts');
-            if (!container) return;
-
-            const noWs = vpStudents.filter(s => !s.chkWs).length;
-            const noBaju = vpStudents.filter(s => !s.chkBaju && !s.chkTakNakUniform).length;
-            const noBuku = vpStudents.filter(s => !s.chkBuku).length;
-            const noFree = vpStudents.filter(s => !s.chkFreeOldUniform).length;
-
-            const alerts = [
-                { label: 'Belum Add Group WS', count: noWs, filter: 'no_ws' },
-                { label: 'Belum Ambil Baju', count: noBaju, filter: 'no_baju' },
-                { label: 'Belum Ambil Set Roketkidz', count: noBuku, filter: 'no_buku' },
-                { label: 'Belum Uniform Free', count: noFree, filter: 'no_free_uniform' }
-            ];
-
-            container.innerHTML = alerts.map(item => `
-                <button type="button" onclick="jumpToBranchFilter('villa_putra', '${item.filter}')" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-white/85 hover:bg-white border border-[#ebd0cb] transition text-left shadow-burgundy-sm">
-                    <span class="text-xs sm:text-sm font-semibold text-[#61231f]">${item.label}</span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${item.count > 0 ? 'bg-[#f4dfdb] text-[#82342e]' : 'bg-[#ecfdf5] text-[#047857]'}">${item.count}</span>
-                        <svg class="w-4 h-4 text-[#82342e]/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                        </svg>
-                    </span>
-                </button>
-            `).join('');
+            container.innerHTML = `
+                <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
+                    ${gridLines}
+                    ${bars}
+                </svg>
+            `;
         }
 
         // =========================================================================
-        // 5. PENAPIS UMUR & STATISTIK CAWANGAN
+        // 6. PENAPIS, KPI CAWANGAN & GRAF UMUR / JANTINA
         // =========================================================================
+        function getActiveBranchStudents() {
+            return students.filter(s => (s.branch || 'villa_putra') === activeBranchId && (s.session || '2027') === activeYear);
+        }
+
+        function setAgeFilter(age) {
+            activeAgeFilter = String(age);
+            updateAgeTabsUI();
+            renderStudentList();
+        }
+
         function updateAgeTabsUI() {
             const branchStudents = getActiveBranchStudents();
             const counts = {
@@ -1770,25 +1611,49 @@
                 '6': branchStudents.filter(s => Number(s.age) === 6).length
             };
 
-            Object.keys(counts).forEach(key => {
-                const badge = document.getElementById(`count-age-${key}`);
-                if (badge) badge.textContent = `(${counts[key]})`;
+            Object.keys(counts).forEach(k => {
+                const el = document.getElementById(`count-age-${k}`);
+                if (el) el.textContent = `(${counts[k]})`;
             });
 
             document.querySelectorAll('.age-tab').forEach(btn => {
-                const isSelected = btn.getAttribute('data-age') === activeAgeFilter;
-                if (isSelected) {
+                const ageVal = btn.getAttribute('data-age');
+                if (ageVal === activeAgeFilter) {
                     btn.className = 'age-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition btn-burgundy-gradient shadow-burgundy-sm';
                 } else {
-                    btn.className = 'age-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition text-[#661e2b] hover:bg-[#fae4e8]';
+                    btn.className = 'age-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition text-[#5c1824] hover:bg-white/70';
                 }
             });
         }
 
-        function setAgeFilter(age) {
-            activeAgeFilter = String(age);
-            updateAgeTabsUI();
-            renderStudentList();
+        function getFilteredStudents() {
+            const branchStudents = getActiveBranchStudents();
+            const searchQuery = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const programFilter = document.getElementById('filterProgram')?.value || 'all';
+            const statusFilter = document.getElementById('filterStatus')?.value || 'all';
+            const checklistFilter = document.getElementById('filterChecklist')?.value || 'all';
+
+            return branchStudents
+                .filter(s => {
+                    if (activeAgeFilter !== 'all' && String(s.age) !== activeAgeFilter) return false;
+                    if (programFilter !== 'all' && s.program !== programFilter) return false;
+                    if (statusFilter !== 'all' && s.status !== statusFilter) return false;
+
+                    if (checklistFilter === 'no_ws' && s.chkWs) return false;
+                    if (checklistFilter === 'no_baju' && (s.chkBaju || s.chkTakNakUniform)) return false;
+                    if (checklistFilter === 'no_buku' && s.chkBuku) return false;
+                    if (checklistFilter === 'no_free_uniform' && s.chkFreeOldUniform) return false;
+                    if (checklistFilter === 'tak_nak_uniform' && !s.chkTakNakUniform) return false;
+                    if (checklistFilter === 'lelaki' && s.gender !== 'Lelaki') return false;
+                    if (checklistFilter === 'perempuan' && s.gender !== 'Perempuan') return false;
+
+                    if (searchQuery) {
+                        const hay = `${s.name} ${s.phoneIbu || ''} ${s.phoneAyah || ''}`.toLowerCase();
+                        if (!hay.includes(searchQuery)) return false;
+                    }
+                    return true;
+                })
+                .sort((a, b) => Number(a.age) - Number(b.age) || a.name.localeCompare(b.name));
         }
 
         function applyFilters() {
@@ -1797,15 +1662,14 @@
 
         function resetFilters() {
             activeAgeFilter = 'all';
-            const searchEl = document.getElementById('searchInput');
-            const progEl = document.getElementById('filterProgram');
-            const statusEl = document.getElementById('filterStatus');
-            const chkEl = document.getElementById('filterChecklist');
-            if (searchEl) searchEl.value = '';
-            if (progEl) progEl.value = 'all';
-            if (statusEl) statusEl.value = 'all';
-            if (chkEl) chkEl.value = 'all';
-
+            const sInput = document.getElementById('searchInput');
+            const pSelect = document.getElementById('filterProgram');
+            const stSelect = document.getElementById('filterStatus');
+            const cSelect = document.getElementById('filterChecklist');
+            if (sInput) sInput.value = '';
+            if (pSelect) pSelect.value = 'all';
+            if (stSelect) stSelect.value = 'all';
+            if (cSelect) cSelect.value = 'all';
             updateAgeTabsUI();
             renderStudentList();
         }
@@ -1820,100 +1684,38 @@
             const baru = branchStudents.filter(s => s.status === 'Pelajar Baru').length;
             const lama = branchStudents.filter(s => s.status === 'Pelajar Lama').length;
 
-            const setText = (id, val) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = String(val);
-            };
+            const statTotalLabel = document.getElementById('statTotalLabel');
+            if (statTotalLabel) statTotalLabel.textContent = `Jumlah Pelajar ${activeYear}`;
 
-            setText('statTotal', total);
-            setText('statBoys', boys);
-            setText('statGirls', girls);
-            setText('statTadikaSahaja', sahaja);
-            setText('statTadikaTransit', transit);
-            setText('statPelajarBaru', baru);
-            setText('statPelajarLama', lama);
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statBoys').textContent = boys;
+            document.getElementById('statGirls').textContent = girls;
+            document.getElementById('statTadikaSahaja').textContent = sahaja;
+            document.getElementById('statTadikaTransit').textContent = transit;
+            document.getElementById('statPelajarBaru').textContent = baru;
+            document.getElementById('statPelajarLama').textContent = lama;
 
             const wsDone = branchStudents.filter(s => s.chkWs).length;
-            const bajuEligible = branchStudents.filter(s => !s.chkTakNakUniform).length;
-            const bajuDone = branchStudents.filter(s => s.chkBaju && !s.chkTakNakUniform).length;
+            const bajuDone = branchStudents.filter(s => s.chkBaju).length;
             const bukuDone = branchStudents.filter(s => s.chkBuku).length;
-            const takNakUniform = branchStudents.filter(s => s.chkTakNakUniform).length;
+            const noUniformCount = branchStudents.filter(s => s.chkTakNakUniform).length;
 
-            setText('statWs', `${wsDone}/${total}`);
-            setText('statBaju', `${bajuDone}/${bajuEligible}`);
-            setText('statBuku', `${bukuDone}/${total}`);
-            setText('statNoUniform', takNakUniform);
+            document.getElementById('statWs').textContent = `${wsDone}/${total}`;
+            document.getElementById('statBaju').textContent = `${bajuDone}/${total}`;
+            document.getElementById('statBuku').textContent = `${bukuDone}/${total}`;
+            document.getElementById('statNoUniform').textContent = noUniformCount;
 
             renderAgeGenderChart(branchStudents);
             renderAgeBreakdown(branchStudents);
         }
 
-        // =========================================================================
-        // 6. GRAF LELAKI / PEREMPUAN & PECAHAN MENGIKUT UMUR
-        // =========================================================================
         function renderAgeGenderChart(branchStudents) {
             const container = document.getElementById('ageGenderChartContainer');
-            if (!container) return;
-
             const ages = [3, 4, 5, 6];
-            const data = ages.map(age => {
-                const list = branchStudents.filter(s => Number(s.age) === age);
-                return {
-                    label: `${age} Tahun`,
-                    boys: list.filter(s => s.gender === 'Lelaki').length,
-                    girls: list.filter(s => s.gender === 'Perempuan').length
-                };
-            });
-
-            const maxVal = Math.max(4, ...data.flatMap(d => [d.boys, d.girls]));
-            const yMax = Math.ceil(maxVal / 4) * 4;
-            const width = Math.max(300, container.clientWidth || 520);
-            const height = 250;
-            const padLeft = 36;
-            const padRight = 18;
-            const padTop = 24;
-            const padBottom = 36;
-            const chartW = width - padLeft - padRight;
-            const chartH = height - padTop - padBottom;
-            const gridSteps = 4;
-
-            let gridSvg = '';
-            for (let i = 0; i <= gridSteps; i++) {
-                const val = Math.round((yMax / gridSteps) * i);
-                const y = padTop + chartH - (chartH * (val / yMax));
-                gridSvg += `
-                    <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#f0dce0" stroke-dasharray="4 4" stroke-width="1" />
-                    <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Quicksand, sans-serif">${val}</text>
-                `;
-            }
-
-            const groupWidth = chartW / ages.length;
-            const barWidth = Math.min(34, groupWidth * 0.28);
-            const barGap = 8;
-
-            const barsSvg = data.map((d, idx) => {
-                const centerX = padLeft + groupWidth * idx + groupWidth / 2;
-                const boyH = (d.boys / yMax) * chartH;
-                const girlH = (d.girls / yMax) * chartH;
-                const boyX = centerX - barWidth - barGap / 2;
-                const girlX = centerX + barGap / 2;
-                const boyY = padTop + chartH - boyH;
-                const girlY = padTop + chartH - girlH;
-
-                return `
-                    <g>
-                        <rect x="${boyX}" y="${boyY}" width="${barWidth}" height="${Math.max(0, boyH)}" rx="7" fill="#882d3c" />
-                        <text x="${boyX + barWidth / 2}" y="${boyY - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#5c1824" font-family="Quicksand, sans-serif">${d.boys}</text>
-
-                        <rect x="${girlX}" y="${girlY}" width="${barWidth}" height="${Math.max(0, girlH)}" rx="7" fill="#d98290" />
-                        <text x="${girlX + barWidth / 2}" y="${girlY - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#732347" font-family="Quicksand, sans-serif">${d.girls}</text>
-
-                        <text x="${centerX}" y="${height - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" font-family="Quicksand, sans-serif">${d.label}</text>
-                    </g>
-                `;
-            }).join('');
-
-            container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">${gridSvg}${barsSvg}</svg>`;
+            const labels = ages.map(a => `${a} Tahun`);
+            const boysArr = ages.map(a => branchStudents.filter(s => Number(s.age) === a && s.gender === 'Lelaki').length);
+            const girlsArr = ages.map(a => branchStudents.filter(s => Number(s.age) === a && s.gender === 'Perempuan').length);
+            buildGroupedBarSVG(container, labels, boysArr, girlsArr, '#882d3c', '#d98290');
         }
 
         function renderAgeBreakdown(branchStudents) {
@@ -1931,10 +1733,10 @@
                 const pct = branchStudents.length > 0 ? Math.round((count / totalAll) * 100) : 0;
 
                 return `
-                    <div class="p-3 rounded-2xl bg-[#fdf2f4] border border-[#ebd3d7] space-y-1.5">
-                        <div class="flex items-center justify-between text-xs font-bold">
-                            <span class="text-[#5c1824]">${age} Tahun</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-[#f2d6dc] text-[#7a2332]">${count} pelajar (${pct}%)</span>
+                    <div class="p-3.5 rounded-2xl bg-[#fdf2f4] border border-[#ebd3d7] space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-[#1e293b]">${age} Tahun</span>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#f2d6dc] text-[#7a2332] border border-[#e4bec6]">${count} pelajar (${pct}%)</span>
                         </div>
                         <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-[#ebd3d7]">
                             <div class="h-full bg-[#882d3c] rounded-full transition-all duration-300" style="width: ${pct}%"></div>
@@ -2371,4 +2173,366 @@
                 setTimeout(() => toast.remove(), 300);
             }, 3200);
         }
-// ... existing code ... -->
+
+        // =========================================================================
+        // 9. EKSPORT CSV & PULIH DATA ASAL
+        // =========================================================================
+        function exportToCSV() {
+            const isDash = activeViewMode === 'dashboard';
+            const exportList = isDash
+                ? students.filter(s => (s.session || '2027') === activeYear)
+                : getFilteredStudents();
+
+            if (exportList.length === 0) {
+                showToast('Tiada rekod pelajar untuk dieksport', 'error');
+                return;
+            }
+
+            const headers = [
+                'Bil',
+                'Cawangan',
+                'Sesi',
+                'Nama Pelajar',
+                'Umur',
+                'Jantina',
+                'Pakej Program',
+                'Status Pelajar',
+                'No Tel Ibu',
+                'No Tel Ayah',
+                'Add Group WS',
+                'Ambil Baju',
+                'Ambil Set Roketkidz',
+                'Uniform Free',
+                'Tak Nak Uniform'
+            ];
+
+            const rows = exportList.map((s, idx) => {
+                const branchInfo = getBranchInfo(s.branch || 'villa_putra');
+                const hasChk = branchInfo.hasChecklist;
+                return [
+                    idx + 1,
+                    branchInfo.name,
+                    s.session || activeYear,
+                    s.name,
+                    s.age,
+                    s.gender,
+                    s.program,
+                    s.status,
+                    s.phoneIbu || '',
+                    s.phoneAyah || '',
+                    hasChk ? (s.chkWs ? 'Sudah' : 'Belum') : '-',
+                    hasChk ? (s.chkBaju ? 'Sudah' : 'Belum') : '-',
+                    hasChk ? (s.chkBuku ? 'Sudah' : 'Belum') : '-',
+                    hasChk ? (s.chkFreeOldUniform ? 'Sudah' : 'Belum') : '-',
+                    hasChk ? (s.chkTakNakUniform ? 'Dikecualikan' : 'Tidak') : '-'
+                ];
+            });
+
+            const csvContent = '\uFEFF' + [headers, ...rows]
+                .map(row => row.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(','))
+                .join('\r\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const fileScope = isDash ? 'Semua_Cawangan' : getBranchInfo(activeBranchId).name.replace(/\s+/g, '_');
+            link.href = url;
+            link.download = `Rekod_Pelajar_${fileScope}_${activeYear}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast(`Fail CSV (${exportList.length} rekod) berjaya dimuat turun`);
+        }
+
+        function restoreDefaultStudents() {
+            deletedIds = [];
+            const existingMap = new Map(students.map(s => [s.id, s]));
+            DEFAULT_STUDENTS.forEach(def => {
+                if (!existingMap.has(def.id)) {
+                    existingMap.set(def.id, normalizeStudent(def));
+                }
+            });
+            students = Array.from(existingMap.values());
+            saveStudentsToStorage();
+            renderBranchUI();
+            showToast('29 rekod asal Villa Putra (Sesi 2027) telah dipulihkan');
+            autoSyncSheets();
+        }
+
+        // =========================================================================
+        // 10. INTEGRASI GOOGLE SHEETS (AUTO-SYNC 2-HALA)
+        // =========================================================================
+        function getSheetsUrl() {
+            if (safeStorage.getItem(SHEETS_DISCONNECTED_KEY) === '1') {
+                return '';
+            }
+            const saved = safeStorage.getItem(SHEETS_URL_KEY);
+            if (saved && saved.trim()) return saved.trim();
+            return DEFAULT_SHEETS_URL;
+        }
+
+        function updateSheetsStatusUI() {
+            const url = getSheetsUrl();
+            const isConnected = Boolean(url);
+            const dot = document.getElementById('sheetsStatusDot');
+            const label = document.getElementById('sheetsBtnLabel');
+            const badge = document.getElementById('modalSheetsBadge');
+            const urlInput = document.getElementById('sheetsWebAppUrl');
+            const lastSyncEl = document.getElementById('sheetsLastSyncText');
+            const codeBox = document.getElementById('appsScriptCodeBox');
+
+            if (codeBox && !codeBox.value) {
+                codeBox.value = APPS_SCRIPT_LINES.join('\n');
+            }
+            if (urlInput && !urlInput.value && url) {
+                urlInput.value = url;
+            }
+
+            if (dot) {
+                dot.className = isConnected
+                    ? 'w-2.5 h-2.5 rounded-full bg-emerald-500'
+                    : 'w-2.5 h-2.5 rounded-full bg-amber-400';
+            }
+            if (label) {
+                label.textContent = isConnected ? 'Sheets Aktif' : 'Sambung Sheets';
+            }
+            if (badge) {
+                if (isConnected) {
+                    badge.textContent = 'Bersambung (Auto-Sync)';
+                    badge.className = 'inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0]';
+                } else {
+                    badge.textContent = 'Tidak Bersambung';
+                    badge.className = 'inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-[#fdf2f4] text-[#882d3c] border border-[#ebd3d7]';
+                }
+            }
+
+            const lastSync = safeStorage.getItem(SHEETS_LAST_SYNC_KEY);
+            if (lastSyncEl && lastSync) {
+                lastSyncEl.textContent = `Penyelarasan terakhir berjaya: ${lastSync}`;
+            }
+        }
+
+        function openSheetsModal() {
+            updateSheetsStatusUI();
+            const modal = document.getElementById('sheetsModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeSheetsModal() {
+            const modal = document.getElementById('sheetsModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function copyAppsScriptCode() {
+            const codeBox = document.getElementById('appsScriptCodeBox');
+            if (!codeBox) return;
+            codeBox.value = APPS_SCRIPT_LINES.join('\n');
+            codeBox.select();
+            codeBox.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Kod Google Apps Script berjaya disalin!');
+            } catch (e) {
+                showToast('Sila tekan Ctrl+C untuk menyalin kod', 'error');
+            }
+        }
+
+        function buildPayloadForBranchYear(branchId, yearStr) {
+            const branchInfo = getBranchInfo(branchId);
+            const tabName = `${branchInfo.name.replace(/[^a-zA-Z0-9]+/g, '_')}_${yearStr}`;
+            const list = students.filter(s => (s.branch || 'villa_putra') === branchId && (s.session || '2027') === yearStr);
+
+            const headers = [
+                'ID',
+                'BranchID',
+                'Cawangan',
+                'Sesi',
+                'Nama_Pelajar',
+                'Umur',
+                'Jantina',
+                'Pakej',
+                'Status',
+                'No_Tel_Ibu',
+                'No_Tel_Ayah',
+                'Add_Group_WS',
+                'Ambil_Baju',
+                'Ambil_Set_Roketkidz',
+                'Uniform_Free',
+                'Tak_Nak_Uniform'
+            ];
+
+            const rows = [
+                headers,
+                ...list.map(s => [
+                    s.id,
+                    branchId,
+                    branchInfo.name,
+                    yearStr,
+                    s.name,
+                    s.age,
+                    s.gender,
+                    s.program,
+                    s.status,
+                    s.phoneIbu || '',
+                    s.phoneAyah || '',
+                    s.chkWs ? 'Sudah' : 'Belum',
+                    s.chkBaju ? 'Sudah' : 'Belum',
+                    s.chkBuku ? 'Sudah' : 'Belum',
+                    s.chkFreeOldUniform ? 'Sudah' : 'Belum',
+                    s.chkTakNakUniform ? 'Dikecualikan' : 'Tidak'
+                ])
+            ];
+
+            return { tabName, rows };
+        }
+
+        async function pushBranchYearToSheets(url, branchId, yearStr) {
+            const payload = buildPayloadForBranchYear(branchId, yearStr);
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return await res.json();
+        }
+
+        async function saveAndConnectSheets() {
+            const input = document.getElementById('sheetsWebAppUrl');
+            const url = (input?.value || '').trim();
+            if (!url || !url.startsWith('https://')) {
+                showToast('Sila masukkan URL Web App Google Apps Script yang sah', 'error');
+                return;
+            }
+
+            safeStorage.setItem(SHEETS_URL_KEY, url);
+            safeStorage.removeItem(SHEETS_DISCONNECTED_KEY);
+            updateSheetsStatusUI();
+
+            try {
+                // Hantar tab aktif (dan pastikan Villa_Putra_2027 turut dikemas kini)
+                await pushBranchYearToSheets(url, 'villa_putra', '2027');
+                if (activeBranchId !== 'villa_putra' || activeYear !== '2027') {
+                    await pushBranchYearToSheets(url, activeBranchId, activeYear);
+                }
+                const nowStr = new Date().toLocaleString('ms-MY');
+                safeStorage.setItem(SHEETS_LAST_SYNC_KEY, nowStr);
+                updateSheetsStatusUI();
+                showToast('Data berjaya dihantar (Push) ke Google Sheets!');
+            } catch (err) {
+                showToast('Gagal menghantar ke Google Sheets. Semak akses Web App.', 'error');
+            }
+        }
+
+        async function pullFromGoogleSheets(silent = false) {
+            const url = getSheetsUrl();
+            if (!url) {
+                if (!silent) showToast('Sila masukkan URL Google Sheets terlebih dahulu', 'error');
+                return;
+            }
+
+            try {
+                const res = await fetch(url, { method: 'GET' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+
+                if (data && Array.isArray(data.students)) {
+                    // Jika Google Sheets masih kosong (0 baris), jangan padam data tempatan — hantar data tempatan ke Sheets!
+                    if (data.students.length === 0) {
+                        if (students.length > 0) {
+                            await pushBranchYearToSheets(url, 'villa_putra', '2027');
+                            const nowStr = new Date().toLocaleString('ms-MY');
+                            safeStorage.setItem(SHEETS_LAST_SYNC_KEY, nowStr);
+                            updateSheetsStatusUI();
+                        }
+                        if (!silent) {
+                            showToast('Google Sheets masih kosong — rekod tempatan telah dihantar ke Sheets');
+                        }
+                        return;
+                    }
+
+                    // Gabungkan data dari Google Sheets dengan data tempatan tanpa menghilangkan rekod sedia ada
+                    const mergedMap = new Map(students.map(s => [s.id, s]));
+                    data.students.forEach(item => {
+                        const norm = normalizeStudent(item);
+                        if (norm.name && !deletedIds.includes(norm.id)) {
+                            mergedMap.set(norm.id, norm);
+                        }
+                    });
+
+                    students = Array.from(mergedMap.values());
+                    saveStudentsToStorage();
+                    renderBranchUI();
+
+                    const nowStr = new Date().toLocaleString('ms-MY');
+                    safeStorage.setItem(SHEETS_LAST_SYNC_KEY, nowStr);
+                    updateSheetsStatusUI();
+
+                    if (!silent) {
+                        showToast(`Berjaya menarik ${data.students.length} rekod dari Google Sheets`);
+                    }
+                }
+            } catch (err) {
+                if (!silent) {
+                    showToast('Tidak dapat membaca data dari Google Sheets', 'error');
+                }
+            }
+        }
+
+        function disconnectSheets() {
+            safeStorage.setItem(SHEETS_DISCONNECTED_KEY, '1');
+            updateSheetsStatusUI();
+            showToast('Sambungan Google Sheets telah diputuskan');
+        }
+
+        let syncTimeoutId = null;
+        function autoSyncSheets() {
+            const url = getSheetsUrl();
+            if (!url) return;
+            clearTimeout(syncTimeoutId);
+            syncTimeoutId = setTimeout(async () => {
+                try {
+                    await pushBranchYearToSheets(url, activeBranchId, activeYear);
+                    const nowStr = new Date().toLocaleString('ms-MY');
+                    safeStorage.setItem(SHEETS_LAST_SYNC_KEY, nowStr);
+                    updateSheetsStatusUI();
+                } catch (e) {
+                    // Senyap jika luar talian
+                }
+            }, 600);
+        }
+
+        // =========================================================================
+        // 11. INISIALISASI APLIKASI
+        // =========================================================================
+        function initApp() {
+            loadStudents();
+            updateSheetsStatusUI();
+            renderBranchUI();
+            // Selaras secara senyap dengan Google Sheets tanpa memadam data tempatan jika helaian masih kosong
+            pullFromGoogleSheets(true);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+
+        window.addEventListener('resize', () => {
+            if (activeViewMode === 'dashboard') {
+                renderOverallDashboard();
+            } else {
+                renderAgeGenderChart(getActiveBranchStudents());
+            }
+        });
+    </script>
+</body>
+</html>
